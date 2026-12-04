@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBS Finals Review</title>
+<style>
+:root{
+  --bg:#f5f5f7; --surface:#ffffff; --fill:#e8e8ed; --ink:#1d1d1f; --ink2:#4a4a4e; --ink3:#626266; --line:rgba(0,0,0,.08);
+  --c-blue:#2563c9; --c-pink:#c42f78; --c-green:#1d8045; --c-amber:#b8650a; --c-violet:#7445d6; --c-red:#c4302b;
+  --q-blue:rgba(37,99,201,.10); --q-green:rgba(29,128,69,.11); --q-red:rgba(196,48,43,.10); --q-amber:rgba(184,101,10,.12);
+  --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000; --surface:#1c1c1e; --fill:#2c2c2e; --ink:#f5f5f7; --ink2:#b2b2b6; --ink3:#939397; --line:rgba(255,255,255,.11);
+    --c-blue:#6ea6f7; --c-pink:#f27bb4; --c-green:#53c483; --c-amber:#f2a94a; --c-violet:#b296f6; --c-red:#ff6b62;
+    --q-blue:rgba(110,166,247,.16); --q-green:rgba(83,196,131,.16); --q-red:rgba(255,107,98,.16); --q-amber:rgba(242,169,74,.16);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000; --surface:#1c1c1e; --fill:#2c2c2e; --ink:#f5f5f7; --ink2:#b2b2b6; --ink3:#939397; --line:rgba(255,255,255,.11);
+  --c-blue:#6ea6f7; --c-pink:#f27bb4; --c-green:#53c483; --c-amber:#f2a94a; --c-violet:#b296f6; --c-red:#ff6b62;
+  --q-blue:rgba(110,166,247,.16); --q-green:rgba(83,196,131,.16); --q-red:rgba(255,107,98,.16); --q-amber:rgba(242,169,74,.16);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body)}
+main{max-width:860px;margin:0 auto;padding:22px 22px 80px}
+h2,h3{line-height:1.2;letter-spacing:-.01em}
+.lede{color:var(--ink2);margin:0 0 16px;max-width:64ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:20px 22px;margin:0 0 16px}
+.ref{font-size:.86em;color:var(--ink3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.chip{font:inherit;font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer;text-decoration:none}
+.chip:hover{color:var(--ink);border-color:var(--c-blue)}
+.chip[aria-pressed="true"]{background:var(--c-blue);border-color:var(--c-blue);color:#fff}
+.btn{font:inherit;font-weight:600;font-size:15px;padding:9px 18px;border-radius:10px;border:1px solid var(--c-blue);background:var(--c-blue);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--c-blue)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+@media (max-width:600px){ main{padding:16px 15px 60px} .card{padding:16px} }
+
+:root{--st-colw:860px;--st-hdr:rgba(245,245,247,.72);--st-surface:#fff;--st-fill:#e8e8ed;--st-fill2:#dfdfe4;--st-t1:#1d1d1f;--st-t2:#4a4a4e;--st-sep2:rgba(0,0,0,.08);--st-acc:#005ec4;--st-accq:rgba(0,94,196,.11)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--st-hdr:rgba(0,0,0,.66);--st-surface:#1c1c1e;--st-fill:#1c1c1e;--st-fill2:#2c2c2e;--st-t1:#f5f5f7;--st-t2:#b2b2b6;--st-sep2:rgba(255,255,255,.11);--st-acc:#4da3ff;--st-accq:rgba(77,163,255,.20)}}
+:root[data-theme="dark"]{--st-hdr:rgba(0,0,0,.66);--st-surface:#1c1c1e;--st-fill:#1c1c1e;--st-fill2:#2c2c2e;--st-t1:#f5f5f7;--st-t2:#b2b2b6;--st-sep2:rgba(255,255,255,.11);--st-acc:#4da3ff;--st-accq:rgba(77,163,255,.20)}
+[id]{scroll-margin-top:calc(var(--sthdrh,120px) + 14px)}
+.sthdr{position:sticky;top:0;z-index:50;background:var(--st-hdr);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--st-sep2);padding:13px 22px 12px;color:var(--st-t1);
+  font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,sans-serif;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-align:left}
+.sthdr .hwrap{max-width:calc(var(--st-colw) - 44px);margin:0 auto}
+.sthdr .htop{display:flex;align-items:center;gap:10px}
+.sthdr .htitle{flex:1;min-width:0}
+.sthdr h1{font:700 23px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,sans-serif;letter-spacing:-.022em;margin:0;color:var(--st-t1)}
+.sthdr .sub{color:var(--st-t2);font-size:13px;line-height:1.45;margin:2px 0 0;letter-spacing:-.003em}
+.sthdr .themebtn{font:inherit;font-size:13px;font-weight:500;line-height:1.5;padding:6px 12px;flex:none;
+  border-radius:9px;border:1px solid var(--st-sep2);background:var(--st-surface);color:var(--st-t1);cursor:pointer;
+  transition:background .16s ease}
+.sthdr .themebtn:hover{background:var(--st-fill2)}
+.sthdr .nav2{display:flex;gap:2px;flex-wrap:wrap;margin-top:9px}
+.sthdr .navlink{font-size:13px;font-weight:500;letter-spacing:-.006em;padding:4px 10px;border-radius:9px;
+  text-decoration:none;color:var(--st-t2);transition:background .14s ease,color .14s ease}
+.sthdr a.navlink:hover{background:var(--st-fill);color:var(--st-t1)}
+.sthdr .navlink.on{background:var(--st-fill2);color:var(--st-t1);font-weight:600}
+.sthdr a:focus-visible,.sthdr button:focus-visible{outline:none;box-shadow:0 0 0 3px var(--st-accq),0 0 0 1.5px var(--st-acc)}
+@media (max-width:640px){
+  .sthdr{padding:8px 15px 7px}
+  .sthdr .hwrap{max-width:none}
+  .sthdr h1{font-size:20px}
+  .sthdr .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+  .sthdr .nav2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:6px -15px 0;padding:0 15px;
+    overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(to right,#000 86%,transparent);
+    mask-image:linear-gradient(to right,#000 86%,transparent)}
+  .sthdr .nav2::-webkit-scrollbar{display:none}
+  .sthdr .navlink{flex:none;white-space:nowrap;padding:5px 10px}
+}
+@media print{
+  .sthdr{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:0 0 10px}
+  .sthdr .hwrap{max-width:none}
+  .sthdr .nav2,.sthdr .themebtn{display:none}
+}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin:6px 0 0}
+a.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;margin:0;transition:border-color .15s,transform .15s}
+a.card:hover{border-color:var(--c);transform:translateY(-2px)}
+a.card:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+.card .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--c);font-weight:600}
+.card h2{font-size:22px;margin:0}
+.card p{margin:0;color:var(--ink2)}
+.card .go{margin-top:auto;padding-top:6px;font-weight:700;color:var(--c)}
+.foot{margin-top:28px;font-size:13.5px;color:var(--ink3)}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}a.card:hover{transform:none}}
+</style>
+<script>
+(function(){
+  var k = "mbs-finals-theme", t = null, m = /[?&]theme=(light|dark)\b/.exec(location.search);
+  if (m){ t = m[1]; try { localStorage.setItem(k, t); } catch(e){} }
+  else { try { t = localStorage.getItem(k); } catch(e){} }
+  if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body>
+<div class="sthdr" id="studynav" role="banner">
+  <div class="hwrap">
+    <div class="htop">
+      <div class="htitle"><h1>MBS Finals Review</h1><p class="sub">Practice and review for the fall finals</p></div>
+      <button type="button" class="themebtn" id="theme" title="Light / dark" aria-label="Toggle theme">&#9789;</button>
+    </div>
+  </div>
+</div>
+<main>
+  <p class="lede">Practice questions and review tools for the fall finals. Each course has its own home page; your quiz progress is saved in this browser.</p>
+  <div class="cards">
+    <a class="card" href="patho/Patho_Final_Index.html" style="--c:var(--c-green)"><span class="k">MBS 5160 Pathophysiology</span><h2>Patho Final</h2><p>Endocrine and reproduction: practice quiz, three mock exams, hormone patterns, pathway diagrams, a disorder guide and summary sheets.</p><span class="go">Open →</span></a>
+  </div>
+  <p class="foot">Made for MBS peer tutoring. Check anything that matters against your course materials.</p>
+</main>
+<script>
+/* CUSM header: theme button, links that carry the current mode, and the
+   measured header height (--sthdrh) for anything that sits below it. */
+(function(){
+  var root = document.documentElement, sys = matchMedia("(prefers-color-scheme: dark)"), k = "mbs-finals-theme";
+  var b = document.getElementById("theme"), h = document.getElementById("studynav");
+  function current(){ return root.getAttribute("data-theme") || (sys.matches ? "dark" : "light"); }
+  function show(){
+    var d = current() === "dark";
+    b.innerHTML = d ? "&#9788;" : "&#9789;";
+    b.title = d ? "Switch to light" : "Switch to dark";
+    b.setAttribute("aria-label", b.title);
+    document.querySelectorAll("#studynav a.navlink, a[data-studyset]").forEach(function(a){
+      a.href = a.getAttribute("href").split("?")[0] + "?theme=" + current();
+    });
+  }
+  b.addEventListener("click", function(){
+    var t = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", t);
+    try { localStorage.setItem(k, t); } catch(e){}
+    show();
+  });
+  if (sys.addEventListener) sys.addEventListener("change", show);
+  function measure(){ root.style.setProperty("--sthdrh", h.offsetHeight + "px"); }
+  measure();
+  addEventListener("resize", measure);
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(h);
+  show();
+})();
+</script>
+</body>
+</html>
