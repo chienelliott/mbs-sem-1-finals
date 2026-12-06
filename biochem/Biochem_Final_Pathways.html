@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biochem Final Pathways</title>
+<style>
+:root{
+  --bg:#f5f5f7; --surface:#ffffff; --fill:#e8e8ed; --ink:#1d1d1f; --ink2:#4a4a4e; --ink3:#626266; --line:rgba(0,0,0,.08);
+  --c-blue:#2563c9; --c-pink:#c42f78; --c-green:#1d8045; --c-amber:#b8650a; --c-violet:#7445d6; --c-red:#c4302b;
+  --q-blue:rgba(37,99,201,.10); --q-green:rgba(29,128,69,.11); --q-red:rgba(196,48,43,.10); --q-amber:rgba(184,101,10,.12);
+  --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000; --surface:#1c1c1e; --fill:#2c2c2e; --ink:#f5f5f7; --ink2:#b2b2b6; --ink3:#939397; --line:rgba(255,255,255,.11);
+    --c-blue:#6ea6f7; --c-pink:#f27bb4; --c-green:#53c483; --c-amber:#f2a94a; --c-violet:#b296f6; --c-red:#ff6b62;
+    --q-blue:rgba(110,166,247,.16); --q-green:rgba(83,196,131,.16); --q-red:rgba(255,107,98,.16); --q-amber:rgba(242,169,74,.16);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000; --surface:#1c1c1e; --fill:#2c2c2e; --ink:#f5f5f7; --ink2:#b2b2b6; --ink3:#939397; --line:rgba(255,255,255,.11);
+  --c-blue:#6ea6f7; --c-pink:#f27bb4; --c-green:#53c483; --c-amber:#f2a94a; --c-violet:#b296f6; --c-red:#ff6b62;
+  --q-blue:rgba(110,166,247,.16); --q-green:rgba(83,196,131,.16); --q-red:rgba(255,107,98,.16); --q-amber:rgba(242,169,74,.16);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body)}
+main{max-width:860px;margin:0 auto;padding:22px 22px 80px}
+h2,h3{line-height:1.2;letter-spacing:-.01em}
+.lede{color:var(--ink2);margin:0 0 16px;max-width:64ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:20px 22px;margin:0 0 16px}
+.ref{font-size:.86em;color:var(--ink3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.chip{font:inherit;font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer;text-decoration:none}
+.chip:hover{color:var(--ink);border-color:var(--c-blue)}
+.chip[aria-pressed="true"]{background:var(--c-blue);border-color:var(--c-blue);color:#fff}
+.btn{font:inherit;font-weight:600;font-size:15px;padding:9px 18px;border-radius:10px;border:1px solid var(--c-blue);background:var(--c-blue);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--c-blue)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+@media (max-width:600px){ main{padding:16px 15px 60px} .card{padding:16px} }
+
+:root{--st-colw:860px;--st-hdr:rgba(245,245,247,.72);--st-surface:#fff;--st-fill:#e8e8ed;--st-fill2:#dfdfe4;--st-t1:#1d1d1f;--st-t2:#4a4a4e;--st-sep2:rgba(0,0,0,.08);--st-acc:#005ec4;--st-accq:rgba(0,94,196,.11)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--st-hdr:rgba(0,0,0,.66);--st-surface:#1c1c1e;--st-fill:#1c1c1e;--st-fill2:#2c2c2e;--st-t1:#f5f5f7;--st-t2:#b2b2b6;--st-sep2:rgba(255,255,255,.11);--st-acc:#4da3ff;--st-accq:rgba(77,163,255,.20)}}
+:root[data-theme="dark"]{--st-hdr:rgba(0,0,0,.66);--st-surface:#1c1c1e;--st-fill:#1c1c1e;--st-fill2:#2c2c2e;--st-t1:#f5f5f7;--st-t2:#b2b2b6;--st-sep2:rgba(255,255,255,.11);--st-acc:#4da3ff;--st-accq:rgba(77,163,255,.20)}
+[id]{scroll-margin-top:calc(var(--sthdrh,120px) + 14px)}
+.sthdr{position:sticky;top:0;z-index:50;background:var(--st-hdr);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--st-sep2);padding:13px 22px 12px;color:var(--st-t1);
+  font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,sans-serif;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-align:left}
+.sthdr .hwrap{max-width:calc(var(--st-colw) - 44px);margin:0 auto}
+.sthdr .htop{display:flex;align-items:center;gap:10px}
+.sthdr .htitle{flex:1;min-width:0}
+.sthdr h1{font:700 23px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,sans-serif;letter-spacing:-.022em;margin:0;color:var(--st-t1)}
+.sthdr .sub{color:var(--st-t2);font-size:13px;line-height:1.45;margin:2px 0 0;letter-spacing:-.003em}
+.sthdr .themebtn{font:inherit;font-size:13px;font-weight:500;line-height:1.5;padding:6px 12px;flex:none;
+  border-radius:9px;border:1px solid var(--st-sep2);background:var(--st-surface);color:var(--st-t1);cursor:pointer;
+  transition:background .16s ease}
+.sthdr .themebtn:hover{background:var(--st-fill2)}
+.sthdr .nav2{display:flex;gap:2px;flex-wrap:wrap;margin-top:9px}
+.sthdr .navlink{font-size:13px;font-weight:500;letter-spacing:-.006em;padding:4px 10px;border-radius:9px;
+  text-decoration:none;color:var(--st-t2);transition:background .14s ease,color .14s ease}
+.sthdr a.navlink:hover{background:var(--st-fill);color:var(--st-t1)}
+.sthdr .navlink.on{background:var(--st-fill2);color:var(--st-t1);font-weight:600}
+.sthdr a:focus-visible,.sthdr button:focus-visible{outline:none;box-shadow:0 0 0 3px var(--st-accq),0 0 0 1.5px var(--st-acc)}
+@media (max-width:640px){
+  .sthdr{padding:8px 15px 7px}
+  .sthdr .hwrap{max-width:none}
+  .sthdr h1{font-size:20px}
+  .sthdr .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+  .sthdr .nav2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:6px -15px 0;padding:0 15px;
+    overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(to right,#000 86%,transparent);
+    mask-image:linear-gradient(to right,#000 86%,transparent)}
+  .sthdr .nav2::-webkit-scrollbar{display:none}
+  .sthdr .navlink{flex:none;white-space:nowrap;padding:5px 10px}
+}
+@media print{
+  .sthdr{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:0 0 10px}
+  .sthdr .hwrap{max-width:none}
+  .sthdr .nav2,.sthdr .themebtn{display:none}
+}
+
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.tab{font:inherit;font-size:14px;font-weight:600;padding:6px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}
+.tab:hover{color:var(--ink);border-color:var(--c-blue)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
+.glabel{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-right:4px;min-width:74px}
+.chip[aria-pressed="true"]{background:var(--c-red);border-color:var(--c-red);color:#fff}
+.chip.reg[aria-pressed="true"]{background:var(--c-violet);border-color:var(--c-violet)}
+.chip.state[aria-pressed="true"]{background:var(--c-blue);border-color:var(--c-blue)}
+.chip.compare[aria-pressed="true"]{background:var(--c-green);border-color:var(--c-green)}
+.chip.normal[aria-pressed="true"]{background:var(--ink2);border-color:var(--ink2)}
+.mapwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 4px;position:relative;left:50%;transform:translateX(-50%);width:min(1160px,calc(100vw - 48px))}
+#map{display:block;width:100%;height:auto;margin:0 auto}
+.hint{font-size:13px;color:var(--ink3);margin:0 0 12px}
+svg text{font-family:var(--f-body);fill:var(--ink)}
+.colt{font-weight:700;font-size:13px}
+.cols{font-size:11.5px;fill:var(--ink3)}
+.zone rect{fill:none;stroke:var(--ink3);stroke-opacity:.45;stroke-width:1.3;stroke-dasharray:6 4}
+.zone.mito rect{fill:rgba(116,69,214,.07);stroke:var(--c-violet);stroke-opacity:.75;stroke-width:1.6;stroke-dasharray:none}
+.zone text{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;fill:var(--ink3)}
+.zone text.zs{font-weight:500;letter-spacing:0;text-transform:none}
+.zone.mito text{fill:var(--c-violet)}
+.node rect{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.node text.lb{font-size:13px;font-weight:600}
+.node text.lb.sub{font-weight:500;fill:var(--ink2)}
+.node.up rect{fill:var(--q-amber);stroke:var(--c-amber);stroke-width:2}
+.node.down rect{fill:var(--q-blue);stroke:var(--c-blue);stroke-width:2}
+.node.off rect{fill:var(--bg);stroke-dasharray:4 3}
+.node.off text.lb{fill:var(--ink3);font-weight:500;text-decoration:line-through}
+.node.on rect{fill:var(--q-green);stroke:var(--c-green);stroke-width:2}
+.node.same rect{stroke:var(--ink2);stroke-width:1.6}
+.node.ghost rect{stroke-dasharray:2 3}
+.node.site rect{stroke:var(--c-red);stroke-width:3;stroke-dasharray:none}
+.node.dim,.edge.dim{opacity:.35}
+.pill text{font-size:10.5px;font-weight:800;letter-spacing:.05em;fill:var(--bg)}
+.pill.up rect{fill:var(--c-amber)} .pill.down rect{fill:var(--c-blue)} .pill.same rect{fill:var(--ink2)} .pill.on rect{fill:var(--c-green)} .pill.off rect{fill:var(--ink3)}
+.pill.defect rect{fill:var(--c-red)} .pill.reg rect{fill:var(--c-violet)} .pill.state rect{fill:var(--c-blue)} .pill.compare rect{fill:var(--c-green)}
+.node .note{font-size:11px;font-weight:600;fill:var(--c-amber);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.node.down .note,.node.off .note,.node.same .note{fill:var(--ink2)}
+.node.site .note{fill:var(--c-red)}
+.edge .ln{fill:none;stroke:var(--ink3);stroke-width:1.5}
+.edge.inh .ln{stroke:var(--c-pink)}
+.edge.fb .ln{stroke:var(--c-pink);stroke-dasharray:5 4}
+.edge text{font-size:11px;fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.edge .arc{fill:none;stroke:var(--ink3);stroke-width:1.3}
+.edge text.io{font-size:11px;font-weight:600;fill:var(--c-violet)}
+.edge.tap{cursor:pointer}
+.edge.tap:hover .ln{stroke:var(--c-blue)} .edge.tap:hover text{fill:var(--c-blue)}
+.edge.cut .ln{stroke:var(--c-red);stroke-width:2.6;stroke-dasharray:none}
+.edge.cut text{fill:var(--c-red);font-weight:700}
+.edge.fast .ln{stroke:var(--c-green);stroke-width:3;stroke-dasharray:none}
+.edge.fast text{fill:var(--c-green);font-weight:700}
+.edge .x{display:none;stroke:var(--c-red);stroke-width:2.8}
+.edge.cut .x{display:inline}
+.edge .hit{fill:none;stroke:transparent;stroke-width:14}
+.mA path{fill:var(--ink3)} .mI path{stroke:var(--c-pink);stroke-width:2.4} .mR path{fill:var(--c-red)} .mG path{fill:var(--c-green)} .mRI path{stroke:var(--c-red);stroke-width:2.6}
+.info{font-size:14px;color:var(--ink2);min-height:1.5em;margin:0 0 12px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13px;color:var(--ink2);margin:0 0 6px}
+.legend b{font-weight:700}
+.tg{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.05em;padding:1px 7px;border-radius:8px;color:var(--bg);margin-right:4px}
+.tg.up{background:var(--c-amber)} .tg.down{background:var(--c-blue)} .tg.same{background:var(--ink2)} .tg.on{background:var(--c-green)} .tg.off{background:var(--ink3)} .tg.cause{background:var(--c-violet)} .tg.fast{background:var(--c-green)} .tg.cut{background:var(--c-red)}
+.head{margin:4px 0 2px;min-height:1.5em}
+.head b{font-size:16px}
+.head .rule{margin:2px 0 4px 8px;font-size:14px}
+.head p{margin:2px 0 0;color:var(--ink2);font-size:14px}
+.sum h2{font-size:clamp(19px,3vw,22px);margin:0 0 4px}
+.kind{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 2px}
+.rule{display:inline-block;font-weight:700;color:var(--c-red);background:var(--q-red);border-radius:8px;padding:3px 10px;margin:4px 0 12px}
+.rule.reg{color:var(--c-violet);background:rgba(116,69,214,.12)} .rule.state{color:var(--c-blue);background:var(--q-blue)} .rule.compare{color:var(--c-green);background:var(--q-green)}
+.sum table{border-collapse:collapse;width:100%}
+.sum th,.sum td{text-align:left;vertical-align:top;padding:7px 8px;border-top:1px solid var(--line)}
+.sum th{width:28%;font-weight:600;color:var(--ink2)}
+.sum p{margin:0 0 10px}
+@media (max-width:600px){ .glabel{min-width:0;width:100%} }
+</style>
+<script>
+(function(){
+  var k = "mbs-finals-theme", t = null, m = /[?&]theme=(light|dark)\b/.exec(location.search);
+  if (m){ t = m[1]; try { localStorage.setItem(k, t); } catch(e){} }
+  else { try { t = localStorage.getItem(k); } catch(e){} }
+  if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body>
+<div class="sthdr" id="studynav" role="banner">
+  <div class="hwrap">
+    <div class="htop">
+      <div class="htitle"><h1>Pathways</h1><p class="sub">MBS 5110 Cellular Biochemistry · Fuel Metabolism</p></div>
+      <button type="button" class="themebtn" id="theme" title="Light / dark" aria-label="Toggle theme">&#9789;</button>
+    </div>
+    <nav class="nav2" aria-label="Biochem Final"><a class="navlink" href="../index.html">← All finals</a><a class="navlink" href="Biochem_Final_Index.html">Home</a><a class="navlink" href="Biochem_Final_Practice.html">Practice quiz</a><a class="navlink" href="Biochem_Final_Mock_Exams.html">Mock exams</a><a class="navlink" href="Biochem_Final_Regulation_Drill.html">Regulation drill</a><span class="navlink on" aria-current="page">Pathways</span><a class="navlink" href="Biochem_Final_Summary_Sheets.html">Summary sheets</a></nav>
+  </div>
+</div>
+<main>
+  <p class="lede">Each tab is one pathway, drawn with its enzymes and cofactors. The dashed outline is the cytosol and the shaded purple box is the mitochondrial matrix, so you can see where each step happens; an arrow that crosses the purple line is a transport step. Pick a body state, regulator or enzyme defect: steps that speed up turn green, steps that slow or stop are crossed out in red, levels that rise or fall are tagged, and everything left alone fades. A small curved arrow beside a step shows what goes in (where it starts) and what comes off (at its arrowhead), such as NADP⁺ in and NADPH out. Tap a step's label or arrow for what it does.</p>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Pathway"></div>
+  <div id="chips"></div>
+  <div class="head" id="head" aria-live="polite"></div>
+  <div class="legend" id="legend"><span><b style="color:var(--c-green)">green arrow</b> step speeds up</span><span>red <b style="color:var(--c-red)">✕</b> step slows or stops</span><span><span class="tg cause">ACTS HERE</span>where a regulator acts</span><span><span class="tg up">↑ HIGH</span><span class="tg down">↓ LOW</span>level rises or falls</span><span><span class="tg on">ACTIVE</span><span class="tg off">OFF</span>pathway runs or not</span><span>faded: not changed</span></div>
+  <div class="mapwrap"><svg id="map" role="img" aria-labelledby="mapTitle"><title id="mapTitle">Pathway</title></svg></div>
+  <p class="hint">On a narrow screen, scroll the diagram sideways.</p>
+  <p class="info" id="info" aria-live="polite"></p>
+  <section class="card sum" id="sum" aria-live="polite"></section>
+</main>
+<script>
+/* CUSM header: theme button, links that carry the current mode, and the
+   measured header height (--sthdrh) for anything that sits below it. */
+(function(){
+  var root = document.documentElement, sys = matchMedia("(prefers-color-scheme: dark)"), k = "mbs-finals-theme";
+  var b = document.getElementById("theme"), h = document.getElementById("studynav");
+  function current(){ return root.getAttribute("data-theme") || (sys.matches ? "dark" : "light"); }
+  function show(){
+    var d = current() === "dark";
+    b.innerHTML = d ? "&#9788;" : "&#9789;";
+    b.title = d ? "Switch to light" : "Switch to dark";
+    b.setAttribute("aria-label", b.title);
+    document.querySelectorAll("#studynav a.navlink, a[data-studyset]").forEach(function(a){
+      a.href = a.getAttribute("href").split("?")[0] + "?theme=" + current();
+    });
+  }
+  b.addEventListener("click", function(){
+    var t = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", t);
+    try { localStorage.setItem(k, t); } catch(e){}
+    show();
+  });
+  if (sys.addEventListener) sys.addEventListener("change", show);
+  function measure(){ root.style.setProperty("--sthdrh", h.offsetHeight + "px"); }
+  measure();
+  addEventListener("resize", measure);
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(h);
+  show();
+})();
+</script>
+<script>
+(function(){
+  var D = {"paths":[{"id":"glycogen","tab":"Glycogen","intro":"Synthesis (right): glucose → glucose 6-phosphate → glucose 1-phosphate → UDP-glucose → glycogen. Degradation (left): glycogen → glucose 1-phosphate → glucose 6-phosphate, which the liver alone turns into free glucose. Both run in the cytosol. Synthase is active dephosphorylated; phosphorylase is active phosphorylated.","nodes":{"glycogen":{"l":["Glycogen"],"c":1,"r":0,"g":0},"free":{"l":["Free glucose","(small amount)"],"c":0,"r":1,"g":0},"udpg":{"l":["UDP-glucose"],"c":2,"r":1,"g":0},"g1p":{"l":["Glucose 1-phosphate"],"c":1,"r":2,"g":0},"g6p":{"l":["Glucose 6-phosphate"],"c":1,"r":3,"g":0},"fates":{"l":["Glycolysis, pentose","phosphate pathway"],"c":2,"r":3,"g":0},"blood":{"l":["Free glucose","to the blood (liver)"],"c":0,"r":4,"g":0},"glc":{"l":["Glucose","entering the cell"],"c":2,"r":4,"g":0}},"edges":[{"f":"glc","t":"g6p","k":"step","l":"hexokinase /\nglucokinase (liver)","s":"hk","d":"Hexokinase, or glucokinase in the liver, uses ATP to phosphorylate glucose to glucose 6-phosphate.","io":{"i":["ATP"],"o":["ADP"]}},{"f":"g1p","t":"g6p","k":"step","l":"phosphoglucomutase\n(both directions)","s":"pgm","d":"Phosphoglucomutase interconverts glucose 1-phosphate and glucose 6-phosphate; it is the one enzyme used in both synthesis and degradation."},{"f":"g1p","t":"udpg","k":"step","l":"UDP-glucose\npyrophosphorylase","s":"ugp","d":"UDP-glucose pyrophosphorylase joins glucose 1-phosphate to UTP, making UDP-glucose and PPi.","io":{"i":["UTP"],"o":["PPi"]}},{"f":"udpg","t":"glycogen","k":"step","l":"glycogen synthase +\nbranching enzyme","s":"gs","d":"Glycogen synthase adds glucose from UDP-glucose to a glycogen primer, releasing UDP; the branching enzyme (4:6-transferase) makes branches. Synthase is active when dephosphorylated.","io":{"i":[],"o":["UDP"]}},{"f":"glycogen","t":"g1p","k":"step","l":"glycogen\nphosphorylase","s":"gp","d":"Glycogen phosphorylase uses Pi to release glucose 1-phosphate. It is active when phosphorylated; AMP activates and glucose inhibits it allosterically.","io":{"i":["Pi"],"o":[]}},{"f":"glycogen","t":"free","k":"step","l":"debrancher","s":"deb","d":"The debrancher enzyme releases a small amount of free glucose at branch points."},{"f":"g6p","t":"fates","k":"step","l":"","s":"glyc","d":"Glucose 6-phosphate enters glycolysis (in muscle: ATP, lactate, CO₂), the pentose phosphate pathway or other pathways."},{"f":"g6p","t":"blood","k":"step","l":"glucose 6-phosphatase\n(liver only)","s":"g6pase","d":"Glucose 6-phosphatase, in the liver only, removes Pi to give free glucose that leaves for the blood. Muscle lacks it.","io":{"i":[],"o":["Pi"]}}],"lesions":[{"name":"Fed liver (insulin and glucose high)","kind":"state","site":[],"fast":["hk","ugp","gs"],"cut":["gp"],"show":[],"up":["glycogen"],"down":[],"same":[],"on":[],"off":[],"notes":{"glycogen":"stored"},"rows":[{"k":"Insulin","v":"promotes dephosphorylation (protein phosphatase): synthase active, phosphorylase inactive"},{"k":"Glucose","v":"allosteric inhibitor of glycogen phosphorylase in the liver"},{"k":"Result","v":"glucose is stored as glycogen"}],"rule":"Synthase on, phosphorylase off","ref":"Glycogen p. 13–15; Integration p. 23"},{"name":"Fasting liver (glucagon high)","kind":"state","site":[],"fast":["gp","deb","g6pase"],"cut":["gs"],"show":[],"up":["blood"],"down":["glycogen"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Glucagon","v":"promotes phosphorylation: phosphorylase active, synthase inactive"},{"k":"Result","v":"liver glycogen is broken down and glucose is released to the blood"},{"k":"How long","v":"liver glycogen lasts about a day of fasting"}],"rule":"Phosphorylase on, synthase off","ref":"Glycogen p. 12–13; Gluconeogenesis p. 6–7"},{"name":"Exercising muscle","kind":"state","site":[],"fast":["gp","glyc"],"cut":["gs","g6pase"],"show":[],"up":["fates"],"down":["glycogen"],"same":[],"on":[],"off":[],"notes":{"blood":"no glucose 6-phosphatase in muscle","fates":"ATP for contraction"},"rows":[{"k":"Epinephrine","v":"promotes phosphorylation: phosphorylase active, synthase inactive"},{"k":"AMP","v":"allosteric activator of glycogen phosphorylase"},{"k":"Calcium","v":"promotes phosphorylation of glycogen phosphorylase"},{"k":"Fate","v":"glucose 6-phosphate enters glycolysis in the muscle; muscle cannot release glucose to the blood"}],"rule":"Glycogen to glycolysis, not to the blood","ref":"Glycogen p. 5, 12–15"},{"name":"Insulin","kind":"reg","site":["glycogen"],"fast":["gs"],"cut":["gp"],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"How","v":"promotes dephosphorylation of glycogen synthase (active) and glycogen phosphorylase (inactive)"},{"k":"Where","v":"liver and muscle: glucose storage as glycogen"}],"rule":"Dephosphorylation: synthesis","ref":"Glycogen p. 13, 15; Integration p. 23"},{"name":"Glucagon (liver) or epinephrine","kind":"reg","site":["glycogen"],"fast":["gp"],"cut":["gs"],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"How","v":"promote phosphorylation of glycogen synthase (inactive) and glycogen phosphorylase (active)"},{"k":"Glucagon","v":"acts on the liver; no effect on skeletal muscle"}],"rule":"Phosphorylation: degradation","ref":"Glycogen p. 13, 15; Integration p. 25–26"},{"name":"AMP (muscle)","kind":"reg","site":["glycogen"],"fast":["gp"],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"How","v":"allosteric activator of glycogen phosphorylase"},{"k":"When","v":"ATP is being used, as in working muscle"}],"rule":"Activates phosphorylase","ref":"Glycogen p. 14–15"},{"name":"Calcium (muscle)","kind":"reg","site":["glycogen"],"fast":["gp"],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"How","v":"promotes phosphorylation of glycogen phosphorylase"},{"k":"When","v":"muscle contraction"}],"rule":"Activates phosphorylase","ref":"Glycogen p. 14–15"},{"name":"Glucose (liver)","kind":"reg","site":["glycogen"],"fast":[],"cut":["gp"],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"How","v":"allosteric inhibitor of glycogen phosphorylase"},{"k":"Result","v":"inhibits degradation and favors glycogen synthesis"}],"rule":"Inhibits phosphorylase","ref":"Glycogen p. 14–15"},{"name":"Glucose 6-phosphatase deficiency (liver)","kind":"defect","site":["blood"],"fast":[],"cut":["g6pase"],"show":[],"up":["g6p"],"down":["blood"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Block","v":"glucose 6-phosphate cannot be converted to free glucose"},{"k":"Effect","v":"liver glycogen degradation and gluconeogenesis can no longer supply blood glucose"},{"k":"Finding","v":"low blood glucose during fasting"}],"rule":"Fasting hypoglycemia","ref":"Glycogen p. 5, 9; Gluconeogenesis p. 14, 20"}],"ref":"Glycogen p. 5, 7–9, 11–15","normal":[{"k":"Rate-limiting","v":"glycogen synthase (synthesis), glycogen phosphorylase (degradation)"},{"k":"Shared enzyme","v":"phosphoglucomutase"},{"k":"Uses","v":"ATP (hexokinase) and UTP (UDP-glucose) in synthesis; Pi in degradation"},{"k":"Liver vs muscle","v":"liver glycogen maintains blood glucose; muscle glycogen fuels the muscle"}],"cols":null,"base":{},"zones":[{"k":"cyto","l":"Cytosol","c0":0,"r0":0,"c1":2,"r1":3,"b":0}]},{"id":"ppp","tab":"Pentose phosphate","intro":"Oxidative phase (top row): glucose 6-phosphate → ribulose 5-phosphate, making 2 NADPH and releasing CO₂. Nonoxidative phase (right): ribulose 5-phosphate becomes ribose 5-phosphate for nucleotides, or is rearranged into glycolytic intermediates. All in the cytosol.","nodes":{"glc":{"l":["Glucose"],"c":0,"r":0,"g":0},"g6p":{"l":["Glucose 6-phosphate"],"c":0,"r":1,"g":0},"lac":{"l":["6-Phospho-","gluconolactone"],"c":1,"r":1,"g":0},"pg":{"l":["6-Phosphogluconate"],"c":2,"r":1,"g":0},"ru5p":{"l":["Ribulose 5-phosphate"],"c":3,"r":1,"g":0},"nadph":{"l":["NADPH","(2 per glucose 6-P)"],"c":0,"r":2,"g":0},"uses":{"l":["Fatty acid synthesis,","glutathione, detox"],"c":0,"r":3,"g":0},"r5p":{"l":["Ribose 5-phosphate"],"c":3,"r":2,"g":0},"nuc":{"l":["Nucleotides, coenzymes,","RNA, DNA"],"c":3,"r":3,"g":0},"x5p":{"l":["Xylulose 5-phosphate"],"c":4,"r":2,"g":0},"gi":{"l":["Fructose 6-P +","glyceraldehyde 3-P"],"c":4,"r":3,"g":0},"glycol":{"l":["Glycolysis"],"c":4,"r":4,"g":0}},"edges":[{"f":"glc","t":"g6p","k":"step","l":"hexokinase /\nglucokinase","s":"hk","d":"Glucose is phosphorylated to glucose 6-phosphate (ATP → ADP).","io":{"i":["ATP"],"o":["ADP"]}},{"f":"g6p","t":"lac","k":"step","l":"G6PD","s":"g6pd","d":"Glucose 6-phosphate dehydrogenase (G6PD), the rate-limiting enzyme, makes the first NADPH. NADPH inhibits it.","io":{"i":["NADP⁺"],"o":["NADPH"]}},{"f":"lac","t":"pg","k":"step","l":"glucono-\nlactonase","s":"gl","d":"Gluconolactonase hydrolyzes the lactone (H₂O).","io":{"i":["H₂O"],"o":["H⁺"]}},{"f":"pg","t":"ru5p","k":"step","l":"6-PG DH","s":"pgd","d":"6-Phosphogluconate dehydrogenase makes the second NADPH and releases CO₂.","io":{"i":["NADP⁺"],"o":["NADPH","CO₂"]}},{"f":"nadph","t":"g6p","k":"inh","l":"inhibits G6PD","s":"","d":"NADPH, the product, inhibits glucose 6-phosphate dehydrogenase (product inhibition)."},{"f":"nadph","t":"uses","k":"stim","l":"","s":"","d":"NADPH is used for detoxification (glutathione reduction) and reductive synthesis such as fatty acid synthesis."},{"f":"ru5p","t":"r5p","k":"step","l":"isomerase","s":"iso","d":"The isomerase converts ribulose 5-phosphate to ribose 5-phosphate."},{"f":"r5p","t":"nuc","k":"step","l":"","s":"nucuse","d":"Ribose 5-phosphate is used to make nucleotides, coenzymes, RNA and DNA."},{"f":"ru5p","t":"x5p","k":"step","l":"epimerase","s":"epi","d":"The epimerase converts ribulose 5-phosphate to xylulose 5-phosphate."},{"f":"x5p","t":"gi","k":"step","l":"transketolase,\ntransaldolase","s":"tk","d":"Transketolase and transaldolase rearrange xylulose 5-P and ribose 5-P (via sedoheptulose 7-P and erythrose 4-P) into fructose 6-P and glyceraldehyde 3-P."},{"f":"r5p","t":"gi","k":"step","l":"","s":"tk","d":"Ribose 5-phosphate also feeds the transketolase reactions."},{"f":"gi","t":"glycol","k":"step","l":"","s":"toglyc","d":"Fructose 6-phosphate and glyceraldehyde 3-phosphate are glycolytic intermediates."}],"lesions":[{"name":"Little NADPH used (NADPH high)","kind":"state","site":["nadph"],"fast":[],"cut":["g6pd"],"show":[],"up":["nadph"],"down":["lac","pg","ru5p"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Control","v":"NADPH inhibits glucose 6-phosphate dehydrogenase, the rate-limiting enzyme"},{"k":"Result","v":"the oxidative phase slows"}],"rule":"NADPH inhibits G6PD","ref":"PPP p. 12"},{"name":"Fed liver making fatty acids","kind":"state","site":[],"fast":["g6pd","gl","pgd"],"cut":[],"show":[],"up":["uses"],"down":["nadph"],"same":[],"on":[],"off":[],"notes":{"nadph":"used as fast as it is made"},"rows":[{"k":"Demand","v":"fatty acid synthase uses 14 NADPH per palmitate"},{"k":"Control","v":"NADPH falls, so inhibition of G6PD is relieved and the oxidative phase speeds up"},{"k":"Note","v":"the pathway runs according to the need for NADPH"}],"rule":"NADPH used, G6PD released","ref":"PPP p. 12; FA synthesis p. 8; Integration p. 15"},{"name":"Dividing cell needing ribose","kind":"state","site":[],"fast":["iso","nucuse"],"cut":[],"show":[],"up":["r5p","nuc"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Use","v":"ribose 5-phosphate for nucleotides, coenzymes, RNA and DNA"}],"rule":"Ribose 5-phosphate to nucleotides","ref":"PPP p. 4, 9"},{"name":"Oxidative vs nonoxidative phase","kind":"compare","site":["g6p","ru5p"],"fast":[],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":["lac","pg","nadph"],"off":[],"notes":{},"rows":[{"k":"Oxidative","v":"glucose 6-P → ribulose 5-P; makes 2 NADPH and 1 CO₂ per glucose 6-P"},{"k":"Nonoxidative","v":"interconverts sugars: ribose 5-P for nucleotides; fructose 6-P and glyceraldehyde 3-P for glycolysis"},{"k":"Totals","v":"3 glucose 6-P give 6 NADPH and 3 CO₂"},{"k":"Location","v":"both phases in the cytosol"}],"rule":"NADPH vs sugars","ref":"PPP p. 4, 6, 9, 10"}],"ref":"PPP p. 4, 6, 9, 10, 12","normal":[{"k":"Rate-limiting","v":"glucose 6-phosphate dehydrogenase, inhibited by NADPH"},{"k":"NADPH uses","v":"fatty acid synthesis, glutathione reduction, other detoxification"},{"k":"Glycolytic products","v":"fructose 6-phosphate and glyceraldehyde 3-phosphate"}],"cols":null,"base":{},"zones":[{"k":"cyto","l":"Cytosol","c0":0,"r0":0,"c1":4,"r1":4,"b":0}]},{"id":"gng","tab":"Gluconeogenesis","intro":"Glucose is made from pyruvate by running the reversible glycolytic steps backward and bypassing the three irreversible ones with four enzymes: pyruvate carboxylase (matrix), PEP carboxykinase, fructose 1,6-bisphosphatase and glucose 6-phosphatase. Lactate and alanine enter as pyruvate, glycerol as DHAP.","nodes":{"glc":{"l":["Glucose","to the blood"],"c":0,"r":0,"g":0},"g6p":{"l":["Glucose 6-phosphate"],"c":0,"r":1,"g":0},"f6p":{"l":["Fructose 6-phosphate"],"c":0,"r":2,"g":0},"f16":{"l":["Fructose","1,6-bisphosphate"],"c":0,"r":3,"g":0},"glyc":{"l":["Glycerol","(from adipose)"],"c":1,"r":3,"g":0},"trio":{"l":["DHAP ⇄","glyceraldehyde 3-P"],"c":0,"r":4,"g":0},"g3p":{"l":["Glycerol 3-phosphate"],"c":1,"r":4,"g":0},"pep":{"l":["Phosphoenolpyruvate"],"c":0,"r":5,"g":0},"coaa":{"l":["Oxaloacetate","(cytosol)"],"c":0,"r":6,"g":0},"oaa":{"l":["Oxaloacetate","(matrix)"],"c":1,"r":6,"g":0},"pyr":{"l":["Pyruvate"],"c":1,"r":7,"g":0},"lac":{"l":["Lactate","(from RBCs, muscle)"],"c":2,"r":7,"g":0},"ala":{"l":["Alanine","(from muscle)"],"c":2,"r":8,"g":0},"acoa":{"l":["Acetyl CoA, NADH","(fatty acid oxidation)"],"c":1,"r":8,"g":0}},"edges":[{"f":"g6p","t":"glc","k":"step","l":"glucose 6-phosphatase\n(ER, liver)","s":"g6pase","d":"Glucose 6-phosphatase, in the endoplasmic reticulum, releases free glucose. Its expression rises in fasting; fasting glucose is below glucokinase's Km, so glucose is not rephosphorylated."},{"f":"f6p","t":"g6p","k":"step","l":"phosphoglucose isomerase","s":"pgi","d":"Shared with glycolysis (reversible)."},{"f":"f16","t":"f6p","k":"step","l":"fructose\n1,6-bisphosphatase","s":"fbp","d":"Fructose 1,6-bisphosphatase bypasses PFK-1. AMP and fructose 2,6-bisphosphate inhibit it (and activate PFK-1); in fasting both are low."},{"f":"trio","t":"f16","k":"step","l":"aldolase","s":"ald","d":"Aldolase joins DHAP and glyceraldehyde 3-phosphate (shared with glycolysis)."},{"f":"pep","t":"trio","k":"step","l":"reversible glycolytic\nsteps (each ×2)","s":"rev","d":"Enolase, phosphoglyceromutase, phosphoglycerate kinase (ATP) and glyceraldehyde 3-phosphate dehydrogenase (NADH) run in reverse, twice per glucose."},{"f":"oaa","t":"coaa","k":"step","l":"leaves as malate\nor aspartate","s":"exit","d":"Oxaloacetate cannot cross the mitochondrial membrane as itself: it leaves either as malate (reduced by NADH in the matrix, reoxidized to oxaloacetate in the cytosol) or as aspartate."},{"f":"coaa","t":"pep","k":"step","l":"PEP carboxykinase","s":"pepck","d":"PEP carboxykinase uses GTP and releases CO₂. Glucagon, epinephrine and cortisol increase its mRNA and protein expression.","io":{"i":["GTP"],"o":["GDP","CO₂"]}},{"f":"pyr","t":"oaa","k":"step","l":"pyruvate carboxylase\n(matrix; biotin)","s":"pc","d":"Pyruvate carboxylase, in the mitochondrial matrix, adds CO₂ to pyruvate using biotin and ATP. Acetyl CoA activates it.","io":{"i":["CO₂","ATP"],"o":["ADP","Pi"]}},{"f":"pyr","t":"acoa","k":"step","l":"PDH complex","s":"pdh","d":"The pyruvate dehydrogenase complex makes acetyl CoA from pyruvate. In fasting, acetyl CoA and NADH from fatty acid oxidation inhibit it, saving pyruvate for glucose."},{"f":"lac","t":"pyr","k":"step","l":"lactate DH","s":"ldh","d":"Lactate dehydrogenase converts lactate to pyruvate (NAD⁺ → NADH)."},{"f":"ala","t":"pyr","k":"step","l":"alanine\naminotransferase","s":"alt","d":"Alanine aminotransferase transfers alanine's amino group to α-ketoglutarate, giving pyruvate and glutamate."},{"f":"glyc","t":"g3p","k":"step","l":"glycerol kinase\n(liver)","s":"gk","d":"Glycerol kinase phosphorylates glycerol using ATP.","io":{"i":["ATP"],"o":["ADP"]}},{"f":"g3p","t":"trio","k":"step","l":"G3P DH","s":"g3pdh","d":"Glycerol 3-phosphate dehydrogenase converts glycerol 3-phosphate to DHAP (NAD⁺ → NADH).","io":{"i":["NAD⁺"],"o":["NADH"]}}],"lesions":[{"name":"Fasting","kind":"state","site":[],"fast":["pc","pepck","fbp","g6pase","exit","rev","ald","pgi"],"cut":["pdh"],"show":[],"up":["glc","acoa"],"down":[],"same":[],"on":[],"off":[],"notes":{"oaa":"pyruvate sent here, not to acetyl CoA"},"rows":[{"k":"Acetyl CoA","v":"from fatty acid oxidation: activates pyruvate carboxylase; with NADH inhibits pyruvate dehydrogenase"},{"k":"Hormones","v":"glucagon, epinephrine and cortisol increase PEP carboxykinase expression"},{"k":"AMP, fructose 2,6-bisphosphate","v":"low, so fructose 1,6-bisphosphatase is not inhibited"},{"k":"Glucose 6-phosphatase","v":"expression increased; blood glucose is below glucokinase's Km"},{"k":"Precursors","v":"lactate, alanine and other amino acids, glycerol"}],"rule":"All four bypass enzymes on","ref":"Gluconeogenesis p. 17–21"},{"name":"Fed","kind":"state","site":[],"fast":[],"cut":["fbp"],"show":[],"up":[],"down":["glc"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Source of blood glucose","v":"the meal (ingested glucose), so gluconeogenesis is not needed"},{"k":"AMP, fructose 2,6-bisphosphate","v":"high, inhibiting fructose 1,6-bisphosphatase and activating PFK-1 (glycolysis)"},{"k":"Hormones","v":"insulin high; glucagon low"}],"rule":"Glycolysis favored","ref":"Gluconeogenesis p. 6, 19; Integration p. 15"},{"name":"Acetyl CoA (fatty acid oxidation)","kind":"reg","site":["acoa"],"fast":["pc"],"cut":["pdh"],"show":[],"up":["oaa"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Activates","v":"pyruvate carboxylase"},{"k":"Inhibits","v":"pyruvate dehydrogenase complex (with NADH)"},{"k":"Result","v":"pyruvate goes to oxaloacetate and on to glucose"}],"rule":"Pyruvate to oxaloacetate","ref":"Gluconeogenesis p. 17, 21"},{"name":"Glucagon, epinephrine, cortisol","kind":"reg","site":["pep"],"fast":["pepck"],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"How","v":"activate signaling that increases PEP carboxykinase mRNA and protein expression"},{"k":"Glucagon also","v":"inactivates pyruvate kinase (via cAMP), so PEP is not turned back into pyruvate"}],"rule":"More PEP carboxykinase","ref":"Gluconeogenesis p. 12, 18, 21"},{"name":"AMP and fructose 2,6-bisphosphate high","kind":"reg","site":["f16"],"fast":[],"cut":["fbp"],"show":[],"up":["f16"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Effect","v":"inhibit fructose 1,6-bisphosphatase; activate PFK-1"},{"k":"When","v":"high when glycolysis is favored; low in fasting"}],"rule":"Fructose 1,6-bisphosphatase off","ref":"Gluconeogenesis p. 19"},{"name":"Glucose 6-phosphatase deficiency","kind":"defect","site":["glc"],"fast":[],"cut":["g6pase"],"show":[],"up":["g6p"],"down":["glc"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Block","v":"the last step of both gluconeogenesis and liver glycogen degradation"},{"k":"Effect","v":"no precursor, glycerol included, can raise blood glucose"},{"k":"Finding","v":"hypoglycemia with fasting"}],"rule":"Fasting hypoglycemia","ref":"Gluconeogenesis p. 14, 21; Glycogen p. 5"},{"name":"Glycerol as the precursor","kind":"compare","site":["glyc"],"fast":["gk","g3pdh","ald","fbp","pgi","g6pase"],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Entry","v":"glycerol kinase (liver) → glycerol 3-phosphate → DHAP"},{"k":"Skips","v":"pyruvate carboxylase and PEP carboxykinase"},{"k":"Source","v":"adipose lipolysis in fasting"}],"rule":"Enters at DHAP","ref":"Gluconeogenesis p. 10, 14; Lipids p. 11"},{"name":"Lactate or alanine as the precursor","kind":"compare","site":["lac","ala"],"fast":["ldh","alt","pc","exit","pepck","rev"],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Entry","v":"both become pyruvate (lactate DH; alanine aminotransferase)"},{"k":"Cost","v":"2 pyruvate + 4 ATP + 2 GTP + 2 NADH → 1 glucose"}],"rule":"Enter at pyruvate","ref":"Gluconeogenesis p. 10, 22"}],"ref":"Gluconeogenesis p. 10, 12–14, 16–22","normal":[{"k":"Unique enzymes","v":"pyruvate carboxylase, PEP carboxykinase, fructose 1,6-bisphosphatase, glucose 6-phosphatase"},{"k":"Energy","v":"2 pyruvate + 4 ATP + 2 GTP + 2 NADH → glucose"},{"k":"Location","v":"starts in the mitochondrial matrix, then cytosol; glucose 6-phosphatase in the ER"},{"k":"Blood glucose","v":"fed: meal; fasting: glycogenolysis + gluconeogenesis; starved: gluconeogenesis"}],"cols":null,"base":{},"zones":[{"k":"cyto","l":"Cytosol (liver)","c0":0,"r0":1,"c1":2,"r1":8,"b":0},{"k":"mito","l":"Mitochondrial matrix","c0":1,"r0":6,"c1":1,"r1":8,"b":1}]},{"id":"fao","tab":"Fatty acid oxidation","intro":"Fatty acids are activated to fatty acyl CoA, carried into the mitochondrial matrix by carnitine (CPT I, translocase, CPT II), then shortened by 2 carbons per round of β-oxidation. Each round makes 1 FAD(2H), 1 NADH and 1 acetyl CoA.","nodes":{"fa":{"l":["Fatty acid","(cytosol)"],"c":0,"r":0,"g":0},"facoa":{"l":["Fatty acyl CoA"],"c":1,"r":0,"g":0},"carn":{"l":["Fatty acyl carnitine"],"c":2,"r":0,"g":0},"mal":{"l":["Malonyl CoA","(fed state)"],"c":3,"r":0,"g":1},"macoa":{"l":["Fatty acyl CoA","(matrix)"],"c":2,"r":1,"g":0},"enoyl":{"l":["Fatty enoyl CoA"],"c":2,"r":2,"g":0},"hydroxy":{"l":["β-Hydroxyacyl CoA"],"c":2,"r":3,"g":0},"keto":{"l":["β-Ketoacyl CoA"],"c":2,"r":4,"g":0},"short":{"l":["Fatty acyl CoA","2 carbons shorter"],"c":1,"r":4,"g":0},"acetyl":{"l":["Acetyl CoA"],"c":2,"r":5,"g":0},"tca":{"l":["TCA cycle"],"c":1,"r":6,"g":0},"kb":{"l":["Ketone bodies","(liver)"],"c":3,"r":6,"g":0}},"edges":[{"f":"fa","t":"facoa","k":"step","l":"fatty acyl CoA\nsynthetase","s":"act","d":"Fatty acyl CoA synthetase (outer mitochondrial membrane, cytosolic side) uses ATP → AMP + 2 Pi.","io":{"i":["ATP","CoA"],"o":["AMP","2 Pi"]}},{"f":"facoa","t":"carn","k":"step","l":"CPT I","s":"cpt1","d":"Carnitine palmitoyl transferase I (outer mitochondrial membrane) swaps CoA for carnitine. Malonyl CoA inhibits it.","io":{"i":["carnitine"],"o":["CoA"]}},{"f":"carn","t":"macoa","k":"step","l":"translocase,\nCPT II","s":"cpt2","d":"The carnitine:acylcarnitine translocase carries fatty acyl carnitine across the inner membrane; CPT II regenerates fatty acyl CoA in the matrix.","io":{"i":["CoA"],"o":["carnitine"]}},{"f":"mal","t":"carn","k":"inh","l":"inhibits CPT I","s":"","d":"Malonyl CoA, made by acetyl CoA carboxylase when fatty acids are being synthesized, inhibits CPT I."},{"f":"macoa","t":"enoyl","k":"step","l":"acyl CoA DH","s":"b1","d":"Acyl CoA dehydrogenase: first oxidation, FAD-linked.","io":{"i":["FAD"],"o":["FAD(2H)"]}},{"f":"enoyl","t":"hydroxy","k":"step","l":"enoyl CoA hydratase","s":"b2","d":"Enoyl CoA hydratase adds water.","io":{"i":["H₂O"],"o":[]}},{"f":"hydroxy","t":"keto","k":"step","l":"β-hydroxyacyl CoA DH","s":"b3","d":"β-Hydroxyacyl CoA dehydrogenase: second oxidation, NAD⁺-linked.","io":{"i":["NAD⁺"],"o":["NADH"]}},{"f":"keto","t":"short","k":"step","l":"thiolase","s":"b4","d":"Thiolase cleaves off acetyl CoA, leaving a fatty acyl CoA 2 carbons shorter, which repeats the spiral.","io":{"i":["CoA"],"o":[]}},{"f":"keto","t":"acetyl","k":"step","l":"","s":"b4","d":"Each round releases one acetyl CoA."},{"f":"acetyl","t":"tca","k":"step","l":"","s":"totca","d":"Acetyl CoA enters the TCA cycle."},{"f":"acetyl","t":"kb","k":"step","l":"","s":"tokb","d":"In the liver, acetyl CoA can form ketone bodies."}],"lesions":[{"name":"Fasting (low insulin, high glucagon)","kind":"state","site":[],"fast":["act","cpt1","cpt2","b1","b2","b3","b4","totca","tokb"],"cut":[],"show":[],"up":["fa","acetyl","kb"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Supply","v":"lipolysis in adipose tissue raises blood fatty acids"},{"k":"Control","v":"more fatty acid means more β-oxidation; malonyl CoA is low"},{"k":"Fuel","v":"β-oxidation is the major fuel for most tissues in fasting"}],"rule":"More fatty acids, more β-oxidation","ref":"FA oxidation p. 3, 14, 21; Integration p. 17"},{"name":"Fed (malonyl CoA high)","kind":"state","site":["mal"],"fast":[],"cut":["cpt1"],"show":["mal"],"up":[],"down":["macoa","acetyl","kb"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Cause","v":"insulin activates acetyl CoA carboxylase, which makes malonyl CoA"},{"k":"Effect","v":"malonyl CoA inhibits CPT I, so fatty acyl CoA cannot enter the matrix"},{"k":"Point","v":"new fatty acids are not oxidized as they are made"}],"rule":"Malonyl CoA blocks CPT I","ref":"FA oxidation p. 14, 21; FA synthesis p. 10"},{"name":"High NADH:NAD⁺ in liver","kind":"reg","site":["acetyl"],"fast":["tokb"],"cut":[],"show":[],"up":["kb"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Effect","v":"acetyl CoA is used for ketone body synthesis rather than the TCA cycle"},{"k":"When","v":"fasting, when β-oxidation runs fast"}],"rule":"Acetyl CoA to ketone bodies","ref":"FA oxidation p. 21"},{"name":"Palmitate (16 carbons)","kind":"compare","site":["macoa"],"fast":["b1","b2","b3","b4"],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Spirals","v":"7"},{"k":"Products","v":"7 FAD(2H) (about 1.5 ATP each), 7 NADH (about 2.5 each), 8 acetyl CoA (about 10 each)"},{"k":"Activation","v":"minus 2 high-energy bonds (ATP → AMP + 2 Pi)"},{"k":"Yield","v":"about 106 ATP"}],"rule":"7 rounds, 8 acetyl CoA","ref":"FA oxidation p. 12"}],"ref":"FA oxidation p. 5, 7, 8, 10–12, 14, 21","normal":[{"k":"Regulated step","v":"CPT I, inhibited by malonyl CoA"},{"k":"Location","v":"activation at the outer membrane; β-oxidation in the matrix"},{"k":"Order","v":"oxidation (FAD), hydration, oxidation (NAD⁺), thiolysis"}],"cols":null,"base":{},"zones":[{"k":"cyto","l":"Cytosol","c0":0,"r0":0,"c1":3,"r1":6,"b":0},{"k":"mito","l":"Mitochondrial matrix","c0":1,"r0":1,"c1":3,"r1":6,"b":0}]},{"id":"ketones","tab":"Ketone bodies","intro":"Left, liver mitochondria: 2 acetyl CoA → acetoacetyl CoA → HMG CoA → acetoacetate, partly reduced to β-hydroxybutyrate. Right, using tissues (not liver, not RBCs): β-hydroxybutyrate → acetoacetate → acetoacetyl CoA (CoA from succinyl CoA) → 2 acetyl CoA for the TCA cycle.","nodes":{"acoa":{"l":["2 Acetyl CoA","(from β-oxidation)"],"c":0,"r":0,"g":0},"aacoa":{"l":["Acetoacetyl CoA"],"c":0,"r":1,"g":0},"hmg":{"l":["HMG CoA"],"c":0,"r":2,"g":0},"aa":{"l":["Acetoacetate"],"c":0,"r":3,"g":0},"bhb":{"l":["β-Hydroxybutyrate"],"c":1,"r":4,"g":0},"acetone":{"l":["Acetone","(breath)"],"c":0,"r":5,"g":0},"tbhb":{"l":["β-Hydroxybutyrate","(from blood)"],"c":3,"r":3,"g":0},"taa":{"l":["Acetoacetate"],"c":3,"r":2,"g":0},"taacoa":{"l":["Acetoacetyl CoA"],"c":3,"r":1,"g":0},"tacoa":{"l":["2 Acetyl CoA","→ TCA cycle"],"c":3,"r":0,"g":0}},"edges":[{"f":"acoa","t":"aacoa","k":"step","l":"thiolase","s":"s1","d":"Thiolase joins two acetyl CoA.","io":{"i":[],"o":["CoA"]}},{"f":"aacoa","t":"hmg","k":"step","l":"HMG CoA synthase","s":"s2","d":"HMG CoA synthase adds a third acetyl CoA.","io":{"i":["acetyl CoA"],"o":["CoA"]}},{"f":"hmg","t":"aa","k":"step","l":"HMG CoA lyase","s":"s3","d":"HMG CoA lyase releases acetoacetate and acetyl CoA.","io":{"i":[],"o":["acetyl CoA"]}},{"f":"aa","t":"bhb","k":"step","l":"β-OHB DH","s":"s4","d":"β-Hydroxybutyrate dehydrogenase reduces acetoacetate using NADH.","io":{"i":["NADH"],"o":["NAD⁺"]}},{"f":"aa","t":"acetone","k":"step","l":"","s":"s5","d":"Some acetoacetate forms acetone (and CO₂), lost in the breath.","io":{"i":[],"o":["CO₂"]}},{"f":"bhb","t":"tbhb","k":"step","l":"blood","s":"out","d":"The liver releases β-hydroxybutyrate and acetoacetate into the blood."},{"f":"aa","t":"taa","k":"step","l":"blood","s":"out","d":"Acetoacetate also travels in the blood."},{"f":"tbhb","t":"taa","k":"step","l":"β-OHB DH","s":"o1","d":"In the using tissue, β-hydroxybutyrate is oxidized back to acetoacetate, making NADH.","io":{"i":["NAD⁺"],"o":["NADH"]}},{"f":"taa","t":"taacoa","k":"step","l":"succinyl CoA:acetoacetate\nCoA transferase","s":"o2","d":"CoA is transferred from succinyl CoA (giving succinate) to acetoacetate.","io":{"i":["succinyl CoA"],"o":["succinate"]}},{"f":"taacoa","t":"tacoa","k":"step","l":"thiolase","s":"o3","d":"Thiolase splits acetoacetyl CoA into 2 acetyl CoA, which enter the TCA cycle.","io":{"i":["CoA"],"o":[]}}],"lesions":[{"name":"Fasting","kind":"state","site":[],"fast":["s1","s2","s3","s4","out","o1","o2","o3"],"cut":[],"show":[],"up":["aa","bhb"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Liver","v":"fatty acid oxidation makes acetyl CoA; a high NADH:NAD⁺ ratio sends it to ketone bodies"},{"k":"Users","v":"many tissues, not the liver or RBCs; a major fuel for muscle"},{"k":"Brain","v":"not yet: only in prolonged fasting"}],"rule":"Liver makes, muscle uses","ref":"FA oxidation p. 16–18, 21; Integration p. 17"},{"name":"Prolonged fasting (weeks)","kind":"state","site":[],"fast":["s1","s2","s3","s4","out","o1","o2","o3"],"cut":[],"show":[],"up":["bhb","tbhb","aa"],"down":[],"same":[],"on":[],"off":[],"notes":{"tbhb":"brain now uses ketone bodies"},"rows":[{"k":"Levels","v":"β-hydroxybutyrate rises to about 5.5 mmol/L, far more than acetoacetate (about 1.3)"},{"k":"Brain","v":"shifts from glucose to ketone bodies"},{"k":"Benefit","v":"less gluconeogenesis needed, so muscle protein is spared"}],"rule":"Brain switches to ketone bodies","ref":"FA oxidation p. 19; Integration p. 19; Review p. 32"},{"name":"Fed (malonyl CoA high)","kind":"state","site":[],"fast":[],"cut":["s1"],"show":[],"up":[],"down":["acoa","aa","bhb"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Cause","v":"malonyl CoA inhibits CPT I, so β-oxidation and acetyl CoA supply fall"},{"k":"Effect","v":"ketone body synthesis is inhibited"}],"rule":"Ketogenesis off","ref":"FA oxidation p. 21"},{"name":"High NADH:NAD⁺ in liver","kind":"reg","site":["acoa"],"fast":["s1","s2","s3","s4"],"cut":[],"show":[],"up":["aa","bhb"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Effect","v":"acetyl CoA is used for ketone bodies rather than the TCA cycle"}],"rule":"Favors ketogenesis","ref":"FA oxidation p. 21"},{"name":"Who uses ketone bodies","kind":"compare","site":["tbhb"],"fast":[],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Make them","v":"liver (mitochondrial matrix)"},{"k":"Do not use them","v":"liver and red blood cells"},{"k":"Use them","v":"muscle and kidney in fasting; brain only in prolonged fasting or starvation"},{"k":"Not fuel","v":"acetone, exhaled"}],"rule":"Not liver, not RBCs","ref":"FA oxidation p. 16, 18; Review p. 32"}],"ref":"FA oxidation p. 16–19, 21","normal":[{"k":"Ketone bodies","v":"acetoacetate and β-hydroxybutyrate (acetone is exhaled)"},{"k":"Thiolase","v":"used in β-oxidation, ketogenesis and ketone body oxidation"},{"k":"Location","v":"mitochondrial matrix, both synthesis and oxidation"}],"cols":null,"base":{},"zones":[{"k":"mito","l":"Liver mitochondrial matrix\nketone body synthesis","c0":0,"r0":0,"c1":1,"r1":4,"b":0},{"k":"mito","l":"Mitochondrial matrix\nmuscle, kidney, brain: oxidation","c0":3,"r0":0,"c1":3,"r1":3,"b":0}]},{"id":"fas","tab":"Fatty acid synthesis","intro":"Fed state, mostly liver. Acetyl CoA made in the matrix leaves as citrate; citrate lyase frees it in the cytosol. Acetyl CoA carboxylase (rate-limiting) makes malonyl CoA, and fatty acid synthase builds palmitate with 14 NADPH from malic enzyme and the pentose phosphate pathway.","nodes":{"pyr":{"l":["Pyruvate","(from glucose)"],"c":1,"r":0,"g":0},"macoa":{"l":["Acetyl CoA","(matrix)"],"c":0,"r":1,"g":0},"moaa":{"l":["Oxaloacetate","(matrix)"],"c":2,"r":1,"g":0},"mcit":{"l":["Citrate","(matrix)"],"c":1,"r":2,"g":0},"cit":{"l":["Citrate","(cytosol)"],"c":1,"r":3,"g":0},"acoa":{"l":["Acetyl CoA","(cytosol)"],"c":0,"r":4,"g":0},"oaa":{"l":["Oxaloacetate","(cytosol)"],"c":2,"r":4,"g":0},"malate":{"l":["Malate"],"c":2,"r":5,"g":0},"nadph":{"l":["Pyruvate + NADPH"],"c":2,"r":6,"g":0},"malcoa":{"l":["Malonyl CoA"],"c":0,"r":5,"g":0},"palm":{"l":["Palmitate","(16 carbons)"],"c":0,"r":6,"g":0},"ppp":{"l":["Pentose phosphate","pathway (NADPH)"],"c":1,"r":7,"g":0},"pcoa":{"l":["Palmitoyl CoA"],"c":1,"r":5,"g":1}},"edges":[{"f":"pyr","t":"macoa","k":"step","l":"pyruvate\ndehydrogenase","s":"pdh","d":"Pyruvate dehydrogenase makes acetyl CoA in the matrix."},{"f":"pyr","t":"moaa","k":"step","l":"pyruvate\ncarboxylase","s":"pc","d":"Pyruvate carboxylase makes oxaloacetate in the matrix.","io":{"i":["CO₂","ATP"],"o":["ADP","Pi"]}},{"f":"macoa","t":"mcit","k":"step","l":"","s":"cs","d":"Acetyl CoA and oxaloacetate form citrate."},{"f":"moaa","t":"mcit","k":"step","l":"","s":"cs","d":"Acetyl CoA and oxaloacetate form citrate."},{"f":"mcit","t":"cit","k":"step","l":"to cytosol","s":"exp","d":"Citrate leaves the mitochondrion, carrying the acetyl group."},{"f":"cit","t":"acoa","k":"step","l":"citrate lyase","s":"lyase","d":"Citrate lyase uses ATP to split citrate into acetyl CoA and oxaloacetate in the cytosol.","io":{"i":["ATP"],"o":["ADP","Pi"]}},{"f":"cit","t":"oaa","k":"step","l":"","s":"lyase","d":"Citrate lyase also releases oxaloacetate."},{"f":"oaa","t":"malate","k":"step","l":"malate DH","s":"mdh","d":"Cytosolic malate dehydrogenase reduces oxaloacetate to malate.","io":{"i":["NADH"],"o":["NAD⁺"]}},{"f":"malate","t":"nadph","k":"step","l":"malic enzyme","s":"me","d":"Malic enzyme converts malate to pyruvate and CO₂, making NADPH for fatty acid synthesis.","io":{"i":["NADP⁺"],"o":["NADPH"]}},{"f":"acoa","t":"malcoa","k":"step","l":"acetyl CoA carboxylase\n(biotin)","s":"acc","d":"Acetyl CoA carboxylase, the rate-limiting enzyme, adds CO₂. Active dephosphorylated (insulin) and with citrate; inhibited by phosphorylation (glucagon, AMP-activated protein kinase) and palmitoyl CoA.","io":{"i":["CO₂","ATP"],"o":["ADP","Pi"]}},{"f":"malcoa","t":"palm","k":"step","l":"fatty acid synthase\n7 malonyl CoA","s":"fasyn","d":"Fatty acid synthase builds palmitate from 1 acetyl CoA and 7 malonyl CoA, using 14 NADPH.","io":{"i":["14 NADPH"],"o":["14 NADP⁺"]}},{"f":"nadph","t":"palm","k":"stim","l":"NADPH","s":"","d":"NADPH from malic enzyme supplies fatty acid synthase."},{"f":"ppp","t":"palm","k":"stim","l":"NADPH","s":"","d":"NADPH from the pentose phosphate pathway supplies fatty acid synthase."},{"f":"cit","t":"malcoa","k":"stim","l":"","s":"","d":"Citrate activates acetyl CoA carboxylase.","side":1},{"f":"pcoa","t":"malcoa","k":"inh","l":"inhibits ACC","s":"","d":"Palmitoyl CoA inhibits acetyl CoA carboxylase (feedback).","below":1}],"lesions":[{"name":"Fed (insulin high)","kind":"state","site":[],"fast":["pdh","pc","cs","exp","lyase","acc","fasyn","mdh","me"],"cut":[],"show":[],"up":["cit","malcoa","palm"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Insulin","v":"a phosphatase dephosphorylates and activates acetyl CoA carboxylase"},{"k":"Source","v":"excess glucose in the liver"},{"k":"Also","v":"malonyl CoA inhibits CPT I, so the new fatty acids are not oxidized"},{"k":"Next","v":"fatty acids are made into triacylglycerol and exported as VLDL"}],"rule":"Acetyl CoA carboxylase on","ref":"FA synthesis p. 3, 8, 10, 11; Integration p. 23"},{"name":"Fasting (glucagon high)","kind":"state","site":[],"fast":[],"cut":["acc"],"show":[],"up":[],"down":["malcoa","palm"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Glucagon","v":"AMP-activated protein kinase phosphorylates and inactivates acetyl CoA carboxylase"},{"k":"Effect","v":"fatty acid synthesis stops; low malonyl CoA lets fatty acid oxidation run"}],"rule":"Acetyl CoA carboxylase off","ref":"FA synthesis p. 10, 11; Integration p. 26"},{"name":"Citrate","kind":"reg","site":["cit"],"fast":["acc"],"cut":[],"show":[],"up":["malcoa"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"How","v":"activates acetyl CoA carboxylase"},{"k":"Meaning","v":"plenty of citrate signals plenty of acetyl CoA to store"}],"rule":"Activates ACC","ref":"FA synthesis p. 10; Review p. 34"},{"name":"Palmitoyl CoA","kind":"reg","site":["pcoa"],"fast":[],"cut":["acc"],"show":["pcoa"],"up":[],"down":["malcoa"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"How","v":"the end product inhibits acetyl CoA carboxylase"}],"rule":"Inhibits ACC","ref":"FA synthesis p. 10; Review p. 34"}],"ref":"FA synthesis p. 5–8, 10–11","normal":[{"k":"Rate-limiting","v":"acetyl CoA carboxylase: activated by insulin and citrate; inhibited by glucagon and palmitoyl CoA"},{"k":"Active form","v":"dephosphorylated"},{"k":"Location","v":"starts in the matrix (citrate), rest in the cytosol"},{"k":"Palmitate","v":"1 acetyl CoA + 7 malonyl CoA + 14 NADPH"}],"cols":null,"base":{},"zones":[{"k":"cyto","l":"Cytosol (liver)","c0":0,"r0":0,"c1":2,"r1":7,"b":0},{"k":"mito","l":"Mitochondrial matrix","c0":0,"r0":1,"c1":2,"r1":2,"b":1}]},{"id":"tag","tab":"Triacylglycerol synthesis","intro":"Glycerol 3-phosphate (from DHAP in liver and adipose, or from glycerol by glycerol kinase in liver) takes two fatty acyl CoA to make phosphatidic acid, loses its phosphate to make diacylglycerol, and takes a third fatty acyl CoA to make triacylglycerol. All in the cytosol.","nodes":{"glc":{"l":["Glucose"],"c":1,"r":0,"g":0},"glyc":{"l":["Glycerol"],"c":0,"r":2,"g":0},"dhap":{"l":["DHAP","(glycolysis)"],"c":1,"r":1,"g":0},"fa":{"l":["Fatty acids"],"c":2,"r":1,"g":0},"g3p":{"l":["Glycerol 3-phosphate"],"c":1,"r":2,"g":0},"facoa":{"l":["Fatty acyl CoA"],"c":2,"r":2,"g":0},"pa":{"l":["Phosphatidic acid"],"c":1,"r":3,"g":0},"dag":{"l":["Diacylglycerol"],"c":1,"r":4,"g":0},"facoa2":{"l":["Fatty acyl CoA"],"c":2,"r":4,"g":0},"tg":{"l":["Triacylglycerol"],"c":1,"r":5,"g":0},"vldl":{"l":["VLDL to the blood","(liver)"],"c":0,"r":6,"g":0},"adip":{"l":["Stored in","adipose tissue"],"c":2,"r":6,"g":0}},"edges":[{"f":"glc","t":"dhap","k":"step","l":"glycolysis","s":"glyc","d":"Glycolysis in liver and adipose tissue supplies DHAP."},{"f":"dhap","t":"g3p","k":"step","l":"G3P DH","s":"g3pdh","d":"Glycerol 3-phosphate dehydrogenase reduces DHAP (liver and adipose tissue).","io":{"i":["NADH"],"o":["NAD⁺"]}},{"f":"glyc","t":"g3p","k":"step","l":"glycerol kinase\n(liver)","s":"gk","d":"Glycerol kinase, in the liver, phosphorylates free glycerol.","io":{"i":["ATP"],"o":["ADP"]}},{"f":"fa","t":"facoa","k":"step","l":"activation","s":"act","d":"Fatty acids are first converted to fatty acyl CoA."},{"f":"g3p","t":"pa","k":"step","l":"G3P acyltransferase","s":"gpat","d":"Glycerol 3-phosphate acyltransferase adds two fatty acyl CoA."},{"f":"facoa","t":"pa","k":"stim","l":"","s":"","d":"Two fatty acyl CoA are added."},{"f":"pa","t":"dag","k":"step","l":"phosphatidic acid\nphosphatase","s":"pap","d":"Phosphatidic acid phosphatase removes the phosphate.","io":{"i":[],"o":["Pi"]}},{"f":"dag","t":"tg","k":"step","l":"diglyceride\nacyltransferase","s":"dgat","d":"Diglyceride acyltransferase adds the third fatty acyl CoA."},{"f":"facoa2","t":"tg","k":"stim","l":"","s":"","d":"The third fatty acyl CoA."},{"f":"tg","t":"vldl","k":"step","l":"","s":"vldl","d":"The liver packages triacylglycerol as VLDL and secretes it into the blood."},{"f":"tg","t":"adip","k":"step","l":"","s":"store","d":"Adipose tissue stores triacylglycerol (fatty acids arrive from VLDL and chylomicrons by lipoprotein lipase)."}],"lesions":[{"name":"Fed","kind":"state","site":[],"fast":["glyc","g3pdh","gk","act","gpat","pap","dgat","vldl","store"],"cut":[],"show":[],"up":["tg","vldl","adip"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Insulin","v":"promotes conversion of fatty acids to triacylglycerols and storage in adipose tissue"},{"k":"Sources","v":"fatty acids made from glucose in the liver, and dietary fat"},{"k":"Location","v":"cytosol, in liver and adipose tissue"}],"rule":"Store as triacylglycerol","ref":"FA synthesis p. 14; Integration p. 15, 27"},{"name":"Liver","kind":"compare","site":["glyc"],"fast":["gk","g3pdh","vldl"],"cut":[],"show":[],"up":["vldl"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Glycerol 3-phosphate","v":"from glycerol (glycerol kinase) or from DHAP"},{"k":"Fate","v":"packaged as VLDL and secreted into the blood"}],"rule":"Glycerol kinase; exports VLDL","ref":"FA synthesis p. 14"},{"name":"Adipose tissue","kind":"compare","site":["dhap"],"fast":["glyc","g3pdh","store"],"cut":["gk"],"show":[],"up":["adip"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Glycerol 3-phosphate","v":"from glucose by way of DHAP; glycerol kinase is the liver's enzyme"},{"k":"Fate","v":"stored"}],"rule":"Glycerol 3-P from glucose","ref":"FA synthesis p. 14"},{"name":"Fasting","kind":"state","site":[],"fast":[],"cut":["gpat","pap","dgat"],"show":[],"up":[],"down":["tg"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Instead","v":"adipose triacylglycerol is broken down (lipolysis): glycerol to liver gluconeogenesis, fatty acids to β-oxidation"},{"k":"Insulin low","v":"lipolysis is no longer inhibited"}],"rule":"Lipolysis, not storage","ref":"Lipids p. 11; Integration p. 17, 27"}],"ref":"FA synthesis p. 14","normal":[{"k":"Third fatty acyl CoA","v":"diglyceride acyltransferase"},{"k":"Liver only","v":"glycerol kinase"},{"k":"Liver fate","v":"VLDL secreted into the blood"},{"k":"Adipose fate","v":"storage"}],"cols":null,"base":{},"zones":[{"k":"cyto","l":"Cytosol (liver and adipose)","c0":0,"r0":0,"c1":2,"r1":5,"b":0}]},{"id":"urea","tab":"Urea cycle","intro":"Primarily liver. In mitochondria, CPS I makes carbamoyl phosphate (2 ATP) and ornithine transcarbamoylase makes citrulline. In the cytosol, aspartate is added, fumarate is released, and arginase splits arginine into urea and ornithine, which returns to the mitochondria.","nodes":{"glu":{"l":["Glutamate +","acetyl CoA"],"c":0,"r":0,"g":0},"nh3":{"l":["HCO₃⁻ + NH₄⁺"],"c":1,"r":0,"g":0},"ornm":{"l":["Ornithine"],"c":2,"r":0,"g":0},"nag":{"l":["N-Acetylglutamate"],"c":0,"r":1,"g":0},"cp":{"l":["Carbamoyl phosphate"],"c":1,"r":1,"g":0},"cit":{"l":["Citrulline"],"c":2,"r":2,"g":0},"citc":{"l":["Citrulline"],"c":3,"r":2,"g":0},"asp":{"l":["Aspartate"],"c":4,"r":2,"g":0},"as":{"l":["Argininosuccinate"],"c":3,"r":3,"g":0},"arg":{"l":["Arginine"],"c":3,"r":4,"g":0},"fum":{"l":["Fumarate"],"c":4,"r":4,"g":0},"ornc":{"l":["Ornithine"],"c":1,"r":4,"g":0},"urea":{"l":["Urea","to the urine"],"c":4,"r":5,"g":0}},"edges":[{"f":"glu","t":"nag","k":"step","l":"NAG synthetase","s":"nags","d":"N-acetylglutamate synthetase makes N-acetylglutamate from glutamate and acetyl CoA. Arginine activates it."},{"f":"nag","t":"cp","k":"stim","l":"activates","s":"","d":"N-acetylglutamate activates carbamoyl phosphate synthetase I."},{"f":"nh3","t":"cp","k":"step","l":"CPS I","s":"cps","d":"Carbamoyl phosphate synthetase I (mitochondria) combines bicarbonate and ammonia using 2 ATP.","io":{"i":["2 ATP"],"o":["2 ADP","Pi"]}},{"f":"cp","t":"cit","k":"step","l":"OTC","s":"otc","d":"Ornithine transcarbamoylase joins carbamoyl phosphate and ornithine, releasing Pi.","io":{"i":[],"o":["Pi"]}},{"f":"ornm","t":"cit","k":"step","l":"","s":"otc","d":"Ornithine is the carrier that enters each turn."},{"f":"cit","t":"citc","k":"step","l":"to cytosol","s":"tr","d":"Citrulline is transported to the cytosol."},{"f":"citc","t":"as","k":"step","l":"argininosuccinate\nsynthetase","s":"ass","d":"Argininosuccinate synthetase joins citrulline and aspartate using ATP (→ AMP + PPi).","io":{"i":["ATP"],"o":["AMP","PPi"]}},{"f":"asp","t":"as","k":"step","l":"","s":"ass","d":"Aspartate brings the second nitrogen."},{"f":"as","t":"arg","k":"step","l":"argininosuccinate\nlyase","s":"asl","d":"Argininosuccinate lyase releases arginine and fumarate."},{"f":"as","t":"fum","k":"step","l":"","s":"asl","d":"Fumarate is released."},{"f":"arg","t":"urea","k":"step","l":"arginase","s":"argase","d":"Arginase hydrolyzes arginine to urea and ornithine.","io":{"i":["H₂O"],"o":[]}},{"f":"arg","t":"ornc","k":"step","l":"","s":"argase","d":"Ornithine is regenerated."},{"f":"ornc","t":"ornm","k":"step","l":"back to\nmitochondria","s":"back","d":"Ornithine returns to the mitochondria for another turn."}],"lesions":[{"name":"High-protein meal","kind":"state","site":["glu"],"fast":["nags","cps","otc","tr","ass","asl","argase","back"],"cut":[],"show":[],"up":["nag","urea"],"down":[],"same":[],"on":[],"off":[],"notes":{"glu":"arginine and glutamate plentiful"},"rows":[{"k":"Arginine","v":"activates N-acetylglutamate synthetase"},{"k":"N-acetylglutamate","v":"activates CPS I, promoting the whole cycle"},{"k":"Fed state","v":"excess amino acids are degraded: nitrogen to urea, carbon to glucose, glycogen or fat"}],"rule":"More N-acetylglutamate, faster cycle","ref":"Urea cycle p. 10, 11, 13"},{"name":"Fasting (muscle protein broken down)","kind":"state","site":[],"fast":["cps","otc","tr","ass","asl","argase","back"],"cut":[],"show":[],"up":["urea"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Nitrogen carriers","v":"muscle sends alanine and glutamine; alanine goes to the liver"},{"k":"Carbon","v":"used for gluconeogenesis"},{"k":"Kidney","v":"some nitrogen leaves as NH₄⁺ in urine"},{"k":"Prolonged fasting","v":"the brain's shift to ketone bodies reduces amino acid degradation, sparing muscle"}],"rule":"Amino acid nitrogen to urea","ref":"Urea cycle p. 14; Integration p. 17, 19"},{"name":"N-acetylglutamate","kind":"reg","site":["nag"],"fast":["cps"],"cut":[],"show":[],"up":["cp"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"How","v":"activates carbamoyl phosphate synthetase I"},{"k":"Made from","v":"glutamate + acetyl CoA, by N-acetylglutamate synthetase (activated by arginine)"}],"rule":"Activates CPS I","ref":"Urea cycle p. 10, 11; Review p. 38"},{"name":"Mitochondria vs cytosol","kind":"compare","site":["cp","cit"],"fast":[],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":["nh3","cp","cit","ornm"],"off":[],"notes":{},"rows":[{"k":"Mitochondria","v":"CPS I, ornithine transcarbamoylase (carbamoyl phosphate, citrulline)"},{"k":"Cytosol","v":"argininosuccinate synthetase, argininosuccinate lyase, arginase"},{"k":"Crossing","v":"citrulline out to the cytosol; ornithine back in"},{"k":"Nitrogen sources","v":"ammonia at CPS I, aspartate at argininosuccinate synthetase"}],"rule":"Starts in mitochondria, ends in cytosol","ref":"Urea cycle p. 6–8"}],"ref":"Urea cycle p. 6–8, 10–11","normal":[{"k":"Regulated step","v":"CPS I, activated by N-acetylglutamate"},{"k":"Energy","v":"CPS I: 2 ATP → 2 ADP + Pi; argininosuccinate synthetase: ATP → AMP + PPi"},{"k":"Urea nitrogens","v":"one from ammonia, one from aspartate"}],"cols":null,"base":{},"zones":[{"k":"cyto","l":"Cytosol (liver)","c0":0,"r0":0,"c1":4,"r1":4,"b":0},{"k":"mito","l":"Mitochondrial matrix","c0":0,"r0":0,"c1":2,"r1":2,"b":0}]},{"id":"integration","tab":"Fed and fasting","intro":"Each box is a pathway in one tissue. Pick a body state or hormone to see which pathways run (ACTIVE) and which stop (OFF). The TCA cycle and oxidative phosphorylation are always active.","nodes":{"l_gs":{"l":["Glycogen synthesis"],"c":0,"r":0,"g":0},"l_gp":{"l":["Glycogen degradation","(glucose to blood)"],"c":0,"r":1,"g":0},"l_gng":{"l":["Gluconeogenesis"],"c":0,"r":2,"g":0},"l_fas":{"l":["Fatty acid and","triacylglycerol synthesis"],"c":0,"r":3,"g":0},"l_box":{"l":["β-Oxidation"],"c":0,"r":4,"g":0},"l_kb":{"l":["Ketone body synthesis"],"c":0,"r":5,"g":0},"l_urea":{"l":["Amino acid degradation,","urea cycle"],"c":0,"r":6,"g":0},"m_gs":{"l":["Glycogen synthesis"],"c":1,"r":0,"g":0},"m_prot":{"l":["Amino acid uptake","into protein"],"c":1,"r":1,"g":0},"m_deg":{"l":["Protein degradation","(amino acids out)"],"c":1,"r":2,"g":0},"m_fa":{"l":["Fatty acid oxidation"],"c":1,"r":3,"g":0},"m_kb":{"l":["Ketone body oxidation"],"c":1,"r":4,"g":0},"a_tg":{"l":["Triacylglycerol","storage"],"c":2,"r":0,"g":0},"a_lip":{"l":["Lipolysis","(fatty acids, glycerol out)"],"c":2,"r":1,"g":0},"b_glc":{"l":["Brain: glucose"],"c":3,"r":0,"g":0},"b_kb":{"l":["Brain: ketone bodies"],"c":3,"r":1,"g":0},"rbc":{"l":["RBCs: glycolysis","(glucose)"],"c":3,"r":2,"g":0}},"edges":[],"lesions":[{"name":"Fed (0 to 2 hours)","kind":"state","site":[],"fast":[],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":["l_gs","l_fas","l_urea","m_gs","m_prot","a_tg","b_glc","rbc"],"off":["l_gp","l_gng","l_kb","m_deg","m_kb","a_lip","b_kb"],"notes":{"l_urea":"if amino acids are in excess"},"rows":[{"k":"Hormones","v":"insulin high, glucagon low"},{"k":"Active","v":"glycolysis, pentose phosphate pathway, glycogen synthesis, fatty acid synthesis (liver), triacylglycerol synthesis and storage, degradation of excess amino acids"},{"k":"Always","v":"TCA cycle and oxidative phosphorylation"}],"rule":"Store fuel","ref":"Integration p. 13–15; Review p. 8"},{"name":"Fasting (2 hours to 3 days)","kind":"state","site":[],"fast":[],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":["l_gp","l_gng","l_box","l_kb","l_urea","m_deg","m_fa","m_kb","a_lip","b_glc","rbc"],"off":["l_gs","l_fas","m_gs","a_tg","b_kb"],"notes":{"m_kb":"major fuel for muscle","m_deg":"precursors for gluconeogenesis"},"rows":[{"k":"Hormones","v":"glucagon high, insulin low"},{"k":"Blood glucose","v":"liver glycogen degradation and gluconeogenesis, used by RBCs and brain"},{"k":"Fat","v":"lipolysis: glycerol to gluconeogenesis, fatty acids to β-oxidation (major fuel for most tissues)"},{"k":"Ketone bodies","v":"made by the liver, used by many tissues but not the liver"}],"rule":"Release fuel","ref":"Integration p. 16–17; Review p. 9"},{"name":"Prolonged fasting (more than 3 days)","kind":"state","site":[],"fast":[],"cut":[],"show":[],"up":[],"down":["l_gng","m_deg","b_glc"],"same":[],"on":["l_gng","l_box","l_kb","l_urea","m_fa","m_kb","a_lip","b_kb","rbc"],"off":["l_gs","l_gp","l_fas","m_gs","a_tg"],"notes":{"l_gng":"decreases","m_deg":"muscle is spared","l_gp":"glycogen used up"},"rows":[{"k":"Brain","v":"shifts from glucose to ketone bodies"},{"k":"Gluconeogenesis","v":"decreases; still supplies glucose for RBCs"},{"k":"Muscle","v":"less amino acid degradation is needed for gluconeogenic precursors, sparing muscle protein"}],"rule":"Brain on ketone bodies","ref":"Integration p. 18–19; Review p. 10"},{"name":"Insulin","kind":"reg","site":[],"fast":[],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":["l_gs","l_fas","m_gs","m_prot","a_tg"],"off":["l_gp","m_deg","a_lip"],"notes":{},"rows":[{"k":"Promotes storage","v":"glucose uptake and glycogen synthesis; fatty acid and triacylglycerol synthesis; amino acid uptake into muscle protein"},{"k":"Inhibits mobilization","v":"glycogen degradation, protein degradation, lipolysis"},{"k":"How","v":"a protein phosphatase dephosphorylates glycogen synthase, glycogen phosphorylase and acetyl CoA carboxylase"}],"rule":"Dephosphorylation: store","ref":"Integration p. 22–23, 27"},{"name":"Glucagon","kind":"reg","site":[],"fast":[],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":["l_gp","l_gng","l_urea","a_lip"],"off":["l_gs","l_fas"],"notes":{"m_deg":"no effect on skeletal muscle"},"rows":[{"k":"Acts","v":"mainly in the liver, to raise blood glucose"},{"k":"Stimulates","v":"glycogen degradation, gluconeogenesis, fatty acid mobilization, amino acid degradation (through gluconeogenesis)"},{"k":"How","v":"promotes phosphorylation of glycogen synthase, glycogen phosphorylase and acetyl CoA carboxylase; phosphorylates transcription factors for gluconeogenic enzymes"},{"k":"Muscle","v":"no effect"}],"rule":"Phosphorylation: release","ref":"Integration p. 25–26, 28"}],"ref":"Integration p. 15, 17, 19, 27–28","normal":[{"k":"Glucose 6-phosphate links","v":"glycolysis, glycogen synthesis and degradation, pentose phosphate pathway, gluconeogenesis"},{"k":"Acetyl CoA links","v":"glycolysis (via pyruvate), β-oxidation, fatty acid synthesis, ketone body synthesis and oxidation, TCA cycle"},{"k":"Cytosol","v":"glycolysis, pentose phosphate pathway, triacylglycerol synthesis"},{"k":"Mitochondrial matrix","v":"TCA cycle, β-oxidation, ketone body synthesis and oxidation"},{"k":"Both (matrix first)","v":"gluconeogenesis, fatty acid synthesis, urea cycle"}],"cols":[{"t":"Liver","s":""},{"t":"Skeletal muscle","s":""},{"t":"Adipose","s":""},{"t":"Brain and RBCs","s":""}],"base":{},"zones":[]}]};
+  var NS = "http://www.w3.org/2000/svg";
+  var SP = 262, W = 176, H = 54, DY = 112, X0 = 150;
+  var svg = document.getElementById("map");
+  var P = null, cur = -1, nodeEls = {}, edgeEls = [];
+  var KINDS = [["state", "Body state"], ["reg", "Regulators"], ["defect", "Enzyme defects"], ["compare", "Compare"]];
+
+  function el(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  function pos(id){ var n = P.nodes[id]; return {x: X0 + n.c * SP, y: (P.cols ? 74 : 34) + n.r * DY}; }
+  function clip(a, b){ // point where the segment from a's center toward b leaves a's box
+    var dx = b.x - a.x, dy = b.y - a.y, tx = dx ? (W / 2 + 3) / Math.abs(dx) : Infinity, ty = dy ? (H / 2 + 3) / Math.abs(dy) : Infinity, t = Math.min(tx, ty);
+    return {x: a.x + dx * t, y: a.y + dy * t};
+  }
+
+  function tabs(){
+    document.getElementById("tabs").innerHTML = D.paths.map(function(p, i){
+      return '<button type="button" class="tab" role="tab" data-p="' + i + '" aria-selected="' + (D.paths[i] === P) + '">' + esc(p.tab) + '</button>';
+    }).join("");
+  }
+  document.getElementById("tabs").addEventListener("click", function(e){
+    var b = e.target.closest("[data-p]"); if (!b) return; open(+b.dataset.p, -1);
+  });
+
+  function chips(){
+    var h = '<div class="grp"><span class="glabel">Show</span><button type="button" class="chip normal" data-l="-1" aria-pressed="' + (cur === -1) + '">Pathway only</button></div>';
+    KINDS.forEach(function(k){
+      var items = [];
+      P.lesions.forEach(function(l, i){ if (l.kind === k[0]) items.push('<button type="button" class="chip ' + k[0] + '" data-l="' + i + '" aria-pressed="' + (cur === i) + '">' + esc(l.name) + '</button>'); });
+      if (items.length) h += '<div class="grp"><span class="glabel">' + k[1] + '</span>' + items.join("") + '</div>';
+    });
+    document.getElementById("chips").innerHTML = h;
+  }
+  document.getElementById("chips").addEventListener("click", function(e){
+    var b = e.target.closest("[data-l]"); if (!b) return; cur = +b.dataset.l; chips(); apply(); hash();
+  });
+
+  function marker(defs, id, cls, inh){
+    var m = el("marker", {id: id, "class": cls, viewBox: "0 0 10 10", refX: inh ? "5" : "9", refY: "5", markerUnits: "userSpaceOnUse", markerWidth: inh ? "12" : "9", markerHeight: inh ? "12" : "9", orient: "auto-start-reverse"}, defs);
+    el("path", inh ? {d: "M5,0 L5,10"} : {d: "M0,0 L10,5 L0,10 z"}, m);
+  }
+
+  /* A cofactor arrow beside a step, as in textbook diagrams: a curve that
+     touches the reaction arrow at its middle, with what goes in written at
+     its start and what comes off at its arrowhead. It sits on the side away
+     from the enzyme label: left of a vertical step, below any other. */
+  function sideArrow(g, a, b, p1, p2, io){
+    var dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.sqrt(dx * dx + dy * dy), ux = dx / len, uy = dy / len;
+    var nx, ny;
+    if (Math.abs(a.x - b.x) < 1){ nx = -1; ny = 0; } else { nx = -uy; ny = ux; if (ny < 0){ nx = -nx; ny = -ny; } }
+    var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, half = Math.min(19, len / 2 - 7), D = Math.abs(ny) > 0.9 ? 30 : 20; // a horizontal step dips lower so its labels clear the boxes
+    var S = {x: mx - ux * half + nx * D, y: my - uy * half + ny * D}, E = {x: mx + ux * half + nx * D, y: my + uy * half + ny * D};
+    var C = {x: mx - nx * D * 0.75, y: my - ny * D * 0.75};
+    var Q = {x: (S.x + 2 * C.x + E.x) / 4, y: (S.y + 2 * C.y + E.y) / 4};
+    var c1 = {x: (S.x + C.x) / 2, y: (S.y + C.y) / 2}, c2 = {x: (C.x + E.x) / 2, y: (C.y + E.y) / 2};
+    var d = io.i.length && io.o.length ? "M" + S.x + "," + S.y + " Q" + C.x + "," + C.y + " " + E.x + "," + E.y
+          : io.i.length ? "M" + S.x + "," + S.y + " Q" + c1.x + "," + c1.y + " " + Q.x + "," + Q.y
+          : "M" + Q.x + "," + Q.y + " Q" + c2.x + "," + c2.y + " " + E.x + "," + E.y;
+    el("path", {"class": "arc", d: d, "marker-end": "url(#mA)"}, g);
+    function label(pt, list, out){
+      if (!list.length) return;
+      var anchor = nx < -0.3 ? "end" : nx > 0.3 ? "start" : "middle";
+      var x = pt.x + nx * 4, y = pt.y + 4 + ny * 3;
+      if (anchor === "middle"){ var fwd = out === ux > 0; anchor = fwd ? "start" : "end"; x = pt.x + (fwd ? -6 : 6); y = pt.y + 15; } // horizontal step: below the boxes, each label spreading away from the other
+      var t = el("text", {x: x, y: y, "text-anchor": anchor, "class": "io"}, g); t.textContent = list.join(" + ");
+    }
+    label(S, io.i, false); label(E, io.o, true);
+  }
+
+  function draw(){
+    while (svg.lastChild && svg.lastChild.nodeName !== "title") svg.removeChild(svg.lastChild);
+    nodeEls = {}; edgeEls = [];
+    var maxC = 0, maxR = 0;
+    for (var k in P.nodes){ maxC = Math.max(maxC, P.nodes[k].c); maxR = Math.max(maxR, P.nodes[k].r); }
+    var w = X0 * 2 + maxC * SP, h = (P.cols ? 74 : 34) + maxR * DY + H / 2 + 34;
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg.style.minWidth = Math.min(w, 900) + "px";
+    var defs = el("defs", {}, svg);
+    marker(defs, "mA", "mA", false); marker(defs, "mI", "mI", true); marker(defs, "mR", "mR", false); marker(defs, "mRI", "mRI", true); marker(defs, "mG", "mG", false);
+    (P.zones || []).forEach(function(z){ // where in the cell: a dashed cytosol box, a shaded matrix box inside it
+      var lines = z.l.split("\n"), mito = z.k === "mito";
+      var lh = 32 + (lines.length - 1) * 14, px = mito ? 22 : 46, pt = z.b ? 22 : (mito ? lh : 58 + (lines.length - 1) * 14), pb = (mito ? 24 : 46) + (z.b ? lh - 12 : 0);
+      var x = X0 + z.c0 * SP - W / 2 - px, top = (P.cols ? 74 : 34) + z.r0 * DY - H / 2 - pt;
+      var w = (z.c1 - z.c0) * SP + W + 2 * px, h = (z.r1 - z.r0) * DY + H + pt + pb;
+      var g = el("g", {"class": "zone " + z.k}, svg);
+      el("rect", {x: x, y: top, width: w, height: h, rx: mito ? 22 : 16}, g);
+      var ly = z.b ? top + h - 12 - (lines.length - 1) * 14 : top + 18; // label at the top-left, or the bottom-left where lines crowd the top
+      lines.forEach(function(s, i){ var t = el("text", {x: x + 12, y: ly + i * 14, "class": i ? "zs" : ""}, g); t.textContent = s; });
+    });
+    if (P.cols) P.cols.forEach(function(c, i){
+      var t = el("text", {x: X0 + i * SP, y: 22, "text-anchor": "middle", "class": "colt"}, svg); t.textContent = c.t;
+      var s = el("text", {x: X0 + i * SP, y: 38, "text-anchor": "middle", "class": "cols"}, svg); s.textContent = c.s;
+    });
+    var stack = {};
+    P.edges.forEach(function(e){
+      var a = pos(e.f), b = pos(e.t), fb = e.k === "fbL" || e.k === "fbR", inh = fb || e.k === "inh";
+      var g = el("g", {"class": "edge" + (fb ? " fb" : "") + (e.k === "inh" ? " inh" : "") + (e.d ? " tap" : "")}, svg), d, lx, ly, anchor = "middle", mx, my;
+      if (fb){
+        var side = e.k === "fbL" ? -1 : 1, key = e.f + e.k; stack[key] = (stack[key] || 0) + 1;
+        var off = 22 + (stack[key] - 1) * 22;
+        var xb = side < 0 ? Math.min(a.x, b.x) - W / 2 - off : Math.max(a.x, b.x) + W / 2 + off;
+        var xs = a.x + side * W / 2, xe = b.x + side * (W / 2 + 2);
+        d = "M" + xs + "," + a.y + " H" + xb + " V" + b.y + " H" + xe;
+        mx = xb; my = (a.y + b.y) / 2; lx = xb + (side < 0 ? -4 : 4); ly = my + 4; anchor = side < 0 ? "end" : "start";
+      } else {
+        var p1 = clip(a, b), p2 = clip(b, a);
+        if (e.side){ p2 = {x: b.x + (a.x > b.x ? 1 : -1) * (W / 2 + 3), y: b.y + H / 2 - 10}; p1 = clip(a, p2); } // keeps clear of the labels on the target's own step
+        d = "M" + p1.x + "," + p1.y + " L" + p2.x + "," + p2.y;
+        mx = (p1.x + p2.x) / 2; my = (p1.y + p2.y) / 2;
+        if (Math.abs(a.y - b.y) < 1){ lx = mx; ly = e.below ? my + 16 : my - 10; }
+        else if (Math.abs(a.x - b.x) < 1){ lx = mx + 10; ly = my + 4; anchor = "start"; }
+        else if ((b.x - a.x) * (b.y - a.y) < 0){ lx = mx - 8; ly = my - 6; anchor = "end"; }
+        else { lx = mx + 8; ly = my - 6; anchor = "start"; }
+      }
+      el("path", {"class": "hit", d: d}, g);
+      var ln = el("path", {"class": "ln", d: d, "marker-end": inh ? "url(#mI)" : "url(#mA)"}, g);
+      if (e.io && !fb) sideArrow(g, a, b, p1, p2, e.io);
+      if (e.l){ var ls = e.l.split("\n"); ls.forEach(function(s, i){ var t = el("text", {x: lx, y: ly - (Math.abs(a.y - b.y) < 1 && !fb ? (ls.length - 1 - i) * 13 : -i * 13), "text-anchor": anchor}, g); t.textContent = s; }); }
+      el("path", {"class": "x", d: "M" + (mx - 6) + "," + (my - 6) + " l12,12 M" + (mx + 6) + "," + (my - 6) + " l-12,12"}, g);
+      if (e.d){
+        g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", (e.l ? e.l.split("\n").join(" ") : "step") + ": details");
+        var show = function(){ document.getElementById("info").textContent = e.d; };
+        g.addEventListener("click", show);
+        g.addEventListener("keydown", function(ev){ if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); show(); } });
+      }
+      var pts = [], len = ln.getTotalLength();
+      for (var q = 0; q <= len; q += 4){ var pt = ln.getPointAtLength(q); pts.push([pt.x, pt.y]); }
+      edgeEls.push({e: e, g: g, ln: ln, inh: inh, pts: pts});
+    });
+    Object.keys(P.nodes).forEach(function(id){
+      var n = P.nodes[id], p = pos(id), g = el("g", {"class": "node"}, svg);
+      el("rect", {x: p.x - W / 2, y: p.y - H / 2, width: W, height: H, rx: 9}, g);
+      var y0 = p.y - (n.l.length - 1) * 8 + 4;
+      n.l.forEach(function(s, i){ var t = el("text", {x: p.x, y: y0 + i * 16, "text-anchor": "middle", "class": "lb" + (i ? " sub" : "")}, g); t.textContent = s; });
+      var mk = el("g", {"class": "pill"}, g), mkr = el("rect", {rx: 8, height: 17}, mk), mkt = el("text", {"text-anchor": "middle"}, mk);
+      var sp = el("g", {"class": "pill"}, g), spr = el("rect", {rx: 8, height: 17}, sp), spt = el("text", {"text-anchor": "middle"}, sp);
+      var note = el("text", {x: p.x, y: p.y + H / 2 + 14, "text-anchor": "middle", "class": "note"}, g);
+      nodeEls[id] = {g: g, mk: mk, mkr: mkr, mkt: mkt, sp: sp, spr: spr, spt: spt, note: note, ghost: !!n.g, p: p};
+    });
+  }
+
+  function fit(){ // size the drawing to hold every lesion's view
+    var keep = cur, x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, pad = 14;
+    for (cur = -1; cur < P.lesions.length; cur++){
+      apply();
+      var b = svg.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height);
+    }
+    cur = keep;
+    var w = x1 - x0 + 2 * pad;
+    svg.setAttribute("viewBox", (x0 - pad) + " " + (y0 - pad) + " " + w + " " + (y1 - y0 + 2 * pad));
+    svg.style.minWidth = Math.round(w * 0.8) + "px"; svg.style.maxWidth = Math.round(w) + "px";
+  }
+
+  function placeTags(shown){ // each tag goes to the first box corner clear of lines and other tags
+    var pts = [], placed = [];
+    edgeEls.forEach(function(x){ if (x.g.style.display !== "none") pts = pts.concat(x.pts); });
+    [].forEach.call(svg.querySelectorAll(".zone text, .edge text.io"), function(t){ var b = t.getBBox(); if (b.width && t.parentNode.style.display !== "none") placed.push({x: b.x, y: b.y, w: b.width}); });
+    function clear(b){
+      for (var i = 0; i < placed.length; i++){ var o = placed[i]; if (b.x < o.x + o.w + 3 && o.x < b.x + b.w + 3 && b.y < o.y + 17 + 2 && o.y < b.y + 17 + 2) return false; }
+      for (var j = 0; j < pts.length; j++){ var q = pts[j]; if (q[0] > b.x - 3 && q[0] < b.x + b.w + 3 && q[1] > b.y - 3 && q[1] < b.y + 20) return false; }
+      return true;
+    }
+    Object.keys(nodeEls).forEach(function(id){
+      if (!shown[id]) return;
+      var ne = nodeEls[id], p = ne.p, L0 = p.x - W / 2 + 6, R0 = p.x + W / 2 - 6, T = p.y - H / 2 - 9, B = p.y + H / 2 - 8;
+      [[ne.sp, ne.spr, ne.spt, "left"], [ne.mk, ne.mkr, ne.mkt, "right"]].forEach(function(t){
+        if (t[0].style.display === "none") return;
+        var w = +t[1].getAttribute("width");
+        var right = [[R0 - w, T], [R0 - w, B]], left = [[L0, T], [L0, B]];
+        var spots = t[3] === "right" ? right.concat(left) : left.concat(right), pick = spots[0];
+        for (var k = 0; k < spots.length; k++){ if (clear({x: spots[k][0], y: spots[k][1], w: w})){ pick = spots[k]; break; } }
+        t[1].setAttribute("x", pick[0]); t[1].setAttribute("y", pick[1]);
+        t[2].setAttribute("x", pick[0] + w / 2); t[2].setAttribute("y", pick[1] + 12.5);
+        placed.push({x: pick[0], y: pick[1], w: w});
+      });
+    });
+  }
+
+  function placeNotes(shown){ // put each note in the first spot clear of boxes, lines, labels and other notes
+    var boxes = [], pts = [];
+    [].forEach.call(svg.querySelectorAll(".pill"), function(g){ if (g.style.display !== "none" && g.parentNode.style.display !== "none") boxes.push(g.querySelector("rect").getBBox()); });
+    Object.keys(nodeEls).forEach(function(id){ if (shown[id]){ var p = nodeEls[id].p; boxes.push({x: p.x - W / 2, y: p.y - H / 2, width: W, height: H}); } });
+    edgeEls.forEach(function(x){ if (x.g.style.display !== "none"){ pts = pts.concat(x.pts); [].forEach.call(x.g.querySelectorAll("text"), function(t){ boxes.push(t.getBBox()); }); } });
+    [].forEach.call(svg.querySelectorAll(".zone text"), function(t){ boxes.push(t.getBBox()); });
+    function clear(b){
+      for (var i = 0; i < boxes.length; i++){ var o = boxes[i]; if (b.x < o.x + o.width + 2 && o.x < b.x + b.width + 2 && b.y < o.y + o.height + 1 && o.y < b.y + b.height + 1) return false; }
+      for (var j = 0; j < pts.length; j++){ var q = pts[j]; if (q[0] > b.x - 2 && q[0] < b.x + b.width + 2 && q[1] > b.y - 1 && q[1] < b.y + b.height + 1) return false; }
+      return true;
+    }
+    Object.keys(nodeEls).forEach(function(id){
+      var ne = nodeEls[id], t = ne.note, p = ne.p;
+      if (!shown[id] || !t.textContent) return;
+      var spots = [[p.x, p.y + H / 2 + 14, "middle"], [p.x - 8, p.y + H / 2 + 14, "end"], [p.x + 8, p.y + H / 2 + 14, "start"],
+                   [p.x + W / 2 + 8, p.y + 4, "start"], [p.x - W / 2 - 8, p.y + 4, "end"], [p.x, p.y - H / 2 - 8, "middle"],
+                   [p.x + W / 2 - 4, p.y + H / 2 + 14, "start"], [p.x - W / 2 + 4, p.y + H / 2 + 14, "end"]];
+      var pick = 0;
+      for (var k = 0; k < spots.length; k++){
+        t.setAttribute("x", spots[k][0]); t.setAttribute("y", spots[k][1]); t.setAttribute("text-anchor", spots[k][2]);
+        if (clear(t.getBBox())){ pick = k; break; }
+        if (k === spots.length - 1) pick = 0;
+      }
+      t.setAttribute("x", spots[pick][0]); t.setAttribute("y", spots[pick][1]); t.setAttribute("text-anchor", spots[pick][2]);
+      boxes.push(t.getBBox());
+    });
+  }
+
+  function apply(){
+    var L = cur >= 0 ? P.lesions[cur] : null, base = P.base || {};
+    var on = L ? L.on : (base.on || []), off = L ? L.off : (base.off || []);
+    if (L && !L.on.length && !L.off.length){ on = base.on || []; off = base.off || []; }
+    var shown = {}, changed = {}, act = {};
+    if (L) P.edges.forEach(function(e){ if (e.s && (L.fast.indexOf(e.s) >= 0 || L.cut.indexOf(e.s) >= 0)){ act[e.f] = 1; act[e.t] = 1; } });
+    function tag(g, r, t, cls, txt, x, side){
+      g.style.display = txt ? "" : "none"; if (!txt) return;
+      g.setAttribute("class", "pill " + cls); t.textContent = txt;
+      var w = t.getComputedTextLength() + 14, x0 = side === "end" ? x - w : x;
+      var top = g.parentNode.querySelector("rect").y.baseVal.value - 9;
+      r.setAttribute("x", x0); r.setAttribute("y", top); r.setAttribute("width", w);
+      t.setAttribute("x", x0 + w / 2); t.setAttribute("y", top + 12.5);
+    }
+    Object.keys(nodeEls).forEach(function(id){
+      var ne = nodeEls[id], vis = !ne.ghost || (L && L.show.indexOf(id) >= 0); shown[id] = vis;
+      ne.g.style.display = vis ? "" : "none";
+      var st = !L ? "" : L.up.indexOf(id) >= 0 ? "up" : L.down.indexOf(id) >= 0 ? "down" : L.same.indexOf(id) >= 0 ? "same" : "";
+      if (!st) st = on.indexOf(id) >= 0 ? "on" : off.indexOf(id) >= 0 ? "off" : "";
+      var site = L && L.site.indexOf(id) >= 0;
+      var dim = L && !st && !site && !act[id];
+      ne.g.setAttribute("class", "node" + (st ? " " + st : "") + (site ? " site" : "") + (ne.ghost ? " ghost" : "") + (dim ? " dim" : ""));
+      changed[id] = !dim;
+      tag(ne.mk, ne.mkr, ne.mkt, st, {up: "↑ HIGH", down: "↓ LOW", same: "NO CHANGE", on: "ACTIVE", off: "OFF"}[st] || "", ne.p.x + W / 2 - 6, "end");
+      tag(ne.sp, ne.spr, ne.spt, site ? L.kind : "", site ? {state: "STARTS HERE", reg: "ACTS HERE", defect: "DEFECT", compare: "HERE"}[L.kind] : "", ne.p.x - W / 2 + 6, "start");
+      ne.note.textContent = L && L.notes[id] ? L.notes[id] : "";
+    });
+    edgeEls.forEach(function(x){
+      var vis = shown[x.e.f] && shown[x.e.t], cut = L && x.e.s && L.cut.indexOf(x.e.s) >= 0, fast = L && !cut && x.e.s && L.fast.indexOf(x.e.s) >= 0;
+      x.g.style.display = vis ? "" : "none";
+      x.g.classList.toggle("cut", !!cut);
+      x.g.classList.toggle("fast", !!fast);
+      x.g.classList.toggle("dim", !!L && !cut && !fast && !(changed[x.e.f] && changed[x.e.t]));
+      x.ln.setAttribute("marker-end", "url(#" + (cut ? (x.inh ? "mRI" : "mR") : fast && !x.inh ? "mG" : (x.inh ? "mI" : "mA")) + ")");
+    });
+    placeTags(shown);
+    placeNotes(shown);
+    document.getElementById("info").textContent = "";
+    document.getElementById("legend").style.visibility = L ? "" : "hidden";
+    document.getElementById("head").innerHTML = L ? '<b>' + esc(L.name) + '</b><span class="rule ' + L.kind + '">' + esc(L.rule) + '</span>' +
+      (L.rows.length ? '<p>' + esc(L.rows[0].k) + ': ' + esc(L.rows[0].v) + '</p>' : '') : '<p>The pathway on its own. Pick a body state, regulator or enzyme defect above to see what changes.</p>';
+    var s = document.getElementById("sum"), hh;
+    if (!L){
+      hh = '<span class="kind">' + esc(P.tab) + '</span><h2>The pathway</h2><p>' + esc(P.intro) + '</p>';
+      if (P.normal.length){ hh += '<table><tbody>' + P.normal.map(function(r){ return '<tr><th scope="row">' + esc(r.k) + '</th><td>' + esc(r.v) + '</td></tr>'; }).join("") + '</tbody></table>'; }
+      s.innerHTML = hh + '<p class="ref" style="margin-top:10px">' + esc(P.ref) + '</p>';
+      return;
+    }
+    var kl = {state: "Body state", reg: "Regulator", defect: "Enzyme defect", compare: "Compare"}[L.kind];
+    hh = '<span class="kind">' + kl + '</span><h2>' + esc(L.name) + '</h2><span class="rule ' + L.kind + '">' + esc(L.rule) + '</span><table><tbody>';
+    L.rows.forEach(function(r){ hh += '<tr><th scope="row">' + esc(r.k) + '</th><td>' + esc(r.v) + '</td></tr>'; });
+    s.innerHTML = hh + '</tbody></table><p class="ref" style="margin-top:10px">' + esc(L.ref) + '</p>';
+  }
+
+  function hash(){ var h = "#" + P.id + (cur >= 0 ? "/" + cur : ""); if (location.hash !== h) history.replaceState(null, "", h); }
+  function open(i, l){
+    P = D.paths[i]; cur = l; tabs(); chips(); draw(); fit(); apply(); hash();
+    document.getElementById("mapTitle").textContent = P.tab + " pathway";
+  }
+  function fromHash(){
+    var m = location.hash.slice(1).split("/"), i = 0;
+    D.paths.forEach(function(p, k){ if (p.id === m[0]) i = k; });
+    var l = m.length > 1 ? +m[1] : -1;
+    if (!(l >= -1 && l < D.paths[i].lesions.length)) l = -1;
+    open(i, l);
+  }
+  window.addEventListener("hashchange", function(){ fromHash(); });
+  fromHash();
+})();
+</script>
+</body>
+</html>
