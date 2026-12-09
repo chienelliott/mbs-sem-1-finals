@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Biochem Final Regulation Drill</title>
+<title>IIMID Exam 3 Comparison Drill</title>
 <style>
 :root{
   --bg:#f5f5f7; --surface:#ffffff; --fill:#e8e8ed; --ink:#1d1d1f; --ink2:#4a4a4e; --ink3:#626266; --line:rgba(0,0,0,.08);
@@ -93,9 +93,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-off
 .row:first-child{border-top:0}
 .hname{font-weight:600}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
-.seg button{font:inherit;font-size:18px;line-height:1;width:52px;height:40px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--ink2);cursor:pointer}
+.seg button{font:inherit;font-size:15px;line-height:1;min-width:52px;padding:0 12px;height:40px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--ink2);cursor:pointer}
 .seg button:first-child{border-left:0}
-.seg button[data-v="n"]{font-weight:800}   /* the dash is thinner than the arrows */
 .seg button:hover{background:var(--fill);color:var(--ink)}
 .seg button[aria-checked="true"]{background:var(--c-blue);color:#fff}
 .seg button:disabled{cursor:default}
@@ -124,12 +123,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-off
 .modeline button{font:inherit;font-size:14px;border:0;background:none;color:var(--c-blue);cursor:pointer;padding:0;text-decoration:underline}
 @media (max-width:600px){
   .row{grid-template-columns:1fr}
-  .seg{width:100%} .seg button{flex:1;width:auto}
+  .seg{width:100%;flex-wrap:wrap} .seg button{flex:1 1 auto;min-width:0;padding:0 8px;font-size:14px}
+  .seg.many{display:grid;grid-template-columns:repeat(3,1fr)}
+  .seg.many button:nth-child(3n+1){border-left:0} .seg.many button:nth-child(n+4){border-top:1px solid var(--line)}
 }
 </style>
 <script>
 (function(){
-  var k = "mbs-finals-theme", t = null, m = /[?&]theme=(light|dark)\b/.exec(location.search);
+  var k = "iimid-theme", t = null, m = /[?&]theme=(light|dark)\b/.exec(location.search);
   if (m){ t = m[1]; try { localStorage.setItem(k, t); } catch(e){} }
   else { try { t = localStorage.getItem(k); } catch(e){} }
   if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
@@ -140,18 +141,18 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-off
 <div class="sthdr" id="studynav" role="banner">
   <div class="hwrap">
     <div class="htop">
-      <div class="htitle"><h1>Regulation Drill</h1><p class="sub">MBS 5110 Cellular Biochemistry · Fuel Metabolism</p></div>
+      <div class="htitle"><h1>Comparison Drill</h1><p class="sub">MBS 5150 Basic Immunology · Weeks 11–14</p></div>
       <button type="button" class="themebtn" id="theme" title="Light / dark" aria-label="Toggle theme">&#9789;</button>
     </div>
-    <nav class="nav2" aria-label="Biochem Final"><a class="navlink" href="../index.html">← All finals</a><a class="navlink" href="Biochem_Final_Index.html">Home</a><a class="navlink" href="Biochem_Final_Practice.html">Practice quiz</a><a class="navlink" href="Biochem_Final_Mock_Exams.html">Mock exams</a><span class="navlink on" aria-current="page">Regulation drill</span><a class="navlink" href="Biochem_Final_Pathways.html">Pathways</a><a class="navlink" href="Biochem_Final_Summary_Sheets.html">Summary sheets</a></nav>
+    <nav class="nav2" aria-label="IIMID Exam 3"><a class="navlink" href="../index.html">← All finals</a><a class="navlink" href="IIMID_Exam3_Index.html">Home</a><a class="navlink" href="IIMID_Exam3_Practice.html">Practice quiz</a><a class="navlink" href="IIMID_Exam3_Mock_Exams.html">Mock exams</a><span class="navlink on" aria-current="page">Comparison drill</span><a class="navlink" href="IIMID_Exam3_Concept_Map.html">Concept map</a><a class="navlink" href="IIMID_Exam3_Comparison_Sheets.html">Comparison sheets</a></nav>
   </div>
 </div>
 <main>
-  <p class="lede">For each situation, mark every enzyme, pathway or level as increased (↑), unchanged (–) or decreased (↓), then check. Work it out from the regulator: which enzyme does it act on, does it switch that enzyme on or off, and what does that do to the pathway?</p>
-  <div class="chips" id="axes" role="group" aria-label="Group"></div>
+  <p class="lede">Sort each feature into the right column, then check: which hypersensitivity type, which helper subset, central or peripheral tolerance, which Fc receptor. These are the comparisons the course review guide asks you to make.</p>
+  <div class="chips" id="axes" role="group" aria-label="Topic"></div>
   <div class="tools">
     <span class="chips" id="ord" role="group" aria-label="Order"></span>
-    <label><span class="flabel">Jump to</span> <select id="jump" aria-label="Jump to a situation"></select></label>
+    <label><span class="flabel">Jump to</span> <select id="jump" aria-label="Jump to a card"></select></label>
   </div>
   <p class="modeline" id="mode" hidden></p>
   <div class="bar">
@@ -163,13 +164,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-off
     <button type="button" class="btn ghost" id="prev">← Previous</button>
     <button type="button" class="btn ghost" id="fwd">Next →</button>
   </div>
-  <p class="legend">↑ increased (more active, faster or higher) · – unchanged · ↓ decreased (less active, slower or lower). Keys: ← → move between situations when no answer button is focused.</p>
+  <p class="legend">Where the decks allow more than one answer, each of them counts. Keys: ← → move between cards when no answer button is focused.</p>
 </main>
 <script>
 /* CUSM header: theme button, links that carry the current mode, and the
    measured header height (--sthdrh) for anything that sits below it. */
 (function(){
-  var root = document.documentElement, sys = matchMedia("(prefers-color-scheme: dark)"), k = "mbs-finals-theme";
+  var root = document.documentElement, sys = matchMedia("(prefers-color-scheme: dark)"), k = "iimid-theme";
   var b = document.getElementById("theme"), h = document.getElementById("studynav");
   function current(){ return root.getAttribute("data-theme") || (sys.matches ? "dark" : "light"); }
   function show(){
@@ -197,12 +198,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-off
 </script>
 <script>
 (function(){
-  var D = {"axes":[{"id":"state","label":"Body states"},{"id":"hormone","label":"Hormones"},{"id":"cell","label":"Cell-level regulators"}],"scenarios":[{"axis":"state","name":"Fed state (first 2 hours after a meal)","given":"","rows":[{"h":"Insulin","ok":"u"},{"h":"Glucagon","ok":"d"},{"h":"Liver glycogen synthase","ok":"u"},{"h":"Liver glycogen phosphorylase","ok":"d"},{"h":"Acetyl CoA carboxylase","ok":"u"},{"h":"Malonyl CoA","ok":"u"},{"h":"Fatty acid oxidation (CPT I)","ok":"d"},{"h":"Triacylglycerol synthesis and storage","ok":"u"}],"why":"Insulin is high and glucagon low, so fuel is stored. Insulin dephosphorylates glycogen synthase (on), glycogen phosphorylase (off) and acetyl CoA carboxylase (on). Acetyl CoA carboxylase makes malonyl CoA, which inhibits CPT I, so fatty acids made now are not oxidized. Fatty acids are stored as triacylglycerol in adipose tissue.","ref":"Integration p. 15, 23, 27; FA oxidation p. 14; Review p. 8"},{"axis":"state","name":"Fasting state (2 hours to 3 days after a meal)","given":"","rows":[{"h":"Glucagon","ok":"u"},{"h":"Insulin","ok":"d"},{"h":"Liver glycogen degradation","ok":"u"},{"h":"Gluconeogenesis","ok":"u"},{"h":"Lipolysis in adipose tissue","ok":"u"},{"h":"β-oxidation of fatty acids","ok":"u"},{"h":"Ketone body synthesis (liver)","ok":"u"},{"h":"Fatty acid synthesis","ok":"d"}],"why":"Glucagon is high and insulin low, so fuel is released. The liver keeps blood glucose up by glycogen degradation and gluconeogenesis. Adipose tissue releases glycerol (to gluconeogenesis) and fatty acids (to β-oxidation, the major fuel for most tissues). The liver turns the acetyl CoA into ketone bodies. Glucagon phosphorylates acetyl CoA carboxylase, which stops fatty acid synthesis.","ref":"Integration p. 17, 26, 28; Review p. 9"},{"axis":"state","name":"Prolonged fasting (more than 3 days) compared with the first days of fasting","given":"","rows":[{"h":"Gluconeogenesis","ok":"d"},{"h":"Blood ketone bodies","ok":"u"},{"h":"Ketone body use by the brain","ok":"u"},{"h":"Muscle protein (amino acid) degradation","ok":"d"}],"why":"The brain shifts from glucose to ketone bodies, so less glucose is needed and gluconeogenesis decreases. Fewer amino acids are needed as gluconeogenic precursors, which spares muscle protein. Ketone body levels keep rising with prolonged fasting.","ref":"Integration p. 19; FA oxidation p. 19; Review p. 10, 32"},{"axis":"state","name":"Fasting liver: the last step of glucose release","given":"","rows":[{"h":"Glucokinase activity","ok":"d"},{"h":"Glucose 6-phosphatase","ok":"u"},{"h":"Glucose released into the blood","ok":"u"}],"why":"Fasting blood glucose is below glucokinase's Km, so glucokinase does little and glucose is not trapped as glucose 6-phosphate. Fasting increases glucose 6-phosphatase expression, so the liver releases free glucose to the blood.","ref":"Gluconeogenesis p. 20, 21"},{"axis":"state","name":"Exercising skeletal muscle","given":"","rows":[{"h":"Muscle glycogen phosphorylase","ok":"u"},{"h":"Glycolysis in the muscle","ok":"u"},{"h":"Glucose released from muscle into the blood","ok":"n"}],"why":"In muscle, calcium and AMP promote glycogen degradation by activating glycogen phosphorylase. The glucose 6-phosphate formed goes into glycolysis in the muscle. Glucose 6-phosphatase is in liver only, so muscle glycogen cannot add glucose to the blood.","ref":"Glycogen p. 9, 12, 14; Review p. 18"},{"axis":"state","name":"High-protein meal (arginine and glutamate plentiful)","given":"","rows":[{"h":"N-acetylglutamate synthase","ok":"u"},{"h":"N-acetylglutamate","ok":"u"},{"h":"Carbamoyl phosphate synthetase I","ok":"u"},{"h":"Urea production","ok":"u"}],"why":"Arginine activates N-acetylglutamate synthase, which makes N-acetylglutamate from glutamate and acetyl CoA. N-acetylglutamate activates carbamoyl phosphate synthetase I, so the urea cycle speeds up.","ref":"Urea cycle p. 10, 11; Review p. 38"},{"axis":"hormone","name":"Insulin","given":"","rows":[{"h":"Glycogen synthase","ok":"u"},{"h":"Glycogen phosphorylase","ok":"d"},{"h":"Acetyl CoA carboxylase","ok":"u"},{"h":"Fatty acid oxidation","ok":"d"},{"h":"Lipolysis (triacylglycerol degradation)","ok":"d"},{"h":"Muscle protein degradation","ok":"d"}],"why":"Insulin promotes dephosphorylation through a protein phosphatase. Dephosphorylation turns glycogen synthase on and glycogen phosphorylase off, and turns acetyl CoA carboxylase on, which promotes fatty acid synthesis and inhibits fatty acid oxidation. Insulin stores fuel and inhibits mobilization: glycogen degradation, protein degradation and lipolysis.","ref":"Integration p. 23, 27; Glycogen p. 13"},{"axis":"hormone","name":"Glucagon (acting on the liver)","given":"","rows":[{"h":"Glycogen synthase","ok":"d"},{"h":"Glycogen phosphorylase","ok":"u"},{"h":"Acetyl CoA carboxylase","ok":"d"},{"h":"Fatty acid oxidation","ok":"u"},{"h":"PEP carboxykinase expression","ok":"u"},{"h":"Gluconeogenesis","ok":"u"}],"why":"Glucagon promotes phosphorylation. Phosphorylation turns glycogen synthase off and glycogen phosphorylase on, and turns acetyl CoA carboxylase off, which inhibits fatty acid synthesis and promotes fatty acid oxidation. Glucagon also phosphorylates transcription factors that increase expression of gluconeogenic enzymes such as PEP carboxykinase.","ref":"Integration p. 26, 28; Glycogen p. 13; Gluconeogenesis p. 18"},{"axis":"hormone","name":"Epinephrine","given":"","rows":[{"h":"Glycogen synthase","ok":"d"},{"h":"Glycogen phosphorylase","ok":"u"},{"h":"PEP carboxykinase expression","ok":"u"}],"why":"Like glucagon, epinephrine promotes phosphorylation: glycogen synthase off, glycogen phosphorylase on, so glycogen is degraded and glucose released. Epinephrine also increases PEP carboxykinase expression.","ref":"Glycogen p. 12, 13; Gluconeogenesis p. 18, 21"},{"axis":"hormone","name":"Cortisol","given":"","rows":[{"h":"PEP carboxykinase expression","ok":"u"},{"h":"Gluconeogenesis","ok":"u"}],"why":"Cortisol, like glucagon and epinephrine, increases PEP carboxykinase mRNA and protein, which favors gluconeogenesis.","ref":"Gluconeogenesis p. 18, 21"},{"axis":"cell","name":"Glucose high in the liver","given":"","rows":[{"h":"Glycogen phosphorylase","ok":"d"},{"h":"Glycogen synthesis","ok":"u"}],"why":"Glucose is an allosteric inhibitor of glycogen phosphorylase in the liver, so it inhibits glycogen degradation and favors synthesis.","ref":"Glycogen p. 12, 14; Review p. 18"},{"axis":"cell","name":"AMP high","given":"","rows":[{"h":"Glycogen phosphorylase (muscle)","ok":"u"},{"h":"Phosphofructokinase-1","ok":"u"},{"h":"Fructose 1,6-bisphosphatase","ok":"d"}],"why":"AMP is an allosteric activator of glycogen phosphorylase in muscle. It also activates phosphofructokinase-1 and inhibits fructose 1,6-bisphosphatase, favoring glycolysis over gluconeogenesis. In fasting AMP is low, which favors gluconeogenesis.","ref":"Glycogen p. 14; Gluconeogenesis p. 19, 21"},{"axis":"cell","name":"Calcium high in contracting muscle","given":"","rows":[{"h":"Glycogen phosphorylase","ok":"u"},{"h":"Glycogen degradation","ok":"u"}],"why":"Calcium promotes phosphorylation of glycogen phosphorylase, which activates it, so muscle glycogen is degraded.","ref":"Glycogen p. 14, 15"},{"axis":"cell","name":"Fructose 2,6-bisphosphate high","given":"","rows":[{"h":"Phosphofructokinase-1","ok":"u"},{"h":"Fructose 1,6-bisphosphatase","ok":"d"},{"h":"Gluconeogenesis","ok":"d"}],"why":"Fructose 2,6-bisphosphate activates phosphofructokinase-1 and inhibits fructose 1,6-bisphosphatase. In fasting it is low, which favors gluconeogenesis.","ref":"Gluconeogenesis p. 19, 21; Review p. 25"},{"axis":"cell","name":"Acetyl CoA high in liver mitochondria (fatty acid oxidation in fasting)","given":"","rows":[{"h":"Pyruvate carboxylase","ok":"u"},{"h":"Pyruvate dehydrogenase complex","ok":"d"},{"h":"Oxaloacetate formed from pyruvate","ok":"u"}],"why":"Acetyl CoA from fatty acid oxidation activates pyruvate carboxylase and, with NADH, inhibits the pyruvate dehydrogenase complex. Pyruvate is sent to oxaloacetate for gluconeogenesis instead of to acetyl CoA.","ref":"Gluconeogenesis p. 17, 21; Review p. 24"},{"axis":"cell","name":"NADPH high (little NADPH being used)","given":"","rows":[{"h":"Glucose 6-phosphate dehydrogenase","ok":"d"},{"h":"NADPH production by the oxidative phase","ok":"d"}],"why":"Glucose 6-phosphate dehydrogenase is the rate-limiting enzyme of the pentose phosphate pathway and is inhibited by its product, NADPH.","ref":"PPP p. 12; Review p. 20"},{"axis":"cell","name":"Citrate high in the cytosol","given":"","rows":[{"h":"Acetyl CoA carboxylase","ok":"u"},{"h":"Malonyl CoA","ok":"u"},{"h":"Fatty acid synthesis","ok":"u"}],"why":"Citrate activates acetyl CoA carboxylase, the rate-limiting enzyme of fatty acid synthesis, which makes malonyl CoA.","ref":"FA synthesis p. 8, 10; Review p. 34"},{"axis":"cell","name":"Palmitoyl CoA high","given":"","rows":[{"h":"Acetyl CoA carboxylase","ok":"d"},{"h":"Malonyl CoA","ok":"d"},{"h":"Fatty acid synthesis","ok":"d"}],"why":"Palmitoyl CoA, the end product, inhibits acetyl CoA carboxylase, so less malonyl CoA is made and fatty acid synthesis slows.","ref":"FA synthesis p. 10; Review p. 34"},{"axis":"cell","name":"Malonyl CoA high","given":"","rows":[{"h":"CPT I","ok":"d"},{"h":"β-oxidation of fatty acids","ok":"d"},{"h":"Ketone body synthesis","ok":"d"}],"why":"Malonyl CoA inhibits CPT I, so fatty acyl CoA cannot enter the mitochondria. β-oxidation and the ketone body synthesis that depends on it both fall.","ref":"FA oxidation p. 14, 21; Review p. 28"},{"axis":"cell","name":"High NADH:NAD⁺ ratio in the liver","given":"","rows":[{"h":"Ketone body synthesis","ok":"u"},{"h":"Acetyl CoA oxidized in the TCA cycle","ok":"d"}],"why":"A high NADH to NAD⁺ ratio in the liver sends acetyl CoA to ketone body synthesis rather than the TCA cycle.","ref":"FA oxidation p. 21"},{"axis":"cell","name":"Arginine high","given":"","rows":[{"h":"N-acetylglutamate synthase","ok":"u"},{"h":"Carbamoyl phosphate synthetase I","ok":"u"}],"why":"Arginine activates N-acetylglutamate synthase. The N-acetylglutamate it makes activates carbamoyl phosphate synthetase I.","ref":"Urea cycle p. 11; Review p. 38"}]};
-  var SYM = {u:"↑", n:"–", d:"↓"}, WORD = {u:"increased", n:"unchanged", d:"decreased"};
+  var D = {"axes":[{"id":"hyp","label":"Hypersensitivity types","opts":[{"v":"1","t":"Type I"},{"v":"2","t":"Type II"},{"v":"3","t":"Type III"},{"v":"4","t":"Type IV"}]},{"id":"th","label":"Helper T subsets","opts":[{"v":"1","t":"Th1"},{"v":"2","t":"Th2"},{"v":"7","t":"Th17"},{"v":"f","t":"Tfh"}]},{"id":"tol","label":"Central vs peripheral tolerance","opts":[{"v":"c","t":"Central"},{"v":"p","t":"Peripheral"}]},{"id":"bcell","label":"B cell responses","opts":null},{"id":"fc","label":"Fc receptors","opts":[{"v":"a","t":"FcγRI"},{"v":"b","t":"FcγRIIB"},{"v":"c","t":"FcγRIIIA"},{"v":"e","t":"FcεRI"},{"v":"n","t":"FcRn"},{"v":"p","t":"pIgR"}]},{"id":"mast","label":"Mast cell mediators","opts":[{"v":"p","t":"Preformed"},{"v":"l","t":"Lipid mediator"},{"v":"c","t":"Cytokine"}]}],"scenarios":[{"axis":"hyp","name":"What does the damage?","given":"Sort each effector into its hypersensitivity type.","rows":[{"h":"IgE on mast cells","ok":"1"},{"h":"IgG or IgM against antigens fixed on cells or matrix","ok":"2"},{"h":"IgG or IgM complexed with soluble antigen","ok":"3"},{"h":"T cells, as both the reactants and the effectors","ok":"4"}],"why":"Types I to III are antibody-mediated; type IV is mediated by T cells. Type I uses IgE on mast cells. Types II and III both use IgG or IgM: in type II the antibody binds antigen fixed on cells or matrix, in type III it binds soluble antigen and the complexes deposit.","ref":"Wk 14b, p. 3, 18"},{"axis":"hyp","name":"Timing and cytokines","given":"","rows":[{"h":"Begins within minutes of re-exposure","ok":"1"},{"h":"Appears 24 to 72 hours after exposure","ok":"4"},{"h":"A late-phase reaction follows hours later","ok":"1"},{"h":"IFN-γ classically activates macrophages (M1)","ok":"4"},{"h":"IL-4 from Th2 and Tfh cells drives the IgE switch at sensitization","ok":"1"}],"why":"Type I is immediate: re-exposure cross-links IgE on sensitized mast cells within minutes, and continued mediator synthesis gives a late-phase reaction. Type IV is delayed (24 to 72 hours) and usually Th1-driven: IFN-γ from Th1 and NK cells classically activates macrophages.","ref":"Wk 14b, p. 5, 7, 15"},{"axis":"hyp","name":"How the tissue is injured","given":"","rows":[{"h":"Mast cell degranulation after allergen cross-links IgE","ok":"1"},{"h":"NK cells kill antibody-coated cells (ADCC)","ok":"2"},{"h":"An antibody blocks or stimulates a cell-surface receptor","ok":"2"},{"h":"Complexes deposit in vessels, glomeruli, joints or skin","ok":"3"},{"h":"CD8 CTLs destroy tissue directly","ok":"4"},{"h":"M1 macrophages form granulomas","ok":"4"}],"why":"Type II injures by complement, opsonization and ADCC on the coated cells, or without killing them by blocking or stimulating a receptor. Type III injures where the complexes deposit, by activating complement and Fc receptor-bearing leukocytes. In type IV, CTLs kill directly and M1 macrophages can form granulomas.","ref":"Wk 14b, p. 6, 9–10, 12, 15–16"},{"axis":"hyp","name":"Examples","given":"","rows":[{"h":"Hay fever, food allergy, anaphylaxis","ok":"1"},{"h":"Hemolytic anemia","ok":"2"},{"h":"Graves' disease","ok":"2"},{"h":"Myasthenia gravis","ok":"2"},{"h":"Systemic lupus erythematosus","ok":"3"},{"h":"Acute serum sickness","ok":"3"},{"h":"Contact dermatitis","ok":"4"},{"h":"Celiac disease","ok":"4"},{"h":"Type 1A diabetes","ok":"4"}],"why":"Graves' disease and myasthenia gravis are the type II examples that work through a receptor rather than by destroying cells. Type 1A diabetes has islet autoantibodies, but CTLs destroy the β cells, so it is type IV.","ref":"Wk 14b, p. 4, 9–13, 15, 17"},{"axis":"th","name":"What drives each subset?","given":"","rows":[{"h":"IL-12 and IFN-γ","ok":"1"},{"h":"IL-4","ok":"2"},{"h":"TGF-β with IL-6 or IL-1","ok":"7"},{"h":"High levels of IL-1, IL-6 and IL-23 from APCs","ok":"7"},{"h":"GATA3, the signature transcription factor","ok":"2"}],"why":"Th1 differentiation is driven mainly by IL-12 and IFN-γ; Th2 needs IL-4 and depends on GATA3; Th17 cells are induced by IL-1, IL-6 and IL-23 from APCs, and by TGF-β when IL-6 or IL-1 is present.","ref":"Wk 11, p. 16–17, 20, 23"},{"axis":"th","name":"What each subset makes","given":"","rows":[{"h":"IFN-γ","ok":"1"},{"h":"IL-5, activating eosinophils","ok":"2"},{"h":"IL-17, recruiting neutrophils","ok":"7"},{"h":"IL-22, raising epithelial antimicrobial peptides","ok":"7"},{"h":"IL-21, supporting germinal centers","ok":"f"},{"h":"IL-4, driving the switch to IgE","ok":"2f"}],"why":"IL-4 is a Th2 cytokine, and IL-4-making Tfh cells also drive IgE at sensitization, so both count for that row. IL-21 from Tfh cells supports germinal center development and switching to IgG1 and IgG3.","ref":"Wk 11, p. 17, 21, 24–25; Wk 12, p. 9, 15; Wk 14b, p. 5"},{"axis":"th","name":"Roles and cross-regulation","given":"","rows":[{"h":"Classical (M1) macrophage activation","ok":"1"},{"h":"Alternative (M2) macrophage activation","ok":"2"},{"h":"Eradicating microbes that survive inside host cells","ok":"1"},{"h":"Defense against helminths","ok":"2"},{"h":"Defending barriers against extracellular bacteria and fungi","ok":"7"},{"h":"Moving into follicles (CXCR5) to help B cells","ok":"f"},{"h":"Inhibits Th2 and Th17 development","ok":"1"},{"h":"Inhibits Th1 and Th17 development","ok":"2"}],"why":"Th1 cells activate macrophages classically (IFN-γ, CD40L): microbicidal M1 cells. Th2 cytokines IL-4 and IL-13 induce alternatively activated M2 macrophages, which control inflammation and promote repair and fibrosis. IFN-γ from Th1 cells inhibits Th2 and Th17 development; IL-4 from Th2 cells inhibits Th1 and Th17 development.","ref":"Wk 11, p. 3, 15, 17–25"},{"axis":"tol","name":"T cell tolerance","given":"","rows":[{"h":"Negative selection of self-reactive T cells in the thymus","ok":"c"},{"h":"AIRE drives tissue-restricted antigens in medullary thymic epithelium","ok":"c"},{"h":"Natural Tregs from self-reactive CD4 T cells","ok":"c"},{"h":"Anergy after antigen without costimulation","ok":"p"},{"h":"Induced Tregs, with TGF-β and no inflammatory cytokines","ok":"p"},{"h":"Engagement of CTLA-4 or PD-1","ok":"p"},{"h":"Suppression by regulatory T cells","ok":"p"}],"why":"Central tolerance happens during development in the primary lymphoid organ: deletion in the thymus, helped by AIRE, and natural Treg development. Peripheral tolerance happens outside it: anergy, induced Tregs, inhibitory receptors and Treg suppression.","ref":"Wk 14a, p. 4–5, 9–10"},{"axis":"tol","name":"B cell tolerance","given":"","rows":[{"h":"Receptor editing (light-chain VJ recombination resumes)","ok":"c"},{"h":"Apoptosis of immature B cells that bind multivalent self antigen strongly","ok":"c"},{"h":"Anergy of immature B cells that bind soluble self antigen weakly","ok":"c"},{"h":"Anergy of mature B cells in the spleen or lymph nodes","ok":"p"},{"h":"Engaging inhibitory receptors on mature B cells","ok":"p"}],"why":"Central B cell tolerance is in the bone marrow: strong recognition of multivalent self antigen leads to receptor editing or apoptosis, weak recognition of soluble self antigen to anergy. Peripheral B cell tolerance acts on later stages in the spleen and lymph nodes: anergy, apoptosis and inhibitory receptors.","ref":"Wk 14a, p. 14–17"},{"axis":"bcell","name":"T-dependent or T-independent?","given":"","rows":[{"h":"Protein antigens","ok":"d"},{"h":"Capsular polysaccharides and other multivalent non-protein antigens","ok":"i"},{"h":"Mainly follicular B cells","ok":"d"},{"h":"Marginal zone B cells and B-1 cells","ok":"i"},{"h":"LPS signaling through TLR4 and CD14","ok":"i"},{"h":"Extensive affinity maturation and isotype switching","ok":"d"},{"h":"Mainly low-affinity IgM from short-lived plasma cells","ok":"i"},{"h":"Memory B cells and long-lived plasma cells","ok":"d"}],"why":"Protein antigens need T cell help and mainly involve follicular B cells, giving switched, high-affinity antibody and memory. Multivalent non-protein antigens activate marginal zone and B-1 cells without help (TI-1 through innate receptors such as TLR4, TI-2 by extensive BCR cross-linking), giving mainly IgM with little switching or memory.","ref":"Wk 12, p. 8, 20–21, 23","opts":[{"v":"d","t":"T-dependent"},{"v":"i","t":"T-independent"}]},{"axis":"bcell","name":"Extrafollicular focus or germinal center?","given":"","rows":[{"h":"Activated T and B cells meet at the T–B zone interface","ok":"e"},{"h":"Early antibody from mostly short-lived plasma cells","ok":"e"},{"h":"Little isotype switching","ok":"e"},{"h":"Rapid proliferation and somatic hypermutation in the dark zone","ok":"g"},{"h":"Selection on antigen displayed by follicular DCs","ok":"g"},{"h":"Long-lived plasma cells and memory B cells","ok":"g"}],"why":"The extrafollicular focus gives the early, mostly unswitched antibody response and sets up the germinal center. In the germinal center, B cells mutate in the dark zone and are selected in the light zone; the survivors leave as long-lived plasma cells and memory B cells.","ref":"Wk 12, p. 10, 13–14, 18–19, 26","opts":[{"v":"e","t":"Extrafollicular"},{"v":"g","t":"Germinal center"}]},{"axis":"fc","name":"Which receptor does it?","given":"","rows":[{"h":"High-affinity IgG receptor on phagocytes: opsonization","ok":"a"},{"h":"NK cell receptor (CD16) for ADCC","ok":"c"},{"h":"Shuts off B cell activation through an ITIM","ok":"b"},{"h":"Keeps mast cells sensitized with IgE","ok":"e"},{"h":"Eosinophils attacking IgE-coated helminths","ok":"e"},{"h":"Recycles IgG in acidic endosomes","ok":"n"},{"h":"Carries maternal IgG across the placenta","ok":"n"},{"h":"Carries dimeric IgA into the gut lumen and into milk","ok":"p"}],"why":"FcγRI is the high-affinity receptor for opsonization; FcγRIIIA (CD16) is the NK cell receptor for ADCC; FcγRIIB's ITIM terminates B cell activation. FcεRI binds IgE on mast cells, basophils and eosinophils. FcRn recycles IgG and carries it across the placenta; pIgR carries dimeric IgA across epithelium.","ref":"Wk 12, p. 25; Wk 13, p. 4–9, 12–15; Wk 14b, p. 5"},{"axis":"mast","name":"What kind of mediator?","given":"","rows":[{"h":"Histamine","ok":"p"},{"h":"Proteases","ok":"p"},{"h":"Prostaglandins","ok":"l"},{"h":"Leukotrienes","ok":"l"},{"h":"IL-5","ok":"c"},{"h":"TNF-α","ok":"c"}],"why":"Degranulation releases the preformed granule contents (histamine and proteases), which cause the immediate reaction. Lipid mediators (prostaglandins, leukotrienes) are newly synthesized, and cytokines such as IL-5 and TNF-α are secreted to recruit leukocytes such as eosinophils. Continued synthesis and release of mediators gives the late-phase reaction.","ref":"Wk 14b, p. 6–7"}]};
+  function opts(s){ if (s.opts) return s.opts; for (var j = 0; j < D.axes.length; j++) if (D.axes[j].id === s.axis) return D.axes[j].opts; return []; }
+  function lab(s, v){ var o = opts(s); for (var j = 0; j < o.length; j++) if (o[j].v === v) return o[j].t; return v; }
   var SC = D.scenarios;
   SC.forEach(function(s, k){ s.k = k; });
   // axis: "all" or an axis id. shuf: shuffled vs list order (axis by axis).
-  // redo: dealing only the disorders missed so far. st[k]: one card's state,
+  // redo: dealing only the cards missed so far. st[k]: one card's state,
   // kept while you move back and forth.
   var axis = "all", shuf = true, redo = false, order = [], i = 0, st = {};
   var $ = function(id){ return document.getElementById(id); };
@@ -222,7 +224,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-off
 
   /* ---------- controls ---------- */
   function controls(){
-    var h = '<button type="button" class="chip" data-a="all" aria-pressed="' + (!redo && axis === "all") + '">All groups</button>';
+    var h = '<button type="button" class="chip" data-a="all" aria-pressed="' + (!redo && axis === "all") + '">All topics</button>';
     D.axes.forEach(function(a){
       var n = SC.filter(function(s){ return s.axis === a.id; }).length;
       h += '<button type="button" class="chip" data-a="' + a.id + '" aria-pressed="' + (!redo && axis === a.id) + '">' + esc(a.label) + ' <span aria-hidden="true">·</span> ' + n + '</button>';
@@ -230,8 +232,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-off
     $("axes").innerHTML = h;
     $("ord").innerHTML = '<span class="flabel">Order</span> ' +
       '<button type="button" class="chip" data-o="s" aria-pressed="' + shuf + '" title="Click again to reshuffle">Shuffled</button>' +
-      '<button type="button" class="chip" data-o="i" aria-pressed="' + !shuf + '" title="Group by group, so look-alikes come back to back">In order</button>';
-    var j = '<option value="">Choose a situation…</option>';
+      '<button type="button" class="chip" data-o="i" aria-pressed="' + !shuf + '" title="Topic by topic">In order</button>';
+    var j = '<option value="">Choose a card…</option>';
     D.axes.forEach(function(a){
       j += '<optgroup label="' + esc(a.label) + '">';
       SC.forEach(function(s){
@@ -243,7 +245,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-off
     });
     $("jump").innerHTML = j;
     var m = $("mode");
-    if (redo){ m.hidden = false; m.innerHTML = 'Redoing the situations you missed. <button type="button" id="leave">Back to all situations</button>'; }
+    if (redo){ m.hidden = false; m.innerHTML = 'Redoing the cards you missed. <button type="button" id="leave">Back to all cards</button>'; }
     else m.hidden = true;
     var miss = missed(redo ? order : pool());
     var r = $("redo");
@@ -283,15 +285,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-off
   /* ---------- one card ---------- */
   function render(){
     var s = order[i], t = S(s.k);
-    $("pos").textContent = (redo ? "Missed " : "Situation ") + (i + 1) + " of " + order.length;
+    $("pos").textContent = (redo ? "Missed " : "Card ") + (i + 1) + " of " + order.length;
     var h = '<p class="k">' + esc(axisLabel(s.axis)) + '</p><h2>' + esc(s.name) + '</h2>';
     if (s.given) h += '<p class="given">' + esc(s.given) + '</p>';
     h += '<ul class="rows">';
     s.rows.forEach(function(r, n){
       h += '<li class="row" data-n="' + n + '"><span class="hname" id="h' + n + '">' + esc(r.h) + '</span>' +
-           '<span class="seg" role="radiogroup" aria-labelledby="h' + n + '">';
-      ["u","n","d"].forEach(function(v){
-        h += '<button type="button" role="radio" aria-checked="' + (t.picks[n] === v) + '" data-v="' + v + '" aria-label="' + WORD[v] + '">' + SYM[v] + '</button>';
+           '<span class="seg' + (opts(s).length > 4 ? ' many' : '') + '" role="radiogroup" aria-labelledby="h' + n + '">';
+      opts(s).forEach(function(o){
+        h += '<button type="button" role="radio" aria-checked="' + (t.picks[n] === o.v) + '" data-v="' + o.v + '">' + esc(o.t) + '</button>';
       });
       h += '</span><span class="mark"></span></li>';
     });
@@ -318,7 +320,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-off
         if (v === p) b.classList.add(ok ? "right" : "wrong");
         else if (r.ok.indexOf(v) >= 0 && !ok) b.classList.add("missed");
       });
-      var ans = r.ok.split("").map(function(v){ return SYM[v] + " " + WORD[v]; }).join(" or ");
+      var ans = r.ok.split("").map(function(v){ return lab(s, v); }).join(" or ");
       li.querySelector(".mark").innerHTML = t.gave ? "Answer: " + ans :
         (ok ? '<b class="ok">Correct</b>' + (r.ok.length > 1 ? " (" + ans + " both count)" : "") : '<b class="no">Not quite</b>: ' + ans);
     });
@@ -327,7 +329,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-off
       (t.gave ? "" : '<p class="verdict">' + (t.all ? "All correct." : "Some rows are off; the right answers are outlined.") + '</p>') +
       '<p>' + esc(s.why) + '</p><p class="ref">' + esc(s.ref) + '</p>';
     $("card").querySelector(".acts").innerHTML = i + 1 < order.length ?
-      '<button type="button" class="btn" id="next">Next situation</button>' :
+      '<button type="button" class="btn" id="next">Next card</button>' :
       '<button type="button" class="btn" id="next">Finish</button>';
   }
 
@@ -342,7 +344,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-off
   function score(){
     var seen = 0, right = 0;
     Object.keys(st).forEach(function(k){ var t = st[k]; if (t.done && !t.gave){ seen++; if (t.all) right++; } });
-    $("score").textContent = seen ? right + " of " + seen + " checked situations fully correct" : "";
+    $("score").textContent = seen ? right + " of " + seen + " checked cards fully correct" : "";
   }
 
   // End of the list: say how it went, offer the missed ones, or start over.
@@ -350,7 +352,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-off
     var miss = missed(order), done = order.filter(function(s){ return st[s.k] && st[s.k].done; }).length;
     $("pos").textContent = "";
     $("prev").disabled = false; $("fwd").textContent = "Next →"; $("fwd").disabled = true;
-    var h = '<h2>' + (redo ? "Redo round finished" : "End of the list") + '</h2><p class="given">You checked ' + done + ' of ' + order.length + ' situations' +
+    var h = '<h2>' + (redo ? "Redo round finished" : "End of the list") + '</h2><p class="given">You checked ' + done + ' of ' + order.length + ' cards' +
             (miss.length ? '; ' + miss.length + ' still to get fully right.' : (done ? ', all fully correct.' : '.')) + '</p><div class="acts">';
     if (miss.length) h += '<button type="button" class="btn" id="redo2">Redo missed (' + miss.length + ')</button>';
     h += '<button type="button" class="btn' + (miss.length ? ' ghost' : '') + '" id="again">Start again</button></div>';
@@ -384,7 +386,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-off
     $("check").disabled = !ready();
   });
 
-  // Arrow keys move within a row's three choices; elsewhere they move between disorders.
+  // Arrow keys move within a row's choices; elsewhere they move between cards.
   document.addEventListener("keydown", function(e){
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     if (e.altKey || e.ctrlKey || e.metaKey) return;

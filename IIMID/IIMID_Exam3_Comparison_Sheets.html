@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IIMID Exam 3 Comparison Sheets</title>
+<style>
+:root{
+  --bg:#f5f5f7; --surface:#ffffff; --ink:#1d1d1f; --ink2:#4a4a4e; --ink3:#626266; --line:rgba(0,0,0,.08);
+  --c-blue:#2563c9; --c-pink:#c42f78; --c-green:#1d8045; --c-amber:#b8650a; --c-violet:#7445d6;
+  --f-display:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,sans-serif;
+  --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,sans-serif;
+  --nav-max:900px; --nav-gutter:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000; --surface:#1c1c1e; --ink:#f5f5f7; --ink2:#b2b2b6; --ink3:#939397; --line:rgba(255,255,255,.11);
+    --c-blue:#6ea6f7; --c-pink:#f27bb4; --c-green:#53c483; --c-amber:#f2a94a; --c-violet:#b296f6; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000; --surface:#1c1c1e; --ink:#f5f5f7; --ink2:#b2b2b6; --ink3:#939397; --line:rgba(255,255,255,.11);
+  --c-blue:#6ea6f7; --c-pink:#f27bb4; --c-green:#53c483; --c-amber:#f2a94a; --c-violet:#b296f6; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body)}
+main{max-width:860px;margin:0 auto;padding:22px 22px 80px}
+.eyebrow{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin:0 0 6px}
+h1{font:700 clamp(26px,4vw,36px)/1.1 var(--f-display);letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+.lede{color:var(--ink2);margin:0 0 16px;max-width:62ch}
+
+:root{--st-colw:860px;--st-hdr:rgba(245,245,247,.72);--st-surface:#fff;--st-fill:#e8e8ed;--st-fill2:#dfdfe4;--st-t1:#1d1d1f;--st-t2:#4a4a4e;--st-sep2:rgba(0,0,0,.08);--st-acc:#005ec4;--st-accq:rgba(0,94,196,.11)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--st-hdr:rgba(0,0,0,.66);--st-surface:#1c1c1e;--st-fill:#1c1c1e;--st-fill2:#2c2c2e;--st-t1:#f5f5f7;--st-t2:#b2b2b6;--st-sep2:rgba(255,255,255,.11);--st-acc:#4da3ff;--st-accq:rgba(77,163,255,.20)}}
+:root[data-theme="dark"]{--st-hdr:rgba(0,0,0,.66);--st-surface:#1c1c1e;--st-fill:#1c1c1e;--st-fill2:#2c2c2e;--st-t1:#f5f5f7;--st-t2:#b2b2b6;--st-sep2:rgba(255,255,255,.11);--st-acc:#4da3ff;--st-accq:rgba(77,163,255,.20)}
+[id]{scroll-margin-top:calc(var(--sthdrh,120px) + 14px)}
+.sthdr{position:sticky;top:0;z-index:50;background:var(--st-hdr);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--st-sep2);padding:13px 22px 12px;color:var(--st-t1);
+  font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,sans-serif;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-align:left}
+.sthdr .hwrap{max-width:calc(var(--st-colw) - 44px);margin:0 auto}
+.sthdr .htop{display:flex;align-items:center;gap:10px}
+.sthdr .htitle{flex:1;min-width:0}
+.sthdr h1{font:700 23px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,sans-serif;letter-spacing:-.022em;margin:0;color:var(--st-t1)}
+.sthdr .sub{color:var(--st-t2);font-size:13px;line-height:1.45;margin:2px 0 0;letter-spacing:-.003em}
+.sthdr .themebtn{font:inherit;font-size:13px;font-weight:500;line-height:1.5;padding:6px 12px;flex:none;
+  border-radius:9px;border:1px solid var(--st-sep2);background:var(--st-surface);color:var(--st-t1);cursor:pointer;
+  transition:background .16s ease}
+.sthdr .themebtn:hover{background:var(--st-fill2)}
+.sthdr .nav2{display:flex;gap:2px;flex-wrap:wrap;margin-top:9px}
+.sthdr .navlink{font-size:13px;font-weight:500;letter-spacing:-.006em;padding:4px 10px;border-radius:9px;
+  text-decoration:none;color:var(--st-t2);transition:background .14s ease,color .14s ease}
+.sthdr a.navlink:hover{background:var(--st-fill);color:var(--st-t1)}
+.sthdr .navlink.on{background:var(--st-fill2);color:var(--st-t1);font-weight:600}
+.sthdr a:focus-visible,.sthdr button:focus-visible{outline:none;box-shadow:0 0 0 3px var(--st-accq),0 0 0 1.5px var(--st-acc)}
+@media (max-width:640px){
+  .sthdr{padding:8px 15px 7px}
+  .sthdr .hwrap{max-width:none}
+  .sthdr h1{font-size:20px}
+  .sthdr .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+  .sthdr .nav2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:6px -15px 0;padding:0 15px;
+    overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(to right,#000 86%,transparent);
+    mask-image:linear-gradient(to right,#000 86%,transparent)}
+  .sthdr .nav2::-webkit-scrollbar{display:none}
+  .sthdr .navlink{flex:none;white-space:nowrap;padding:5px 10px}
+}
+@media print{
+  .sthdr{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:0 0 10px}
+  .sthdr .hwrap{max-width:none}
+  .sthdr .nav2,.sthdr .themebtn{display:none}
+}
+
+/* Use the study set's theme on screen and a light print layout. */
+h2, h3 { font-family: var(--f-display); line-height: 1.2; }
+.sheet { margin: 0 0 24px; padding: 24px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+h2 { margin: 0 0 16px; font-size: clamp(20px, 3vw, 24px); }
+h3 { margin: 20px 0 6px; font-size: 1.05rem; }
+p { margin: 0 0 12px; }
+.sheet > :last-child { margin-bottom: 0; }
+.section-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 24px; }
+.section-links a { padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink2); background: var(--surface); font-size: 14px; text-decoration: none; }
+.section-links a:hover { color: var(--ink); border-color: var(--c-green); }
+.section-links a:focus-visible { outline: 2px solid var(--c-green); outline-offset: 2px; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; }
+thead th { background: var(--bg); }
+tbody th { width: 25%; }
+table + p { margin-top: 10px; }
+.ref { font-size: .88em; color: var(--ink2); }
+@media (max-width: 600px) {
+  main { padding: 16px 15px 60px; }
+  .sheet { padding: 14px; }
+  th, td { padding: 5px; overflow-wrap: anywhere; }
+}
+@page { margin: .55in; }
+@media print {
+  :root[data-theme], :root { color-scheme: light; }
+  body, .sheet { background: white; color: black; }
+  body { font: 10pt/1.45 system-ui, sans-serif; }
+  header { display: none; }
+  main, .sheet { margin: 0; padding: 0; max-width: none; border: 0; }
+  .sheet + .sheet { break-before: page; }
+  h2, h3 { font-family: inherit; break-after: avoid; }
+  h2 { font-size: 1.5rem; }
+  tr { break-inside: avoid; }
+  th, td { padding: 6px; border-color: #becbd6; }
+  thead th { background: #f3f5f4; }
+  .ref { color: black; }
+}
+</style>
+<script>
+(function(){
+  var k = "iimid-theme", t = null, m = /[?&]theme=(light|dark)\b/.exec(location.search);
+  if (m){ t = m[1]; try { localStorage.setItem(k, t); } catch(e){} }
+  else { try { t = localStorage.getItem(k); } catch(e){} }
+  if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body>
+<div class="sthdr" id="studynav" role="banner">
+  <div class="hwrap">
+    <div class="htop">
+      <div class="htitle"><h1>IIMID Exam 3 Comparison Sheets</h1><p class="sub">MBS 5150 Basic Immunology · Weeks 11–14</p></div>
+      <button type="button" class="themebtn" id="theme" title="Light / dark" aria-label="Toggle theme">&#9789;</button>
+    </div>
+    <nav class="nav2" aria-label="IIMID Exam 3"><a class="navlink" href="../index.html">← All finals</a><a class="navlink" href="IIMID_Exam3_Index.html">Home</a><a class="navlink" href="IIMID_Exam3_Practice.html">Practice quiz</a><a class="navlink" href="IIMID_Exam3_Mock_Exams.html">Mock exams</a><a class="navlink" href="IIMID_Exam3_Comparison_Drill.html">Comparison drill</a><a class="navlink" href="IIMID_Exam3_Concept_Map.html">Concept map</a><span class="navlink on" aria-current="page">Comparison sheets</span></nav>
+  </div>
+</div>
+<main>
+<header>
+  <p class="lede">Print one page per section. Page numbers refer to the course PDFs.</p>
+  <nav class="section-links" aria-label="Review sections">
+    <a href="#week11">CD4 subsets</a>
+    <a href="#week12">B-cell activation</a>
+    <a href="#week13">Antibody function</a>
+    <a href="#week14a">Tolerance</a>
+    <a href="#week14b">Hypersensitivity</a>
+  </nav>
+</header>
+<section class="sheet" id="week11">
+  <h2>Week 11 · CD4 helper subsets</h2>
+  <table>
+    <thead><tr><th scope="col">Subset</th><th scope="col">Differentiation cues</th><th scope="col">What the response looks like</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Th1</th><td>IL-12 and IFN-γ</td><td>IFN-γ and CD40L help macrophages kill ingested microbes.</td></tr>
+      <tr><th scope="row">Th2</th><td>IL-4</td><td>IL-4 promotes IgE, IL-5 activates eosinophils, and IL-4 with IL-13 favors alternative macrophage activation.</td></tr>
+      <tr><th scope="row">Th17</th><td>IL-1, IL-6 and IL-23 from APCs, with TGF-β when IL-6 or IL-1 is present</td><td>IL-17 promotes neutrophil recruitment. IL-22 boosts epithelial antimicrobial peptides and tight-junction proteins.</td></tr>
+      <tr><th scope="row">Tfh</th><td>Activated helper T cells develop into Tfh during the T-dependent B-cell response.</td><td>Follicular B-cell help supports the germinal center and survival of selected B cells.</td></tr>
+    </tbody>
+  </table>
+  <p class="ref">Week 11 pp. 15–25. Week 12 pp. 9–10, 14, 18–19 for Tfh.</p>
+  <h3>Use the affected output</h3>
+  <p>Poor killing of microbes already inside macrophages points to Th1. Poor eosinophil activation points to Th2. Poor neutrophil recruitment or epithelial barrier support points to Th17. Poor selection of follicular B cells points to Tfh.</p>
+</section>
+<section class="sheet" id="week12">
+  <h2>Week 12 · B-cell activation and switching</h2>
+  <table>
+    <thead><tr><th scope="col">Response</th><th scope="col">Main B-cell populations</th><th scope="col">Pattern</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">T-dependent</th><td>Follicular B cells</td><td>Protein antigen with cognate CD4 help. An early extrafollicular response can precede a germinal center response with affinity maturation and memory.</td></tr>
+      <tr><th scope="row">T-independent</th><td>Splenic marginal zone B cells and mucosal B-1 cells</td><td>Often a multivalent nonprotein antigen. Typically more IgM and substantially less switching, affinity maturation, and recall.</td></tr>
+    </tbody>
+  </table>
+  <p class="ref">Week 12 pp. 8–14, 20–24.</p>
+  <h3>Separate isotype from affinity</h3>
+  <table>
+    <thead><tr><th scope="col">Process</th><th scope="col">Clue that identifies it</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Class switching</th><td>Different heavy-chain constant region with the same rearranged VDJ.</td></tr>
+      <tr><th scope="row">Somatic hypermutation</th><td>Variable-region mutations produce clones that differ in affinity.</td></tr>
+      <tr><th scope="row">Affinity selection</th><td>Higher-affinity clones survive preferentially after encountering antigen in the germinal center.</td></tr>
+    </tbody>
+  </table>
+  <p>Switching cues from the course: IL-4 or IL-13 → IgE, TGF-β → IgA, and IL-21 → IgG1 or IgG3.</p>
+  <p class="ref">Week 12 pp. 14–19.</p>
+</section>
+<section class="sheet" id="week13">
+  <h2>Week 13 · Fc receptors and antibody effector functions</h2>
+  <table>
+    <thead><tr><th scope="col">Receptor</th><th scope="col">Clue</th><th scope="col">Consequence</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">FcγRI</th><td>IgG-coated particle meets a phagocyte.</td><td>Promotes ingestion.</td></tr>
+      <tr><th scope="row">FcγRIIB</th><td>IgG immune complex co-engages the BCR and an inhibitory receptor.</td><td>Reduces B-cell activation.</td></tr>
+      <tr><th scope="row">FcγRIIIA (CD16)</th><td>NK cell encounters an IgG-coated target cell.</td><td>Promotes antibody-dependent cellular cytotoxicity (ADCC).</td></tr>
+      <tr><th scope="row">FcεRI</th><td>IgE is held on the surface of a mast cell.</td><td>Cross-linking by antigen triggers activation.</td></tr>
+      <tr><th scope="row">FcRn</th><td>IgG enters an acidic intracellular compartment.</td><td>Rescues IgG from degradation and supports placental transfer.</td></tr>
+      <tr><th scope="row">pIgR</th><td>Dimeric IgA is produced on the tissue side of mucosal epithelium.</td><td>Transports IgA into the lumen.</td></tr>
+    </tbody>
+  </table>
+  <p class="ref">Week 13 pp. 4, 6–9, 12–15. Week 12 p. 25 and Week 14b pp. 5–7.</p>
+  <h3>Read the measured outcome</h3>
+  <p>Blocked attachment or toxin binding indicates neutralization. Target ingestion indicates opsonophagocytosis. Effector-cell killing of a coated target indicates ADCC. Complement activation products after antibody binds the target indicate classical pathway activation.</p>
+  <p class="ref">Week 13 pp. 10–14.</p>
+</section>
+<section class="sheet" id="week14a">
+  <h2>Week 14a · Tolerance and autoimmunity</h2>
+  <table>
+    <thead><tr><th scope="col">Compartment</th><th scope="col">Clue</th><th scope="col">Mechanism</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Central T-cell tolerance</th><td>Developing T cells encounter self antigen in the thymus.</td><td>Negative selection or differentiation into regulatory T cells. AIRE supports display of tissue-specific antigens.</td></tr>
+      <tr><th scope="row">Peripheral T-cell tolerance</th><td>Mature T cells encounter self antigen after leaving the thymus.</td><td>Anergy, regulatory suppression, or deletion. In viable, anergic cells, later full stimulation still fails.</td></tr>
+      <tr><th scope="row">Central B-cell tolerance</th><td>Immature B cells recognize self antigen in marrow.</td><td>Strong binding can lead to editing or deletion. Weak binding can lead to anergy. A changed light chain in a surviving clone favors editing.</td></tr>
+      <tr><th scope="row">Peripheral B-cell tolerance</th><td>Self recognition occurs at a later developmental stage in a lymphoid organ.</td><td>Anergy, apoptosis, or inhibitory receptor signaling.</td></tr>
+    </tbody>
+  </table>
+  <p class="ref">Week 14a pp. 4–12, 14–18.</p>
+  <h3>Distinguish the inhibitory receptors</h3>
+  <p><strong>CTLA-4</strong> reduces the availability of B7 to CD28. <strong>PD-1</strong> engagement inhibits signals downstream of the TCR and CD28.</p>
+  <p class="ref">Week 14a pp. 9, 12. Week 11 p. 33.</p>
+  <h3>Localize a failure of tolerance</h3>
+  <p>AIRE points to thymic display of organ-specific antigens. FoxP3 points to regulatory T-cell function.</p>
+  <p class="ref">Week 14a pp. 6–7, 10–12.</p>
+</section>
+<section class="sheet" id="week14b">
+  <h2>Week 14b · Hypersensitivity</h2>
+  <table>
+    <thead><tr><th scope="col">Type</th><th scope="col">Injury mechanism</th><th scope="col">Clue that separates it</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">I</th><td>Allergen cross-links mast-cell-bound IgE.</td><td>Early edema and increased permeability can precede a later leukocyte infiltrate.</td></tr>
+      <tr><th scope="row">II</th><td>IgG or IgM binds a fixed cell or tissue antigen.</td><td>Look for direct binding at the target. The outcome may be cell loss, inflammation, or altered receptor function.</td></tr>
+      <tr><th scope="row">III</th><td>IgG or IgM forms complexes with soluble antigen.</td><td>Complexes can deposit at multiple sites. Complement activation also occurs in some type II reactions.</td></tr>
+      <tr><th scope="row">IV</th><td>T cells cause injury through cytokine-driven inflammation or CTL killing.</td><td>Delayed contact reactions suggest this type. In immune-mediated type 1 diabetes, CD8 cells are the ultimate effectors despite islet autoantibodies.</td></tr>
+    </tbody>
+  </table>
+  <p class="ref">Week 14b pp. 4–7, 9–17.</p>
+  <h3>Compare patterns that share a clue</h3>
+  <p><strong>Both are delayed.</strong> An immediate mast-cell response followed by inflammatory recruitment favors a late phase of type I. A delayed local lesion driven by antigen-responsive T cells favors type IV.</p>
+  <p><strong>Both have antibody and complement.</strong> Identify where the antigen was before antibody bound it. A fixed target favors type II, while complexes with soluble antigen favor type III.</p>
+</section>
+</main>
+<script>
+/* CUSM header: theme button, links that carry the current mode, and the
+   measured header height (--sthdrh) for anything that sits below it. */
+(function(){
+  var root = document.documentElement, sys = matchMedia("(prefers-color-scheme: dark)"), k = "iimid-theme";
+  var b = document.getElementById("theme"), h = document.getElementById("studynav");
+  function current(){ return root.getAttribute("data-theme") || (sys.matches ? "dark" : "light"); }
+  function show(){
+    var d = current() === "dark";
+    b.innerHTML = d ? "&#9788;" : "&#9789;";
+    b.title = d ? "Switch to light" : "Switch to dark";
+    b.setAttribute("aria-label", b.title);
+    document.querySelectorAll("#studynav a.navlink, a[data-studyset]").forEach(function(a){
+      a.href = a.getAttribute("href").split("?")[0] + "?theme=" + current();
+    });
+  }
+  b.addEventListener("click", function(){
+    var t = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", t);
+    try { localStorage.setItem(k, t); } catch(e){}
+    show();
+  });
+  if (sys.addEventListener) sys.addEventListener("change", show);
+  function measure(){ root.style.setProperty("--sthdrh", h.offsetHeight + "px"); }
+  measure();
+  addEventListener("resize", measure);
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(h);
+  show();
+})();
+</script>
+</body>
+</html>

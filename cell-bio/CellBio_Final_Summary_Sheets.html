@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cell Bio Final Summary Sheets</title>
+<style>
+:root{
+  --bg:#f5f5f7; --surface:#ffffff; --fill:#e8e8ed; --ink:#1d1d1f; --ink2:#4a4a4e; --ink3:#626266; --line:rgba(0,0,0,.08);
+  --c-blue:#2563c9; --c-pink:#c42f78; --c-green:#1d8045; --c-amber:#b8650a; --c-violet:#7445d6; --c-red:#c4302b;
+  --q-blue:rgba(37,99,201,.10); --q-green:rgba(29,128,69,.11); --q-red:rgba(196,48,43,.10); --q-amber:rgba(184,101,10,.12);
+  --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000; --surface:#1c1c1e; --fill:#2c2c2e; --ink:#f5f5f7; --ink2:#b2b2b6; --ink3:#939397; --line:rgba(255,255,255,.11);
+    --c-blue:#6ea6f7; --c-pink:#f27bb4; --c-green:#53c483; --c-amber:#f2a94a; --c-violet:#b296f6; --c-red:#ff6b62;
+    --q-blue:rgba(110,166,247,.16); --q-green:rgba(83,196,131,.16); --q-red:rgba(255,107,98,.16); --q-amber:rgba(242,169,74,.16);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000; --surface:#1c1c1e; --fill:#2c2c2e; --ink:#f5f5f7; --ink2:#b2b2b6; --ink3:#939397; --line:rgba(255,255,255,.11);
+  --c-blue:#6ea6f7; --c-pink:#f27bb4; --c-green:#53c483; --c-amber:#f2a94a; --c-violet:#b296f6; --c-red:#ff6b62;
+  --q-blue:rgba(110,166,247,.16); --q-green:rgba(83,196,131,.16); --q-red:rgba(255,107,98,.16); --q-amber:rgba(242,169,74,.16);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body)}
+main{max-width:860px;margin:0 auto;padding:22px 22px 80px}
+h2,h3{line-height:1.2;letter-spacing:-.01em}
+.lede{color:var(--ink2);margin:0 0 16px;max-width:64ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:20px 22px;margin:0 0 16px}
+.ref{font-size:.86em;color:var(--ink3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.chip{font:inherit;font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer;text-decoration:none}
+.chip:hover{color:var(--ink);border-color:var(--c-blue)}
+.chip[aria-pressed="true"]{background:var(--c-blue);border-color:var(--c-blue);color:#fff}
+.btn{font:inherit;font-weight:600;font-size:15px;padding:9px 18px;border-radius:10px;border:1px solid var(--c-blue);background:var(--c-blue);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--c-blue)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+@media (max-width:600px){ main{padding:16px 15px 60px} .card{padding:16px} }
+
+:root{--st-colw:860px;--st-hdr:rgba(245,245,247,.72);--st-surface:#fff;--st-fill:#e8e8ed;--st-fill2:#dfdfe4;--st-t1:#1d1d1f;--st-t2:#4a4a4e;--st-sep2:rgba(0,0,0,.08);--st-acc:#005ec4;--st-accq:rgba(0,94,196,.11)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--st-hdr:rgba(0,0,0,.66);--st-surface:#1c1c1e;--st-fill:#1c1c1e;--st-fill2:#2c2c2e;--st-t1:#f5f5f7;--st-t2:#b2b2b6;--st-sep2:rgba(255,255,255,.11);--st-acc:#4da3ff;--st-accq:rgba(77,163,255,.20)}}
+:root[data-theme="dark"]{--st-hdr:rgba(0,0,0,.66);--st-surface:#1c1c1e;--st-fill:#1c1c1e;--st-fill2:#2c2c2e;--st-t1:#f5f5f7;--st-t2:#b2b2b6;--st-sep2:rgba(255,255,255,.11);--st-acc:#4da3ff;--st-accq:rgba(77,163,255,.20)}
+[id]{scroll-margin-top:calc(var(--sthdrh,120px) + 14px)}
+.sthdr{position:sticky;top:0;z-index:50;background:var(--st-hdr);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--st-sep2);padding:13px 22px 12px;color:var(--st-t1);
+  font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,sans-serif;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-align:left}
+.sthdr .hwrap{max-width:calc(var(--st-colw) - 44px);margin:0 auto}
+.sthdr .htop{display:flex;align-items:center;gap:10px}
+.sthdr .htitle{flex:1;min-width:0}
+.sthdr h1{font:700 23px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,sans-serif;letter-spacing:-.022em;margin:0;color:var(--st-t1)}
+.sthdr .sub{color:var(--st-t2);font-size:13px;line-height:1.45;margin:2px 0 0;letter-spacing:-.003em}
+.sthdr .themebtn{font:inherit;font-size:13px;font-weight:500;line-height:1.5;padding:6px 12px;flex:none;
+  border-radius:9px;border:1px solid var(--st-sep2);background:var(--st-surface);color:var(--st-t1);cursor:pointer;
+  transition:background .16s ease}
+.sthdr .themebtn:hover{background:var(--st-fill2)}
+.sthdr .nav2{display:flex;gap:2px;flex-wrap:wrap;margin-top:9px}
+.sthdr .navlink{font-size:13px;font-weight:500;letter-spacing:-.006em;padding:4px 10px;border-radius:9px;
+  text-decoration:none;color:var(--st-t2);transition:background .14s ease,color .14s ease}
+.sthdr a.navlink:hover{background:var(--st-fill);color:var(--st-t1)}
+.sthdr .navlink.on{background:var(--st-fill2);color:var(--st-t1);font-weight:600}
+.sthdr a:focus-visible,.sthdr button:focus-visible{outline:none;box-shadow:0 0 0 3px var(--st-accq),0 0 0 1.5px var(--st-acc)}
+@media (max-width:640px){
+  .sthdr{padding:8px 15px 7px}
+  .sthdr .hwrap{max-width:none}
+  .sthdr h1{font-size:20px}
+  .sthdr .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+  .sthdr .nav2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:6px -15px 0;padding:0 15px;
+    overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(to right,#000 86%,transparent);
+    mask-image:linear-gradient(to right,#000 86%,transparent)}
+  .sthdr .nav2::-webkit-scrollbar{display:none}
+  .sthdr .navlink{flex:none;white-space:nowrap;padding:5px 10px}
+}
+@media print{
+  .sthdr{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:0 0 10px}
+  .sthdr .hwrap{max-width:none}
+  .sthdr .nav2,.sthdr .themebtn{display:none}
+}
+
+.sheet{margin:0 0 24px;padding:24px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.sheet h2{margin:0 0 14px;font-size:clamp(20px,3vw,24px)}
+.sheet h3{margin:22px 0 8px;font-size:1.05rem}
+.sheet h2 + h3{margin-top:4px}
+.sheet p{margin:0 0 12px}
+.sheet > :last-child{margin-bottom:0}
+.sheet ul,.sheet ol{margin:0 0 12px;padding-left:20px}
+.sheet li{margin:0 0 3px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+thead th{background:var(--bg);font-size:14px}
+tbody th{font-weight:600}
+.up{color:var(--c-amber);font-weight:700}
+.dn{color:var(--c-blue);font-weight:700}
+.key{padding:10px 14px;border-radius:10px;background:var(--q-blue);margin:0 0 12px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+.toc a{padding:5px 11px;border:1px solid var(--line);border-radius:999px;color:var(--ink2);background:var(--surface);font-size:14px;text-decoration:none}
+.toc a:hover{color:var(--ink);border-color:var(--c-green)}
+.sheet{scroll-margin-top:calc(var(--sthdrh, 110px) + 12px)}
+@media (max-width:600px){
+  .sheet{padding:14px}
+  table{font-size:14px}
+  th,td{padding:5px}
+}
+@page{margin:.55in}
+@media print{
+  :root[data-theme],:root{color-scheme:light}
+  body,.sheet{background:#fff;color:#000}
+  body{font:10pt/1.4 system-ui,sans-serif}
+  .sthdr,.toc,.lede{display:none}
+  main,.sheet{margin:0;padding:0;max-width:none;border:0}
+  .sheet + .sheet{break-before:page}
+  h2,h3{break-after:avoid}
+  tr{break-inside:avoid}
+  th,td{padding:5px;border-color:#becbd6}
+  thead th{background:#f3f5f4}
+  .key{background:#eef3fb}
+  .ref{color:#000}
+}
+</style>
+<script>
+(function(){
+  var k = "mbs-finals-theme", t = null, m = /[?&]theme=(light|dark)\b/.exec(location.search);
+  if (m){ t = m[1]; try { localStorage.setItem(k, t); } catch(e){} }
+  else { try { t = localStorage.getItem(k); } catch(e){} }
+  if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body>
+<div class="sthdr" id="studynav" role="banner">
+  <div class="hwrap">
+    <div class="htop">
+      <div class="htitle"><h1>Summary Sheets</h1><p class="sub">MBS 5140 Cell Biology · Final</p></div>
+      <button type="button" class="themebtn" id="theme" title="Light / dark" aria-label="Toggle theme">&#9789;</button>
+    </div>
+    <nav class="nav2" aria-label="Cell Bio Final"><a class="navlink" href="../index.html">← All finals</a><a class="navlink" href="CellBio_Final_Index.html">Home</a><a class="navlink" href="CellBio_Final_Practice.html">Practice quiz</a><a class="navlink" href="CellBio_Final_Mock_Exams.html">Mock exams</a><a class="navlink" href="CellBio_Final_Pathways.html">Pathways</a><span class="navlink on" aria-current="page">Summary sheets</span></nav>
+  </div>
+</div>
+<main>
+  <p class="lede">Seven one-page tables for the last review: the three filaments, the actin-binding proteins, the microtubule proteins and motors, the cell-cycle controls, mitosis versus meiosis, apoptosis, and cancer genes. Each sheet prints on its own page. References give the chapter deck and page.</p>
+  <nav class="toc" aria-label="Sheets">
+    <a href="#filaments">Three filaments</a>
+    <a href="#actin">Actin-binding proteins</a>
+    <a href="#mt">Microtubule proteins</a>
+    <a href="#cycle">Cell-cycle control</a>
+    <a href="#meiosis">Mitosis vs meiosis</a>
+    <a href="#apoptosis">Apoptosis</a>
+    <a href="#cancer">Cancer</a>
+  </nav>
+
+<section class="sheet" id="filaments">
+  <h2>The three cytoskeletal filaments</h2>
+  <div class="tw"><table>
+    <thead><tr><th scope="col"></th><th scope="col">Actin filaments</th><th scope="col">Microtubules</th><th scope="col">Intermediate filaments</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Subunit</th><td>G-actin: globular, 375 amino acids</td><td>αβ-tubulin heterodimer: globular</td><td>Elongated proteins with a central α-helical domain</td></tr>
+      <tr><th scope="row">Nucleotide</th><td>ATP (hydrolyzed in the filament)</td><td>GTP (only β-tubulin's is hydrolyzed and exchangeable)</td><td>None</td></tr>
+      <tr><th scope="row">Structure</th><td>Right-handed helix, about 8 nm wide; thin, takes less energy to break</td><td>Hollow tube of 13 protofilaments; stiffest and straightest</td><td>10 nm rope of 8 protofilaments, 32 coils in cross section; bends easily, very hard to break</td></tr>
+      <tr><th scope="row">Polarity</th><td>Yes: plus (barbed) end fast, minus (pointed) end slow</td><td>Yes: β-tubulin at plus end, α-tubulin at minus end</td><td>No (subunits symmetrical; dimers pair antiparallel)</td></tr>
+      <tr><th scope="row">Dynamics</th><td>Treadmilling at intermediate monomer levels</td><td>Dynamic instability: catastrophe and rescue</td><td>Much more stable; assembly less understood</td></tr>
+      <tr><th scope="row">Nucleated by</th><td>Formins (unbranched), Arp2/3 complex (branched)</td><td>γ-tubulin ring complex at an MTOC; minus end anchored</td><td>–</td></tr>
+      <tr><th scope="row">Motors</th><td>Myosin with actin in muscle contraction and cytokinesis</td><td>Kinesins (mostly plus end), dyneins (minus end)</td><td>None</td></tr>
+      <tr><th scope="row">Functions</th><td>Cell surface shape, locomotion, cytokinesis; filopodia, microvilli, stereocilia</td><td>Organelle positions, intracellular transport, mitotic spindle; cilia, axons</td><td>Mechanical strength; nuclear lining; skin, hair, nails; epithelial sheets, axons</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Intermediate filament classes</h3>
+  <ul>
+    <li><b>Class I and II</b>: keratins, epithelial cells.</li>
+    <li><b>Class III</b>: cells of mesodermal origin.</li>
+    <li><b>Class IV</b>: neurofilaments, neurons.</li>
+    <li><b>Class V</b>: line the nucleus of animal cells.</li>
+  </ul>
+  <p class="ref">Ch 17 p. 4–13; Ch 18 p. 4–9, 21–25</p>
+</section>
+
+<section class="sheet" id="actin">
+  <h2>Actin polymerization and its regulators</h2>
+  <p class="key"><b>Critical concentration</b>: Cc = koff / kon, the free subunit level at steady state. Addition is about 12 (plus) vs 1.3 (minus) subunits/µM/s; loss about 1.4/s vs 0.8/s, so <b>Cc− is higher than Cc+</b>. Between the two, the filament treadmills: T-form plus end grows, D-form minus end shrinks.</p>
+  <div class="tw"><table>
+    <thead><tr><th scope="col">Protein</th><th scope="col">Binds</th><th scope="col">Effect</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Profilin</th><td>G-actin, opposite the nucleotide cleft</td><td>Exchanges ADP for ATP: more T-form monomer; binds formin FH1 through its proline-binding site</td></tr>
+      <tr><th scope="row">Thymosin-β4</th><td>ATP-G-actin</td><td>Blocks addition at either end; keeps a monomer reserve, released when free monomer falls</td></tr>
+      <tr><th scope="row">Cofilin</th><td>ADP subunits in F-actin (toward minus end)</td><td>Twists and severs: more minus ends, net disassembly</td></tr>
+      <tr><th scope="row">CapZ</th><td>Plus end, high affinity</td><td>Blocks addition and loss at the plus end; regulated by PI(4,5)P2</td></tr>
+      <tr><th scope="row">Gelsolin</th><td>Filament, with high calcium</td><td>Severs, stays on the plus end; the exposed minus end disassembles</td></tr>
+      <tr><th scope="row">Tropomodulin</th><td>Minus end, with tropomyosin</td><td>Blocks assembly and disassembly; stable filaments in skeletal muscle</td></tr>
+      <tr><th scope="row">Formin</th><td>Plus end (FH2 dimer); profilin-actin (FH1)</td><td>Nucleates and elongates unbranched filaments; activated by Rho</td></tr>
+      <tr><th scope="row">Arp2/3 complex</th><td>Side of an existing filament, with an NPF (WCA)</td><td>Nucleates a branch at 70°, sitting at its minus end; 7 subunits, 2 ARPs</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Polymerization in vitro</h3>
+  <ol>
+    <li><b>Nucleation</b>: rate-limiting; unstable small aggregates cause a lag phase (skipped if cross-linked seeds are added).</li>
+    <li><b>Elongation</b>: rapid addition of subunits.</li>
+    <li><b>Steady state</b>: addition equals loss; free actin equals Cc.</li>
+  </ol>
+  <p class="ref">Ch 17 p. 15–31</p>
+</section>
+
+<section class="sheet" id="mt">
+  <h2>Microtubule proteins and motors</h2>
+  <div class="tw"><table>
+    <thead><tr><th scope="col">Protein</th><th scope="col">Where it acts</th><th scope="col">Effect</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">γ-tubulin ring complex</th><td>Pericentriolar material (centrosome)</td><td>Nucleates microtubules; centrioles themselves do not</td></tr>
+      <tr><th scope="row">Tau, MAP2</th><td>Microtubule side; neurons only</td><td>Stabilize; positive repeats bind the negative surface; regulated by MARK/Par-1</td></tr>
+      <tr><th scope="row">MAP4</th><td>Microtubule side; other cell types</td><td>Stabilizes</td></tr>
+      <tr><th scope="row">EB1 (+TIP)</th><td>GTP cap and GDP + Pi ends; not curved GDP ends</td><td>Promotes growth: more assembly or fewer catastrophes</td></tr>
+      <tr><th scope="row">Kinesin-13</th><td>Protofilament ends</td><td>Curves protofilaments (GDP shape) with ATP: disassembly</td></tr>
+      <tr><th scope="row">Op18/stathmin</th><td>Two free tubulin dimers</td><td>Holds them curved, speeds GTP hydrolysis at the tip: disassembly</td></tr>
+      <tr><th scope="row">Kinesin-1</th><td>Walks to the plus end</td><td>Carries organelles toward the axon terminal; light chains carry cargo</td></tr>
+      <tr><th scope="row">Dyneins</th><td>Walk to the minus end</td><td>Unrelated to kinesins; in the spindle, act on the poles</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Spindle</h3>
+  <ul>
+    <li>Minus ends at the two poles (centrosomes); <b>kinetochore</b> microtubules attach at centromeres; <b>interpolar</b> microtubules overlap; <b>astral</b> microtubules position the spindle.</li>
+    <li>Kinesin-14: minus-end directed, one motor domain. Kinesin-4 and kinesin-10: plus-end directed, on chromosome arms, push chromosomes away from the pole. Dynein: minus-end directed.</li>
+  </ul>
+  <h3>Dynamic instability</h3>
+  <p>Free GTP-tubulin above the T-form Cc: addition outpaces hydrolysis, a straight GTP cap forms and the microtubule grows. Below it: the end is GDP (curved) and shrinks. Growth → shrinkage is <b>catastrophe</b>; shrinkage → growth is <b>rescue</b>.</p>
+  <p class="ref">Ch 18 p. 8–20; Ch 19.1 p. 20–21</p>
+</section>
+
+<section class="sheet" id="cycle">
+  <h2>Cell-cycle control</h2>
+  <div class="tw"><table>
+    <thead><tr><th scope="col">Cyclin class</th><th scope="col">Acts</th><th scope="col">Levels</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">G1-cyclins</th><td>Help govern G1/S-cyclin activity</td><td></td></tr>
+      <tr><th scope="row">G1/S-cyclins</th><td>Trigger Start in late G1 (commitment)</td><td>Fall in S phase</td></tr>
+      <tr><th scope="row">S-cyclins</th><td>Stimulate chromosome duplication; some early mitotic events</td><td>Stay elevated into early mitosis</td></tr>
+      <tr><th scope="row">M-cyclins</th><td>Entry into mitosis at G2/M</td><td>Fall in mid-mitosis</td></tr>
+    </tbody>
+  </table></div>
+  <p class="key">Cdk levels stay <b>constant</b>; a Cdk has no kinase activity without a bound cyclin. Cyclin levels are the primary determinant of Cdk activity.</p>
+  <div class="tw"><table>
+    <thead><tr><th scope="col">Regulator</th><th scope="col">Type</th><th scope="col">Effect on cyclin-Cdk</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Wee1</th><td>Kinase</td><td><span class="dn">Inhibits</span>: phosphates in the roof of the active site</td></tr>
+      <tr><th scope="row">Cdc25</th><td>Phosphatase</td><td><span class="up">Activates</span>: removes those phosphates (M-Cdk at onset of M)</td></tr>
+      <tr><th scope="row">CKIs (p21)</th><td>Inhibitor proteins</td><td><span class="dn">Inhibit</span> mainly G1/S- and S-Cdk</td></tr>
+      <tr><th scope="row">APC/C</th><td>Degrades cyclins</td><td><span class="dn">Inactivates</span> Cdks in the second part of mitosis</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Transitions and phases</h3>
+  <ul>
+    <li><b>Start</b> (late G1): commit to duplication. <b>G2/M</b>: M-Cdk triggers early mitosis. <b>Metaphase → anaphase</b>: sisters separate.</li>
+    <li>Prophase: spindle starts forming. Prometaphase: nuclear envelope breaks down. Metaphase: chromosomes on the plate. Anaphase: sisters separated. Telophase: nuclear envelopes form; cytokinesis overlaps.</li>
+    <li>M-Cdk: spindle assembly, condensation, nuclear envelope breakdown, actin and Golgi rearrangement.</li>
+  </ul>
+  <h3>Growth control</h3>
+  <ul>
+    <li><b>Mitogens</b> stimulate division (activate G1/S-Cdk); <b>growth factors</b> stimulate growth (protein synthesis); <b>survival factors</b> inhibit apoptosis.</li>
+    <li>Mitogen → Ras → MAP kinase cascade → Myc → G1 cyclins (G1-Cdk) → Rb phosphorylated → E2F free → S-phase genes.</li>
+    <li>DNA damage → ATM/ATR → Chk1/Chk2 → p53 → p21 ⊣ G1/S-Cdk and S-Cdk. Mdm2 destroys p53; Arf (excess mitogens) inhibits Mdm2.</li>
+    <li>G0: neurons and skeletal muscle (terminal); liver (divides after damage); fibroblasts and some lymphocytes (leave and re-enter).</li>
+  </ul>
+  <p class="ref">Ch 19.1 p. 7–18; Ch 19.2 p. 14–23</p>
+</section>
+
+<section class="sheet" id="meiosis">
+  <h2>Mitosis vs meiosis</h2>
+  <div class="tw"><table>
+    <thead><tr><th scope="col"></th><th scope="col">Mitosis</th><th scope="col">Meiosis</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Divisions</th><td>One</td><td>Two: meiosis I separates homologs, meiosis II separates sister chromatids</td></tr>
+      <tr><th scope="row">Chromosome duplication</th><td>Once, in S phase</td><td>Once, in meiotic S phase</td></tr>
+      <tr><th scope="row">Daughter cells</th><td>Two, genetically identical</td><td>Haploid gametes, genetically distinct</td></tr>
+      <tr><th scope="row">Homolog pairing</th><td>No</td><td>Yes: early prophase I, forming a bivalent (tetrad)</td></tr>
+      <tr><th scope="row">Crossing over</th><td>No</td><td>Yes: non-sister chromatids of homologs; holds homologs together and diversifies gametes</td></tr>
+    </tbody>
+  </table></div>
+  <h3>When meiosis goes wrong</h3>
+  <ul>
+    <li><b>Nondisjunction</b>: homologs or sister chromatids fail to separate, at anaphase I or anaphase II; gametes with abnormal chromosome numbers.</li>
+    <li>About one quarter of miscarriages are thought to be due to abnormal chromosome number.</li>
+    <li><b>Down syndrome</b>: three copies of chromosome 21; about 1 in 700 births in the United States; rises with maternal age. Eye fold, round face, flattened nose, short stature, heart defects, susceptibility to leukemia and Alzheimer disease.</li>
+    <li>Crossover breaks cluster at accessible <b>hot spots</b>; rare at <b>cold spots</b> near centromeres and telomeres.</li>
+  </ul>
+  <p class="ref">Ch 19.2 p. 3–12</p>
+</section>
+
+<section class="sheet" id="apoptosis">
+  <h2>Apoptosis</h2>
+  <div class="tw"><table>
+    <thead><tr><th scope="col"></th><th scope="col">Extrinsic</th><th scope="col">Intrinsic (mitochondrial)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Trigger</th><td>Fas ligand (TNF family) on a death receptor</td><td>Stress, DNA damage, developmental signals</td></tr>
+      <tr><th scope="row">Complex</th><td>DISC: Fas + adaptors + caspase 8</td><td>Apoptosome: cytochrome c + Apaf1 heptamer + caspase 9</td></tr>
+      <tr><th scope="row">Initiator caspase</th><td>Caspase 8</td><td>Caspase 9</td></tr>
+      <tr><th scope="row">Regulated by</th><td></td><td>Bcl2 family, by controlling cytochrome c release</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Bcl2 family</h3>
+  <ul>
+    <li><b>Pro-apoptotic</b>: Bak and Bax (enhance cytochrome c release); BH3-only proteins (inhibit Bcl2 and BclXL; turned on by p53 after DNA damage).</li>
+    <li><b>Anti-apoptotic</b>: Bcl2 and BclXL (bind and inhibit Bak; block cytochrome c release).</li>
+  </ul>
+  <h3>Caspases</h3>
+  <ul>
+    <li>Cysteine at the active site, cleave at aspartic acids; made as inactive precursors.</li>
+    <li>Initiators: inactive monomers, dimerize in a complex. Executioners: inactive dimers, cleaved by initiators; one initiator complex activates many.</li>
+    <li>Targets: nuclear lamins, the inhibitor of a DNA-cutting endonuclease, cytoskeleton and cell-cell adhesion proteins.</li>
+  </ul>
+  <div class="tw"><table>
+    <thead><tr><th scope="col"></th><th scope="col">Apoptosis</th><th scope="col">Necrosis</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Cause</th><td>Programmed</td><td>Acute insult: trauma, lack of blood flow</td></tr>
+      <tr><th scope="row">Cell</th><td>Shrinks; chromatin condenses and fragments; apoptotic bodies</td><td>Swells and bursts</td></tr>
+      <tr><th scope="row">Outcome</th><td>Engulfed by macrophages before contents leak</td><td>Contents spill; inflammation</td></tr>
+    </tbody>
+  </table></div>
+  <p class="ref">Ch 21/24 p. 3–11</p>
+</section>
+
+<section class="sheet" id="cancer">
+  <h2>Cancer</h2>
+  <div class="tw"><table>
+    <thead><tr><th scope="col"></th><th scope="col">Oncogene</th><th scope="col">Tumor suppressor gene</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Mutation</th><td>Gain of function: overactive or overexpressed (normal gene: proto-oncogene)</td><td>Loss of function</td></tr>
+      <tr><th scope="row">Examples</th><td><b>Ras</b>: point mutation, cannot hydrolyze GTP; dominant (one copy). <b>EGF receptor</b>: extracellular deletion, active without EGF (glioblastoma). <b>Myc</b>: overproduced in normal form.</td><td><b>Rb</b>: both copies defective in hereditary retinoblastoma (chromosome 13 deletion); also missing in lung, breast and bladder carcinomas. <b>p53</b>: mutated in about 50% of cancers.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Properties of cancer cells</h3>
+  <ul>
+    <li>Divide despite normal restraints and invade other tissues; malignant = invasive, can metastasize by blood or lymph. Benign = not invasive, cured by removal.</li>
+    <li>Lose density-dependent inhibition and anchorage dependence.</li>
+    <li>Take up about 100 times more glucose than neighbors; much goes to lactate.</li>
+    <li>Escape apoptosis (yet tumor interiors die by necrosis), are genetically unstable, escape replicative senescence (telomerase or another way to lengthen chromosome ends).</li>
+    <li>Metastasis: break away, invade a blood or lymphatic vessel, establish new colonies.</li>
+  </ul>
+  <h3>Types and causes</h3>
+  <ul>
+    <li><b>Carcinoma</b>: epithelial, most common. <b>Sarcoma</b>: connective tissue or muscle. <b>Leukemia, lymphoma</b>: white blood cells and precursors.</li>
+    <li>Chemical carcinogens: local sequence changes. X-rays: breaks and translocations. UV: base alterations. Epigenetic changes: heritable expression changes without sequence change.</li>
+    <li>Hard to cure: tumors are heterogeneous, with rare cancer stem cells.</li>
+  </ul>
+  <p class="ref">Ch 21/24 p. 12–31; Ch 19.2 p. 20–23</p>
+</section>
+</main>
+<script>
+/* CUSM header: theme button, links that carry the current mode, and the
+   measured header height (--sthdrh) for anything that sits below it. */
+(function(){
+  var root = document.documentElement, sys = matchMedia("(prefers-color-scheme: dark)"), k = "mbs-finals-theme";
+  var b = document.getElementById("theme"), h = document.getElementById("studynav");
+  function current(){ return root.getAttribute("data-theme") || (sys.matches ? "dark" : "light"); }
+  function show(){
+    var d = current() === "dark";
+    b.innerHTML = d ? "&#9788;" : "&#9789;";
+    b.title = d ? "Switch to light" : "Switch to dark";
+    b.setAttribute("aria-label", b.title);
+    document.querySelectorAll("#studynav a.navlink, a[data-studyset]").forEach(function(a){
+      a.href = a.getAttribute("href").split("?")[0] + "?theme=" + current();
+    });
+  }
+  b.addEventListener("click", function(){
+    var t = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", t);
+    try { localStorage.setItem(k, t); } catch(e){}
+    show();
+  });
+  if (sys.addEventListener) sys.addEventListener("change", show);
+  function measure(){ root.style.setProperty("--sthdrh", h.offsetHeight + "px"); }
+  measure();
+  addEventListener("resize", measure);
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(h);
+  show();
+})();
+</script>
+</body>
+</html>

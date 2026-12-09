@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cell Bio Final Pathways</title>
+<style>
+:root{
+  --bg:#f5f5f7; --surface:#ffffff; --fill:#e8e8ed; --ink:#1d1d1f; --ink2:#4a4a4e; --ink3:#626266; --line:rgba(0,0,0,.08);
+  --c-blue:#2563c9; --c-pink:#c42f78; --c-green:#1d8045; --c-amber:#b8650a; --c-violet:#7445d6; --c-red:#c4302b;
+  --q-blue:rgba(37,99,201,.10); --q-green:rgba(29,128,69,.11); --q-red:rgba(196,48,43,.10); --q-amber:rgba(184,101,10,.12);
+  --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000; --surface:#1c1c1e; --fill:#2c2c2e; --ink:#f5f5f7; --ink2:#b2b2b6; --ink3:#939397; --line:rgba(255,255,255,.11);
+    --c-blue:#6ea6f7; --c-pink:#f27bb4; --c-green:#53c483; --c-amber:#f2a94a; --c-violet:#b296f6; --c-red:#ff6b62;
+    --q-blue:rgba(110,166,247,.16); --q-green:rgba(83,196,131,.16); --q-red:rgba(255,107,98,.16); --q-amber:rgba(242,169,74,.16);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000; --surface:#1c1c1e; --fill:#2c2c2e; --ink:#f5f5f7; --ink2:#b2b2b6; --ink3:#939397; --line:rgba(255,255,255,.11);
+  --c-blue:#6ea6f7; --c-pink:#f27bb4; --c-green:#53c483; --c-amber:#f2a94a; --c-violet:#b296f6; --c-red:#ff6b62;
+  --q-blue:rgba(110,166,247,.16); --q-green:rgba(83,196,131,.16); --q-red:rgba(255,107,98,.16); --q-amber:rgba(242,169,74,.16);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body)}
+main{max-width:860px;margin:0 auto;padding:22px 22px 80px}
+h2,h3{line-height:1.2;letter-spacing:-.01em}
+.lede{color:var(--ink2);margin:0 0 16px;max-width:64ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:20px 22px;margin:0 0 16px}
+.ref{font-size:.86em;color:var(--ink3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+.chip{font:inherit;font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer;text-decoration:none}
+.chip:hover{color:var(--ink);border-color:var(--c-blue)}
+.chip[aria-pressed="true"]{background:var(--c-blue);border-color:var(--c-blue);color:#fff}
+.btn{font:inherit;font-weight:600;font-size:15px;padding:9px 18px;border-radius:10px;border:1px solid var(--c-blue);background:var(--c-blue);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--c-blue)}
+.btn:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible{outline:2px solid var(--c-blue);outline-offset:2px}
+@media (max-width:600px){ main{padding:16px 15px 60px} .card{padding:16px} }
+
+:root{--st-colw:860px;--st-hdr:rgba(245,245,247,.72);--st-surface:#fff;--st-fill:#e8e8ed;--st-fill2:#dfdfe4;--st-t1:#1d1d1f;--st-t2:#4a4a4e;--st-sep2:rgba(0,0,0,.08);--st-acc:#005ec4;--st-accq:rgba(0,94,196,.11)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--st-hdr:rgba(0,0,0,.66);--st-surface:#1c1c1e;--st-fill:#1c1c1e;--st-fill2:#2c2c2e;--st-t1:#f5f5f7;--st-t2:#b2b2b6;--st-sep2:rgba(255,255,255,.11);--st-acc:#4da3ff;--st-accq:rgba(77,163,255,.20)}}
+:root[data-theme="dark"]{--st-hdr:rgba(0,0,0,.66);--st-surface:#1c1c1e;--st-fill:#1c1c1e;--st-fill2:#2c2c2e;--st-t1:#f5f5f7;--st-t2:#b2b2b6;--st-sep2:rgba(255,255,255,.11);--st-acc:#4da3ff;--st-accq:rgba(77,163,255,.20)}
+[id]{scroll-margin-top:calc(var(--sthdrh,120px) + 14px)}
+.sthdr{position:sticky;top:0;z-index:50;background:var(--st-hdr);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--st-sep2);padding:13px 22px 12px;color:var(--st-t1);
+  font:400 16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,sans-serif;letter-spacing:-.01em;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-align:left}
+.sthdr .hwrap{max-width:calc(var(--st-colw) - 44px);margin:0 auto}
+.sthdr .htop{display:flex;align-items:center;gap:10px}
+.sthdr .htitle{flex:1;min-width:0}
+.sthdr h1{font:700 23px/1.2 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable Text","Segoe UI",system-ui,Roboto,sans-serif;letter-spacing:-.022em;margin:0;color:var(--st-t1)}
+.sthdr .sub{color:var(--st-t2);font-size:13px;line-height:1.45;margin:2px 0 0;letter-spacing:-.003em}
+.sthdr .themebtn{font:inherit;font-size:13px;font-weight:500;line-height:1.5;padding:6px 12px;flex:none;
+  border-radius:9px;border:1px solid var(--st-sep2);background:var(--st-surface);color:var(--st-t1);cursor:pointer;
+  transition:background .16s ease}
+.sthdr .themebtn:hover{background:var(--st-fill2)}
+.sthdr .nav2{display:flex;gap:2px;flex-wrap:wrap;margin-top:9px}
+.sthdr .navlink{font-size:13px;font-weight:500;letter-spacing:-.006em;padding:4px 10px;border-radius:9px;
+  text-decoration:none;color:var(--st-t2);transition:background .14s ease,color .14s ease}
+.sthdr a.navlink:hover{background:var(--st-fill);color:var(--st-t1)}
+.sthdr .navlink.on{background:var(--st-fill2);color:var(--st-t1);font-weight:600}
+.sthdr a:focus-visible,.sthdr button:focus-visible{outline:none;box-shadow:0 0 0 3px var(--st-accq),0 0 0 1.5px var(--st-acc)}
+@media (max-width:640px){
+  .sthdr{padding:8px 15px 7px}
+  .sthdr .hwrap{max-width:none}
+  .sthdr h1{font-size:20px}
+  .sthdr .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+  .sthdr .nav2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:6px -15px 0;padding:0 15px;
+    overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(to right,#000 86%,transparent);
+    mask-image:linear-gradient(to right,#000 86%,transparent)}
+  .sthdr .nav2::-webkit-scrollbar{display:none}
+  .sthdr .navlink{flex:none;white-space:nowrap;padding:5px 10px}
+}
+@media print{
+  .sthdr{position:static;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:0 0 10px}
+  .sthdr .hwrap{max-width:none}
+  .sthdr .nav2,.sthdr .themebtn{display:none}
+}
+
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.tab{font:inherit;font-size:14px;font-weight:600;padding:6px 13px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink2);cursor:pointer}
+.tab:hover{color:var(--ink);border-color:var(--c-blue)}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.grp{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px}
+.glabel{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-right:4px;min-width:74px}
+.chip[aria-pressed="true"]{background:var(--c-red);border-color:var(--c-red);color:#fff}
+.chip.reg[aria-pressed="true"]{background:var(--c-violet);border-color:var(--c-violet)}
+.chip.state[aria-pressed="true"]{background:var(--c-blue);border-color:var(--c-blue)}
+.chip.compare[aria-pressed="true"]{background:var(--c-green);border-color:var(--c-green)}
+.chip.normal[aria-pressed="true"]{background:var(--ink2);border-color:var(--ink2)}
+.mapwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:10px 0 4px;position:relative;left:50%;transform:translateX(-50%);width:min(1160px,calc(100vw - 48px))}
+#map{display:block;width:100%;height:auto;margin:0 auto}
+.hint{font-size:13px;color:var(--ink3);margin:0 0 12px}
+svg text{font-family:var(--f-body);fill:var(--ink)}
+.colt{font-weight:700;font-size:13px}
+.cols{font-size:11.5px;fill:var(--ink3)}
+.zone rect{fill:none;stroke:var(--ink3);stroke-opacity:.45;stroke-width:1.3;stroke-dasharray:6 4}
+.zone.mito rect{fill:rgba(116,69,214,.07);stroke:var(--c-violet);stroke-opacity:.75;stroke-width:1.6;stroke-dasharray:none}
+.zone text{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;fill:var(--ink3)}
+.zone text.zs{font-weight:500;letter-spacing:0;text-transform:none}
+.zone.mito text{fill:var(--c-violet)}
+.node rect{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+.node text.lb{font-size:13px;font-weight:600}
+.node text.lb.sub{font-weight:500;fill:var(--ink2)}
+.node.up rect{fill:var(--q-amber);stroke:var(--c-amber);stroke-width:2}
+.node.down rect{fill:var(--q-blue);stroke:var(--c-blue);stroke-width:2}
+.node.off rect{fill:var(--bg);stroke-dasharray:4 3}
+.node.off text.lb{fill:var(--ink3);font-weight:500;text-decoration:line-through}
+.node.on rect{fill:var(--q-green);stroke:var(--c-green);stroke-width:2}
+.node.same rect{stroke:var(--ink2);stroke-width:1.6}
+.node.ghost rect{stroke-dasharray:2 3}
+.node.site rect{stroke:var(--c-red);stroke-width:3;stroke-dasharray:none}
+.node.dim,.edge.dim{opacity:.35}
+.pill text{font-size:10.5px;font-weight:800;letter-spacing:.05em;fill:var(--bg)}
+.pill.up rect{fill:var(--c-amber)} .pill.down rect{fill:var(--c-blue)} .pill.same rect{fill:var(--ink2)} .pill.on rect{fill:var(--c-green)} .pill.off rect{fill:var(--ink3)}
+.pill.defect rect{fill:var(--c-red)} .pill.reg rect{fill:var(--c-violet)} .pill.state rect{fill:var(--c-blue)} .pill.compare rect{fill:var(--c-green)}
+.node .note{font-size:11px;font-weight:600;fill:var(--c-amber);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.node.down .note,.node.off .note,.node.same .note{fill:var(--ink2)}
+.node.site .note{fill:var(--c-red)}
+.edge .ln{fill:none;stroke:var(--ink3);stroke-width:1.5}
+.edge.inh .ln{stroke:var(--c-pink)}
+.edge.fb .ln{stroke:var(--c-pink);stroke-dasharray:5 4}
+.edge text{font-size:11px;fill:var(--ink2);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.edge .arc{fill:none;stroke:var(--ink3);stroke-width:1.3}
+.edge text.io{font-size:11px;font-weight:600;fill:var(--c-violet)}
+.edge.tap{cursor:pointer}
+.edge.tap:hover .ln{stroke:var(--c-blue)} .edge.tap:hover text{fill:var(--c-blue)}
+.edge.cut .ln{stroke:var(--c-red);stroke-width:2.6;stroke-dasharray:none}
+.edge.cut text{fill:var(--c-red);font-weight:700}
+.edge.fast .ln{stroke:var(--c-green);stroke-width:3;stroke-dasharray:none}
+.edge.fast text{fill:var(--c-green);font-weight:700}
+.edge .x{display:none;stroke:var(--c-red);stroke-width:2.8}
+.edge.cut .x{display:inline}
+.edge .hit{fill:none;stroke:transparent;stroke-width:14}
+.mA path{fill:var(--ink3)} .mI path{stroke:var(--c-pink);stroke-width:2.4} .mR path{fill:var(--c-red)} .mG path{fill:var(--c-green)} .mRI path{stroke:var(--c-red);stroke-width:2.6}
+.info{font-size:14px;color:var(--ink2);min-height:1.5em;margin:0 0 12px}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:13px;color:var(--ink2);margin:0 0 6px}
+.legend b{font-weight:700}
+.tg{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.05em;padding:1px 7px;border-radius:8px;color:var(--bg);margin-right:4px}
+.tg.up{background:var(--c-amber)} .tg.down{background:var(--c-blue)} .tg.same{background:var(--ink2)} .tg.on{background:var(--c-green)} .tg.off{background:var(--ink3)} .tg.cause{background:var(--c-violet)} .tg.fast{background:var(--c-green)} .tg.cut{background:var(--c-red)}
+.head{margin:4px 0 2px;min-height:1.5em}
+.head b{font-size:16px}
+.head .rule{margin:2px 0 4px 8px;font-size:14px}
+.head p{margin:2px 0 0;color:var(--ink2);font-size:14px}
+.sum h2{font-size:clamp(19px,3vw,22px);margin:0 0 4px}
+.kind{display:inline-block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 2px}
+.rule{display:inline-block;font-weight:700;color:var(--c-red);background:var(--q-red);border-radius:8px;padding:3px 10px;margin:4px 0 12px}
+.rule.reg{color:var(--c-violet);background:rgba(116,69,214,.12)} .rule.state{color:var(--c-blue);background:var(--q-blue)} .rule.compare{color:var(--c-green);background:var(--q-green)}
+.sum table{border-collapse:collapse;width:100%}
+.sum th,.sum td{text-align:left;vertical-align:top;padding:7px 8px;border-top:1px solid var(--line)}
+.sum th{width:28%;font-weight:600;color:var(--ink2)}
+.sum p{margin:0 0 10px}
+@media (max-width:600px){ .glabel{min-width:0;width:100%} }
+</style>
+<script>
+(function(){
+  var k = "mbs-finals-theme", t = null, m = /[?&]theme=(light|dark)\b/.exec(location.search);
+  if (m){ t = m[1]; try { localStorage.setItem(k, t); } catch(e){} }
+  else { try { t = localStorage.getItem(k); } catch(e){} }
+  if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+})();
+</script>
+</head>
+<body>
+<div class="sthdr" id="studynav" role="banner">
+  <div class="hwrap">
+    <div class="htop">
+      <div class="htitle"><h1>Pathways</h1><p class="sub">MBS 5140 Cell Biology · Final</p></div>
+      <button type="button" class="themebtn" id="theme" title="Light / dark" aria-label="Toggle theme">&#9789;</button>
+    </div>
+    <nav class="nav2" aria-label="Cell Bio Final"><a class="navlink" href="../index.html">← All finals</a><a class="navlink" href="CellBio_Final_Index.html">Home</a><a class="navlink" href="CellBio_Final_Practice.html">Practice quiz</a><a class="navlink" href="CellBio_Final_Mock_Exams.html">Mock exams</a><span class="navlink on" aria-current="page">Pathways</span><a class="navlink" href="CellBio_Final_Summary_Sheets.html">Summary sheets</a></nav>
+  </div>
+</div>
+<main>
+  <p class="lede">Each tab is one process from the decks, drawn step by step: the actin cycle, microtubule dynamic instability, the cell-cycle engine, mitogen signaling, the DNA damage response and the two apoptosis pathways. Where a zone is drawn, it shows where in the cell the steps happen. Pick a condition, regulator or mutation: steps that speed up turn green, steps that slow or stop are crossed out in red, levels that rise or fall are tagged, and everything left alone fades. Tap a step's label or arrow for what it does.</p>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Pathway"></div>
+  <div id="chips"></div>
+  <div class="head" id="head" aria-live="polite"></div>
+  <div class="legend" id="legend"><span><b style="color:var(--c-green)">green arrow</b> step speeds up</span><span>red <b style="color:var(--c-red)">✕</b> step slows or stops</span><span><span class="tg cause">ACTS HERE</span>where a regulator acts</span><span><span class="tg up">↑ HIGH</span><span class="tg down">↓ LOW</span>level rises or falls</span><span><span class="tg on">ACTIVE</span><span class="tg off">OFF</span>pathway runs or not</span><span>faded: not changed</span></div>
+  <div class="mapwrap"><svg id="map" role="img" aria-labelledby="mapTitle"><title id="mapTitle">Pathway</title></svg></div>
+  <p class="hint">On a narrow screen, scroll the diagram sideways.</p>
+  <p class="info" id="info" aria-live="polite"></p>
+  <section class="card sum" id="sum" aria-live="polite"></section>
+</main>
+<script>
+/* CUSM header: theme button, links that carry the current mode, and the
+   measured header height (--sthdrh) for anything that sits below it. */
+(function(){
+  var root = document.documentElement, sys = matchMedia("(prefers-color-scheme: dark)"), k = "mbs-finals-theme";
+  var b = document.getElementById("theme"), h = document.getElementById("studynav");
+  function current(){ return root.getAttribute("data-theme") || (sys.matches ? "dark" : "light"); }
+  function show(){
+    var d = current() === "dark";
+    b.innerHTML = d ? "&#9788;" : "&#9789;";
+    b.title = d ? "Switch to light" : "Switch to dark";
+    b.setAttribute("aria-label", b.title);
+    document.querySelectorAll("#studynav a.navlink, a[data-studyset]").forEach(function(a){
+      a.href = a.getAttribute("href").split("?")[0] + "?theme=" + current();
+    });
+  }
+  b.addEventListener("click", function(){
+    var t = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", t);
+    try { localStorage.setItem(k, t); } catch(e){}
+    show();
+  });
+  if (sys.addEventListener) sys.addEventListener("change", show);
+  function measure(){ root.style.setProperty("--sthdrh", h.offsetHeight + "px"); }
+  measure();
+  addEventListener("resize", measure);
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(h);
+  show();
+})();
+</script>
+<script>
+(function(){
+  var D = {"paths":[{"id":"actin","tab":"Actin cycle","intro":"ATP-G-actin adds mainly at the plus end, hydrolyzes its ATP inside the filament and leaves as ADP-G-actin from the minus end; profilin recharges it with ATP. Nucleation is the slow first step. Proteins control each part of the cycle.","nodes":{"res":{"l":["Thymosin-β4 +","ATP-G-actin (reserve)"],"c":0,"r":1,"g":0},"atp":{"l":["ATP-G-actin","(T-form monomer)"],"c":1,"r":1,"g":0},"nuc":{"l":["New filament","(nucleus)"],"c":2,"r":0,"g":0},"branch":{"l":["Branch at 70°","on an existing filament"],"c":3,"r":0,"g":1},"plus":{"l":["Plus (barbed) end","fast-growing"],"c":2,"r":1,"g":0},"fil":{"l":["Filament interior","ADP trapped, Pi released"],"c":2,"r":2,"g":0},"minus":{"l":["Minus (pointed) end","slow-growing"],"c":2,"r":3,"g":0},"adp":{"l":["ADP-G-actin","(D-form monomer)"],"c":1,"r":3,"g":0}},"edges":[{"f":"atp","t":"res","k":"step","l":"thymosin-β4","s":"seq","d":"Thymosin-β4 binds ATP-G-actin so it cannot add to either filament end, keeping a reserve. When free monomer falls, the complex dissociates and releases actin."},{"f":"atp","t":"nuc","k":"step","l":"nucleation\n(rate-limiting)","s":"nuc","d":"A new filament needs a stable nucleus of several subunits. Small aggregates are unstable, so nucleation is the rate-limiting step and causes the lag phase. Formins and the Arp2/3 complex catalyze it."},{"f":"nuc","t":"branch","k":"step","l":"Arp2/3 + NPF","s":"br","d":"Activated by a nucleation promoting factor (WCA region) and bound to the side of an existing filament, the Arp2/3 complex nucleates a branch at 70 degrees from its minus end; the plus end elongates."},{"f":"atp","t":"plus","k":"step","l":"addition","s":"add","d":"ATP-G-actin adds about 12 subunits/µM/s at the plus end versus 1.3 at the minus end. Addition depends on the free monomer concentration; loss does not."},{"f":"plus","t":"fil","k":"step","l":"ATP hydrolysis,\nPi released","s":"hyd","d":"ATP hydrolysis is slow in free actin but rapid in the filament. Pi is released and ADP stays trapped, so the interior becomes D-form."},{"f":"fil","t":"minus","k":"step","l":"","s":"age","d":"Subunits in the filament carry ADP; the minus end is in the D-form at intermediate monomer levels."},{"f":"minus","t":"adp","k":"step","l":"loss","s":"loss","d":"The free energy of dissociation is greater for the D-form (ADP) than the T-form, so ADP subunits leave. Loss does not depend on free monomer concentration."},{"f":"adp","t":"atp","k":"step","l":"profilin:\nADP → ATP","s":"pf","d":"Profilin binds G-actin opposite the nucleotide cleft, opening it so ADP is exchanged for ATP. This increases T-form monomers for plus-end growth."}],"lesions":[{"name":"Monomer above both Cc","kind":"state","site":[],"fast":["add"],"cut":["loss"],"show":[],"up":["plus"],"down":[],"same":[],"on":[],"off":[],"notes":{"plus":"T-form, grows","minus":"T-form, grows"},"rows":[{"k":"Ends","v":"subunits add at both ends before their ATP is hydrolyzed, so both ends stay T-form"},{"k":"Result","v":"net growth at both ends"}],"rule":"Grows at both ends","ref":"Ch 17 p. 19–22"},{"name":"Between Cc+ and Cc−: treadmilling","kind":"state","site":[],"fast":["add","loss"],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{"plus":"T-form, net addition","minus":"D-form, net loss"},"rows":[{"k":"Why","v":"Cc = koff / kon; the minus end has a much lower kon but similar koff, so Cc− is higher than Cc+"},{"k":"Ends","v":"above Cc+ the plus end adds subunits; below Cc− the minus end loses them"},{"k":"Result","v":"treadmilling: subunits flow through the filament from plus to minus end"}],"rule":"Adds at plus, loses at minus","ref":"Ch 17 p. 19–23"},{"name":"Monomer below both Cc","kind":"state","site":[],"fast":["loss"],"cut":["add"],"show":[],"up":[],"down":["plus","fil"],"same":[],"on":[],"off":[],"notes":{"plus":"D-form, shrinks","minus":"D-form, shrinks"},"rows":[{"k":"Ends","v":"ATP hydrolysis outpaces addition, so the ends are in the D-form"},{"k":"Result","v":"net loss of subunits and shrinkage"}],"rule":"Shrinks","ref":"Ch 17 p. 19–22"},{"name":"Profilin","kind":"reg","site":["adp"],"fast":["pf","add"],"cut":[],"show":[],"up":["atp"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Binds","v":"G-actin, on the side opposite the nucleotide-binding cleft"},{"k":"Does","v":"opens the cleft so ADP is replaced with ATP: more T-form monomers"},{"k":"Also","v":"its proline-binding site lets it bind formin's proline-rich FH1 domain"}],"rule":"Recharges monomers with ATP","ref":"Ch 17 p. 24, 30"},{"name":"Cofilin","kind":"reg","site":["fil","minus"],"fast":["loss"],"cut":[],"show":[],"up":[],"down":["fil"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Binds","v":"ADP-containing subunits of F-actin, toward the minus end"},{"k":"Does","v":"bridges two subunits and changes the twist, so the filament breaks into pieces"},{"k":"Result","v":"many more minus ends and net disassembly; profilin can then recharge the monomers"}],"rule":"Severs ADP regions","ref":"Ch 17 p. 25"},{"name":"Thymosin-β4","kind":"reg","site":["res"],"fast":["seq"],"cut":["add"],"show":[],"up":["res"],"down":["atp"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Binds","v":"ATP-G-actin"},{"k":"Does","v":"blocks addition of the monomer to either filament end"},{"k":"Why","v":"explains a high free actin level with little polymerization; it releases actin when free monomer falls"}],"rule":"Holds monomers in reserve","ref":"Ch 17 p. 26"},{"name":"CapZ","kind":"reg","site":["plus"],"fast":[],"cut":["add"],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{"plus":"capped"},"rows":[{"k":"Binds","v":"the plus end with high affinity (two related subunits)"},{"k":"Does","v":"blocks both addition and loss at the plus end"},{"k":"Regulated by","v":"PI(4,5)P2 and proteins that protect the plus end from CapZ"}],"rule":"Caps the plus end","ref":"Ch 17 p. 27"},{"name":"Gelsolin (high calcium)","kind":"reg","site":["plus","fil"],"fast":["loss"],"cut":["add"],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{"plus":"capped","minus":"exposed"},"rows":[{"k":"Trigger","v":"high calcium changes gelsolin's shape"},{"k":"Does","v":"binds two subunits of the helix and breaks the filament"},{"k":"Then","v":"stays bound to the plus end, exposing the minus end so it disassembles"}],"rule":"Severs, caps plus end","ref":"Ch 17 p. 27"},{"name":"Tropomodulin","kind":"reg","site":["minus"],"fast":[],"cut":["loss"],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{"minus":"capped"},"rows":[{"k":"Binds","v":"the minus end, and tropomyosin lying along the filament"},{"k":"Does","v":"blocks assembly and disassembly at the minus end, greatly stabilizing the filament"},{"k":"Where","v":"cells that need stable filaments, such as skeletal muscle"}],"rule":"Caps the minus end","ref":"Ch 17 p. 28"},{"name":"Formin","kind":"reg","site":["nuc","plus"],"fast":["nuc","add"],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"FH2","v":"doughnut-shaped dimer that holds the two terminal subunits and rocks to add one subunit at a time"},{"k":"FH1","v":"proline-rich; binds profilin carrying ATP-actin and feeds it to FH2"},{"k":"Activated by","v":"the GTPase Rho"},{"k":"Makes","v":"unbranched filaments"}],"rule":"Nucleates straight filaments","ref":"Ch 17 p. 29–30"},{"name":"Arp2/3 complex","kind":"reg","site":["nuc"],"fast":["nuc","br"],"cut":[],"show":["branch"],"up":[],"down":[],"same":[],"on":["branch"],"off":[],"notes":{},"rows":[{"k":"Made of","v":"seven subunits, two of them actin-related proteins (ARPs, 45% identical to actin)"},{"k":"Needs","v":"a nucleation promoting factor (WCA region) and the side of an existing filament"},{"k":"Makes","v":"a branch at 70 degrees, nucleated from its minus end, growing at its plus end"}],"rule":"Nucleates branches","ref":"Ch 17 p. 29, 31"},{"name":"Cross-linked seeds added","kind":"state","site":["nuc"],"fast":["add"],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{"nuc":"lag phase skipped"},"rows":[{"k":"Effect","v":"preexisting seeds, such as cross-linked filament fragments, eliminate the lag phase"},{"k":"Why","v":"they bypass slow nucleation"}],"rule":"No lag phase","ref":"Ch 17 p. 17"}],"ref":"Ch 17 p. 12–31","normal":[{"k":"Phases in vitro","v":"nucleation (lag phase), elongation, steady state"},{"k":"Critical concentration","v":"free subunit level at steady state; Cc = koff / kon; Cc− is higher than Cc+"},{"k":"Rates","v":"addition about 12 (plus) vs 1.3 (minus) subunits/µM/s; loss about 1.4/s (plus) vs 0.8/s (minus)"},{"k":"Nucleotide","v":"most soluble actin is T-form (ATP about tenfold higher than ADP)"}],"cols":null,"base":{},"zones":[]},{"id":"mt","tab":"Microtubules","intro":"GTP-tubulin adds at the plus end. A GTP cap keeps the end straight and growing; after GTP hydrolysis in β-tubulin, protofilaments curve. Losing the cap causes catastrophe (rapid shrinkage); regaining it is rescue. This alternation is dynamic instability.","nodes":{"mtoc":{"l":["Minus end at MTOC","γ-tubulin ring complex"],"c":1,"r":0,"g":0},"free":{"l":["GTP-tubulin dimer","(free αβ)"],"c":0,"r":1,"g":0},"cap":{"l":["Growing plus end","GTP cap, straight"],"c":1,"r":1,"g":0},"lat":{"l":["Microtubule wall","GDP-β-tubulin"],"c":2,"r":1,"g":0},"curl":{"l":["Shrinking end","curved GDP protofilaments"],"c":2,"r":2,"g":0},"gdp":{"l":["GDP-tubulin dimer","(free)"],"c":0,"r":2,"g":0}},"edges":[{"f":"mtoc","t":"cap","k":"step","l":"nucleation","s":"nuc","d":"The γ-tubulin ring complex in the pericentriolar material binds αβ-tubulin dimers to start a microtubule. The minus end stays anchored; the plus end grows away."},{"f":"free","t":"cap","k":"step","l":"addition","s":"add","d":"GTP-tubulin dimers add, faster at the plus end. If addition outpaces hydrolysis, the tip stays in the T-form: a GTP cap with straight protofilaments."},{"f":"cap","t":"lat","k":"step","l":"hydrolysis","s":"hyd","d":"GTP hydrolysis occurs only in β-tubulin; slow in free dimers, faster in the microtubule. α-tubulin's GTP is never hydrolyzed."},{"f":"lat","t":"curl","k":"step","l":"catastrophe","s":"cat","d":"When the GTP cap is lost, GDP protofilaments curve and the microtubule switches abruptly to rapid shrinkage."},{"f":"curl","t":"cap","k":"step","l":"rescue","s":"res","d":"A shrinking end can regain a GTP cap and begin growing again: rescue."},{"f":"curl","t":"gdp","k":"step","l":"peel off","s":"peel","d":"Curled GDP protofilaments peel off rapidly, releasing GDP-tubulin dimers."},{"f":"gdp","t":"free","k":"step","l":"GDP → GTP\non β-tubulin","s":"ex","d":"The nucleotide on β-tubulin is exchangeable in the soluble dimer, so free GDP-tubulin is recharged to GTP-tubulin."}],"lesions":[{"name":"Free tubulin above Cc (T-form)","kind":"state","site":[],"fast":["add"],"cut":["cat"],"show":[],"up":["cap"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Tip","v":"addition outpaces hydrolysis: a GTP cap forms"},{"k":"Result","v":"the microtubule grows"}],"rule":"Growth with a GTP cap","ref":"Ch 18 p. 10–12"},{"name":"Free tubulin below Cc (T-form)","kind":"state","site":[],"fast":["cat","peel"],"cut":["add"],"show":[],"up":[],"down":["cap"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Tip","v":"hydrolysis catches up and the end is in the D-form"},{"k":"Result","v":"catastrophe and shrinkage; rescue is still possible"}],"rule":"Shrinkage","ref":"Ch 18 p. 11–13"},{"name":"EB1 (+TIP)","kind":"reg","site":["cap"],"fast":["add"],"cut":["cat"],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Binds","v":"the GTP cap and GDP + Pi ends at the growing plus end; not curved GDP ends"},{"k":"Does","v":"promotes growth by enhancing assembly or suppressing catastrophes"}],"rule":"Promotes growth","ref":"Ch 18 p. 16"},{"name":"MAPs: tau, MAP2, MAP4","kind":"reg","site":["lat"],"fast":[],"cut":["cat"],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Binds","v":"the side of the microtubule: positively charged repeats bind the negatively charged surface"},{"k":"Where","v":"tau and MAP2 are neuron specific; MAP4 is in other cell types"},{"k":"Regulated by","v":"phosphorylation by MARK/Par-1; some by CDK"}],"rule":"Stabilize the wall","ref":"Ch 18 p. 14–15"},{"name":"Kinesin-13","kind":"reg","site":["cap"],"fast":["cat","peel"],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Does","v":"binds the end and curves protofilaments into the GDP-β-tubulin shape"},{"k":"Uses","v":"ATP hydrolysis"},{"k":"Not","v":"a walking motor, unlike most kinesins"}],"rule":"Promotes disassembly","ref":"Ch 18 p. 17"},{"name":"Op18/stathmin","kind":"reg","site":["free"],"fast":["cat"],"cut":[],"show":[],"up":[],"down":["free"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Binds","v":"two tubulin dimers in a curved, GDP-like form"},{"k":"Does","v":"enhances GTP hydrolysis in the terminal dimer, aiding its loss from the end"}],"rule":"Promotes disassembly","ref":"Ch 18 p. 17"},{"name":"Microtubule vs actin filament","kind":"compare","site":[],"fast":[],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Subunit","v":"αβ-tubulin heterodimer (GTP) vs G-actin (ATP)"},{"k":"Shape","v":"hollow tube of 13 protofilaments, stiff vs thin helix, easier to break"},{"k":"Ends","v":"β-tubulin at plus, α at minus vs barbed (plus) and pointed (minus)"},{"k":"Behavior","v":"dynamic instability vs treadmilling"}],"rule":"Both polar, both hydrolyze a nucleotide","ref":"Ch 17 p. 10–13, 21–22; Ch 18 p. 5–13, 18"}],"ref":"Ch 18 p. 5–17","normal":[{"k":"Structure","v":"13 protofilaments of αβ-tubulin; α exposed at the minus end, β at the plus end"},{"k":"MTOC","v":"centrosome (two centrioles + pericentriolar material with γTuRC); basal body for cilia and flagella"},{"k":"GTP","v":"α-tubulin's GTP is trapped; β-tubulin's GTP is hydrolyzed and exchangeable"},{"k":"Shape","v":"GTP-tubulin straight; GDP-tubulin curved"}],"cols":null,"base":{},"zones":[]},{"id":"cycle","tab":"Cell-cycle engine","intro":"G1, S, G2 and M follow in order. Cdk levels stay constant; cyclins rise and fall, so each cyclin-Cdk complex is active at its own time. Three transitions gate the cycle: Start in late G1, G2/M and metaphase-to-anaphase.","nodes":{"cki":{"l":["CKIs","(such as p21)"],"c":0,"r":0,"g":0},"g1s":{"l":["G1/S-Cdk"],"c":1,"r":0,"g":0},"scdk":{"l":["S-Cdk"],"c":2,"r":0,"g":0},"g1":{"l":["G1"],"c":0,"r":1,"g":0},"start":{"l":["Start","(late G1)"],"c":1,"r":1,"g":0},"s":{"l":["S phase","DNA synthesis"],"c":2,"r":1,"g":0},"g2":{"l":["G2"],"c":3,"r":1,"g":0},"wee1":{"l":["Wee1 kinase"],"c":4,"r":1,"g":0},"telo":{"l":["Telophase,","cytokinesis"],"c":1,"r":2,"g":0},"ana":{"l":["Anaphase","sisters separate"],"c":2,"r":2,"g":0},"m":{"l":["Early mitosis","prophase → metaphase"],"c":3,"r":2,"g":0},"mcdk":{"l":["M-Cdk"],"c":4,"r":2,"g":0},"apc":{"l":["APC/C","degrades cyclins"],"c":2,"r":3,"g":0},"cdc25":{"l":["Cdc25 phosphatase"],"c":4,"r":3,"g":0}},"edges":[{"f":"g1","t":"start","k":"step","l":"","s":"g1s_t","d":"In G1 the cell doubles its organelles and carries out its normal functions."},{"f":"start","t":"s","k":"step","l":"commit","s":"commit","d":"At Start (the restriction point) the cell commits to chromosome duplication."},{"f":"s","t":"g2","k":"step","l":"","s":"rep","d":"S phase: DNA synthesis. G2: the cell prepares for division."},{"f":"g2","t":"m","k":"step","l":"G2/M","s":"g2m","d":"An abrupt rise in M-Cdk activity at G2/M triggers prophase, prometaphase and metaphase."},{"f":"m","t":"ana","k":"step","l":"separation","s":"ma","d":"At the metaphase-to-anaphase transition a protease that cleaves cohesion is liberated and sister chromatids separate."},{"f":"ana","t":"telo","k":"step","l":"","s":"at","d":"Telophase: nuclear envelopes form around each set. Cytokinesis divides the cytoplasm."},{"f":"telo","t":"g1","k":"step","l":"","s":"tg","d":"Two genetically identical daughter cells enter G1."},{"f":"g1s","t":"start","k":"stim","l":"triggers","s":"","d":"G1/S-cyclins activate Cdks in late G1 to trigger progression through Start; their levels fall in S phase."},{"f":"scdk","t":"s","k":"stim","l":"duplication","s":"","d":"S-cyclins bind Cdks soon after Start and help stimulate chromosome duplication; they stay elevated into early mitosis."},{"f":"cki","t":"g1s","k":"inh","l":"","s":"ckib","d":"CKIs inactivate cyclin-Cdk complexes, mainly G1/S- and S-Cdks early in the cycle."},{"f":"mcdk","t":"m","k":"stim","l":"","s":"","d":"M-Cdk drives spindle assembly, chromosome condensation, nuclear envelope breakdown and rearrangement of actin and the Golgi."},{"f":"wee1","t":"mcdk","k":"inh","l":"inhibitory\nphosphate","s":"weeb","d":"Wee1 phosphorylates a pair of amino acids in the roof of the active site, inhibiting the cyclin-Cdk complex."},{"f":"cdc25","t":"mcdk","k":"stim","l":"removes\nphosphate","s":"cdc","d":"Cdc25 removes the inhibitory phosphates, activating M-Cdk at the beginning of M phase. Active M-Cdk feeds back positively on its own activation."},{"f":"apc","t":"ana","k":"stim","l":"","s":"apcs","d":"The APC/C drives the second part of mitosis."},{"f":"apc","t":"mcdk","k":"inh","l":"degrades\ncyclins","s":"apcd","d":"The APC/C degrades cyclins, inactivating Cdks and allowing dephosphorylation of Cdk targets."}],"lesions":[{"name":"DNA damage","kind":"state","site":["cki"],"fast":[],"cut":["commit","g2m"],"show":[],"up":["cki"],"down":["g1s","scdk"],"same":[],"on":[],"off":[],"notes":{"cki":"p21 made via p53"},"rows":[{"k":"Blocks","v":"entry into the cycle at Start and entry into mitosis at G2/M"},{"k":"How at Start","v":"p53 turns on p21, which binds and inhibits G1/S-Cdk and S-Cdk"}],"rule":"Arrest at Start and G2/M","ref":"Ch 19.2 p. 21"},{"name":"Onset of mitosis","kind":"state","site":["cdc25"],"fast":["cdc","g2m"],"cut":[],"show":[],"up":["mcdk"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"M-cyclin","v":"accumulates; its synthesis increases during G2 and M"},{"k":"Cdc25","v":"removes the inhibitory phosphates and activates M-Cdk"},{"k":"Feedback","v":"active M-Cdk feeds back positively on its own activation"}],"rule":"Cdc25 switches M-Cdk on","ref":"Ch 19.1 p. 15, 18"},{"name":"Wee1","kind":"reg","site":["wee1"],"fast":["weeb"],"cut":["g2m"],"show":[],"up":[],"down":["mcdk"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Is","v":"a protein kinase"},{"k":"Does","v":"adds inhibitory phosphates in the roof of the active site, inhibiting Cdk"}],"rule":"Inhibits Cdk","ref":"Ch 19.1 p. 15, 18"},{"name":"CKIs","kind":"reg","site":["cki"],"fast":["ckib"],"cut":["commit"],"show":[],"up":[],"down":["g1s"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Do","v":"inactivate cyclin-Cdk complexes"},{"k":"Mainly govern","v":"G1/S- and S-Cdks early in the cycle"},{"k":"Example","v":"p21, made in response to DNA damage"}],"rule":"Inhibit G1/S- and S-Cdk","ref":"Ch 19.1 p. 15; Ch 19.2 p. 21"},{"name":"APC/C","kind":"reg","site":["apc"],"fast":["apcd","ma"],"cut":[],"show":[],"up":[],"down":["mcdk"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Does","v":"degrades cyclins, inactivating Cdks and allowing dephosphorylation of Cdk targets"},{"k":"When","v":"the second part of mitosis, from the metaphase-to-anaphase transition"}],"rule":"Ends mitosis","ref":"Ch 19.1 p. 16"},{"name":"Cdc25 cannot act","kind":"defect","site":["cdc25"],"fast":[],"cut":["cdc","g2m"],"show":[],"up":[],"down":["mcdk"],"same":[],"on":[],"off":[],"notes":{"g2":"stuck here"},"rows":[{"k":"Effect","v":"M-Cdk keeps its inhibitory phosphates and stays inactive"},{"k":"Result","v":"the cell cannot enter mitosis"}],"rule":"Stays in G2","ref":"Ch 19.1 p. 15, 18"},{"name":"Cyclins not degraded","kind":"defect","site":["apc"],"fast":[],"cut":["apcd","ma"],"show":[],"up":["mcdk"],"down":[],"same":[],"on":[],"off":[],"notes":{"m":"stuck here"},"rows":[{"k":"Effect","v":"Cdks stay active; their targets stay phosphorylated"},{"k":"Result","v":"the cell cannot complete mitosis"}],"rule":"Stalls in mitosis","ref":"Ch 19.1 p. 16"},{"name":"The four cyclin classes","kind":"compare","site":[],"fast":[],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"G1-cyclins","v":"help govern the activity of G1/S-cyclins"},{"k":"G1/S-cyclins","v":"activate Cdks in late G1 to trigger Start; fall in S phase"},{"k":"S-cyclins","v":"bind Cdks after Start, stimulate chromosome duplication; stay elevated into early mitosis"},{"k":"M-cyclins","v":"activate Cdks for entry into mitosis at G2/M; fall in mid-mitosis"},{"k":"Cdks","v":"constant levels; no kinase activity without a bound cyclin"}],"rule":"Cyclin levels set Cdk activity","ref":"Ch 19.1 p. 13–14"}],"ref":"Ch 19.1 p. 7–18","normal":[{"k":"Start","v":"late G1: commitment to chromosome duplication"},{"k":"G2/M","v":"M-Cdk triggers early mitosis"},{"k":"Metaphase → anaphase","v":"sister-chromatid separation, completion of mitosis and cytokinesis"},{"k":"Control system","v":"binary, irreversible switches; robust with backups; adaptable to signals"}],"cols":null,"base":{},"zones":[]},{"id":"mitogen","tab":"Mitogens to S phase","intro":"Mitogens act in G1. Through Ras and a MAP kinase cascade they raise Myc, which raises G1 cyclins. G1-Cdk phosphorylates Rb, releasing E2F to turn on the genes for S phase.","nodes":{"mit":{"l":["Mitogen","(such as PDGF)"],"c":0,"r":0,"g":0},"rec":{"l":["Cell-surface","receptor"],"c":1,"r":0,"g":0},"ras":{"l":["Ras","(monomeric GTPase)"],"c":2,"r":0,"g":0},"mapk":{"l":["MAP kinase","cascade"],"c":3,"r":0,"g":0},"myc":{"l":["Myc"],"c":3,"r":1,"g":0},"g1cdk":{"l":["G1 cyclins,","G1-Cdk"],"c":2,"r":1,"g":0},"rb":{"l":["Rb bound to E2F","(E2F inactive)"],"c":1,"r":1,"g":0},"e2f":{"l":["E2F free"],"c":0,"r":1,"g":0},"genes":{"l":["S-phase genes","transcribed"],"c":0,"r":2,"g":0},"entry":{"l":["Entry into","the cell cycle"],"c":1,"r":2,"g":0},"arf":{"l":["Arf"],"c":3,"r":2,"g":1},"mdm2":{"l":["Mdm2"],"c":3,"r":3,"g":1},"p53":{"l":["p53 rises"],"c":2,"r":3,"g":1},"stop":{"l":["Arrest or","apoptosis"],"c":1,"r":3,"g":1}},"edges":[{"f":"mit","t":"rec","k":"step","l":"binds","s":"bind","d":"Mitogens bind cell-surface receptors and trigger intracellular signaling. PDGF, released from platelets in clots, was one of the first mitogens identified."},{"f":"rec","t":"ras","k":"step","l":"","s":"ras","d":"One major pathway acts through the monomeric GTPase Ras, which relays signals from cell-surface receptors to the cell interior."},{"f":"ras","t":"mapk","k":"step","l":"","s":"mapk","d":"Ras activates a MAP kinase cascade."},{"f":"mapk","t":"myc","k":"step","l":"more transcription\nregulators","s":"myc","d":"The MAP kinase cascade increases production of transcription regulatory proteins, including Myc."},{"f":"myc","t":"g1cdk","k":"step","l":"G1 cyclins","s":"g1","d":"Myc increases expression of G1 cyclins, raising G1-Cdk activity."},{"f":"g1cdk","t":"rb","k":"step","l":"P on Rb","s":"rbp","d":"G1-Cdk phosphorylates Rb family proteins, reducing their binding to E2F."},{"f":"rb","t":"e2f","k":"step","l":"releases","s":"rel","d":"Phosphorylated Rb releases E2F."},{"f":"e2f","t":"genes","k":"step","l":"","s":"tx","d":"E2F binds DNA and allows transcription of genes needed to enter S phase."},{"f":"genes","t":"entry","k":"step","l":"","s":"go","d":"Feedback loops make entry into the cell cycle complete and irreversible."},{"f":"myc","t":"arf","k":"stim","l":"excess signal","s":"","d":"Excessive mitogenic stimulation often leads to production of Arf, a cell-cycle inhibitor protein."},{"f":"arf","t":"mdm2","k":"inh","l":"","s":"arfb","d":"Arf binds and inhibits Mdm2."},{"f":"mdm2","t":"p53","k":"inh","l":"destroys","s":"","d":"Mdm2 targets p53 for destruction by proteasomes; with Mdm2 inhibited, p53 levels rise."},{"f":"p53","t":"stop","k":"step","l":"","s":"p53s","d":"p53 induces either cell-cycle arrest or apoptosis."}],"lesions":[{"name":"No mitogen","kind":"state","site":["mit"],"fast":[],"cut":["bind","rbp"],"show":[],"up":["rb"],"down":[],"same":[],"on":[],"off":["entry"],"notes":{"entry":"G0"},"rows":[{"k":"Effect","v":"Cdk inhibition in G1 is maintained; E2F stays bound by Rb"},{"k":"G0","v":"cells may withdraw to G0: neurons and skeletal muscle terminally; most liver cells until the liver is damaged; fibroblasts and some lymphocytes leave and re-enter repeatedly"}],"rule":"No entry; G0","ref":"Ch 19.2 p. 17, 19"},{"name":"Mitogen present","kind":"state","site":["mit"],"fast":["bind","ras","mapk","myc","g1","rbp","rel","tx","go"],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":["entry"],"off":[],"notes":{},"rows":[{"k":"Path","v":"receptor, Ras, MAP kinase cascade, Myc, G1 cyclins and G1-Cdk, Rb phosphorylated, E2F free"},{"k":"Acts in","v":"G1, for most cells"}],"rule":"Enters the cycle","ref":"Ch 19.2 p. 18–19"},{"name":"Oncogenic Ras","kind":"defect","site":["ras"],"fast":["ras","mapk","myc","g1","rbp","rel"],"cut":[],"show":["arf","mdm2","p53","stop"],"up":["ras"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Mutation","v":"point mutations leave Ras unable to hydrolyze its bound GTP, so it cannot shut itself off"},{"k":"Dominant","v":"one of the two gene copies is enough"},{"k":"Normal cells","v":"excess signaling leads to Arf, p53 and arrest or apoptosis; cancer cells escape this"}],"rule":"Gain of function","ref":"Ch 19.2 p. 23; Ch 21/24 p. 27"},{"name":"Myc overproduced","kind":"defect","site":["myc"],"fast":["g1","rbp","rel"],"cut":[],"show":["arf","mdm2","p53","stop"],"up":["myc"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"How","v":"usually overproduced in its normal form"},{"k":"Normal cells","v":"Arf inhibits Mdm2, p53 rises: arrest or apoptosis"}],"rule":"Gain of function","ref":"Ch 19.2 p. 23; Ch 21/24 p. 28"},{"name":"EGF receptor lacking part of its extracellular domain","kind":"defect","site":["rec"],"fast":["ras","mapk"],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Effect","v":"the receptor is active even without EGF"},{"k":"Where","v":"frequent in glioblastoma, the most common human brain tumor"}],"rule":"Active without ligand","ref":"Ch 21/24 p. 28"},{"name":"Rb cannot be phosphorylated","kind":"defect","site":["rb"],"fast":[],"cut":["rel"],"show":[],"up":[],"down":[],"same":[],"on":[],"off":["entry"],"notes":{},"rows":[{"k":"Effect","v":"E2F stays bound, so S-phase genes are not transcribed"}],"rule":"No entry","ref":"Ch 19.2 p. 19"},{"name":"Both Rb copies lost","kind":"defect","site":["rb"],"fast":["rel","tx"],"cut":[],"show":[],"up":["e2f"],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Retinoblastoma","v":"excess proliferation of developing retinal cells; hereditary form linked to a chromosome 13 deletion"},{"k":"Other cells","v":"Rb-related proteins and other E2F regulators provide backup"},{"k":"Also missing in","v":"carcinomas of lung, breast and bladder"}],"rule":"Loss of function","ref":"Ch 19.2 p. 20; Ch 21/24 p. 29"}],"ref":"Ch 19.2 p. 14–23","normal":[{"k":"Mitogens","v":"stimulate division by activating G1/S-Cdk"},{"k":"Growth factors","v":"stimulate growth by stimulating protein synthesis"},{"k":"Survival factors","v":"promote survival by inhibiting apoptosis"},{"k":"Without mitogen","v":"Rb binds and inhibits E2F"}],"cols":null,"base":{},"zones":[]},{"id":"p53","tab":"DNA damage and p53","intro":"DNA damage activates ATM or ATR, then Chk1 and Chk2, which phosphorylate p53. p53 turns on p21, which blocks G1/S- and S-Cdk, and BH3-only proteins, which promote apoptosis. Mdm2 keeps p53 low; Arf inhibits Mdm2.","nodes":{"dmg":{"l":["DNA damage"],"c":0,"r":0,"g":0},"atm":{"l":["ATM or ATR"],"c":1,"r":0,"g":0},"chk":{"l":["Chk1, Chk2"],"c":2,"r":0,"g":0},"p53":{"l":["p53"],"c":3,"r":0,"g":0},"tel":{"l":["Short telomeres","(no telomerase)"],"c":4,"r":0,"g":0},"mdm2":{"l":["Mdm2"],"c":4,"r":1,"g":0},"arf":{"l":["Arf","(excess mitogen signal)"],"c":4,"r":2,"g":0},"p21":{"l":["p21"],"c":2,"r":1,"g":0},"cdk":{"l":["G1/S-Cdk, S-Cdk"],"c":1,"r":1,"g":0},"entry":{"l":["Entry into","the cell cycle"],"c":0,"r":1,"g":0},"bh3":{"l":["BH3-only proteins"],"c":3,"r":2,"g":0},"apop":{"l":["Intrinsic","apoptosis"],"c":2,"r":2,"g":0}},"edges":[{"f":"dmg","t":"atm","k":"step","l":"activates","s":"a","d":"DNA damage starts a signaling pathway that activates one of two protein kinases, ATM or ATR."},{"f":"atm","t":"chk","k":"step","l":"","s":"b","d":"ATM and ATR phosphorylate Chk1 and Chk2."},{"f":"chk","t":"p53","k":"step","l":"","s":"c","d":"Chk1 and Chk2 phosphorylate p53."},{"f":"tel","t":"p53","k":"stim","l":"","s":"t","d":"Without telomerase, telomeres shorten with division; the cell senses damaged DNA, activates p53 and enters G0: replicative senescence."},{"f":"mdm2","t":"p53","k":"inh","l":"","s":"m","d":"Mdm2 targets p53 for destruction by proteasomes."},{"f":"arf","t":"mdm2","k":"inh","l":"","s":"f","d":"Arf binds and inhibits Mdm2, so p53 levels increase."},{"f":"p53","t":"p21","k":"step","l":"transcription","s":"d","d":"p53 stimulates transcription of the gene encoding p21."},{"f":"p21","t":"cdk","k":"inh","l":"","s":"e","d":"p21 binds G1/S-Cdk and S-Cdk complexes and inhibits them."},{"f":"cdk","t":"entry","k":"step","l":"","s":"g","d":"G1/S-Cdk and S-Cdk drive entry into the cycle and S phase."},{"f":"p53","t":"bh3","k":"step","l":"transcription","s":"h","d":"With DNA damage, p53 accumulates and activates transcription of genes for BH3-only proteins."},{"f":"bh3","t":"apop","k":"step","l":"","s":"i","d":"BH3-only proteins inhibit the anti-apoptotic Bcl2 and BclXL, promoting intrinsic apoptosis."}],"lesions":[{"name":"DNA damage","kind":"state","site":["dmg"],"fast":["a","b","c","d","e","h"],"cut":["g"],"show":[],"up":["p53","p21"],"down":["cdk"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Arrest","v":"at Start (no entry into the cycle and S phase) and at G2/M (no entry into mitosis)"},{"k":"Or","v":"apoptosis, through BH3-only proteins"}],"rule":"Arrest or apoptosis","ref":"Ch 19.2 p. 21; Ch 21/24 p. 11"},{"name":"Short telomeres","kind":"state","site":["tel"],"fast":["t","d","e"],"cut":["g"],"show":[],"up":["p53"],"down":[],"same":[],"on":[],"off":["entry"],"notes":{"entry":"G0, permanent"},"rows":[{"k":"Why","v":"telomeres are made by telomerase, not copied like the rest of the DNA; fibroblasts lack telomerase"},{"k":"Result","v":"replicative cell senescence: a permanent arrest (human fibroblasts after 25–50 doublings)"},{"k":"Cancer cells","v":"keep telomerase active or use another way to elongate chromosome ends"}],"rule":"Senescence","ref":"Ch 19.2 p. 22; Ch 21/24 p. 22"},{"name":"Arf (excess mitogen signal)","kind":"reg","site":["arf"],"fast":["f","d","h"],"cut":[],"show":[],"up":["p53"],"down":["mdm2"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Made when","v":"mitogenic stimulation is excessive, as with oncogenic Ras or Myc overproduction"},{"k":"Does","v":"binds and inhibits Mdm2, so p53 rises"},{"k":"Result","v":"cell-cycle arrest or apoptosis"}],"rule":"Raises p53","ref":"Ch 19.2 p. 23"},{"name":"Mdm2","kind":"reg","site":["mdm2"],"fast":["m"],"cut":[],"show":[],"up":[],"down":["p53"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Does","v":"targets p53 for destruction by proteasomes"}],"rule":"Lowers p53","ref":"Ch 19.2 p. 21"},{"name":"p53 mutated","kind":"defect","site":["p53"],"fast":[],"cut":["d","h"],"show":[],"up":[],"down":["p21","bh3"],"same":[],"on":["entry"],"off":[],"notes":{},"rows":[{"k":"How common","v":"mutated in about half of all human cancers"},{"k":"Effect","v":"damaged cells keep dividing and avoid apoptosis; mutations accumulate more readily"},{"k":"Class","v":"tumor suppressor: cancer follows loss of function"}],"rule":"Loss of function","ref":"Ch 19.2 p. 21; Ch 21/24 p. 30"}],"ref":"Ch 19.2 p. 21–23","normal":[{"k":"Checkpoints","v":"Start and G2/M"},{"k":"Arrest","v":"p21 inhibits G1/S-Cdk and S-Cdk"},{"k":"Apoptosis","v":"BH3-only proteins (intrinsic pathway)"},{"k":"Kept low by","v":"Mdm2, which targets p53 to proteasomes"}],"cols":null,"base":{},"zones":[]},{"id":"apoptosis","tab":"Apoptosis","intro":"Two routes lead to the same executioner caspases. Extrinsic (left): Fas ligand on Fas assembles the DISC and activates caspase 8. Intrinsic (right): stress raises BH3-only proteins, which release Bak and Bax from Bcl2 so cytochrome c leaves the mitochondrion and forms the apoptosome with Apaf1 and caspase 9.","nodes":{"fasl":{"l":["Fas ligand","(TNF family)"],"c":0,"r":0,"g":0},"fas":{"l":["Fas death receptor"],"c":0,"r":1,"g":0},"disc":{"l":["DISC: adaptors +","caspase 8"],"c":0,"r":2,"g":0},"stress":{"l":["DNA damage, stress","(p53)"],"c":2,"r":0,"g":0},"bh3":{"l":["BH3-only proteins"],"c":3,"r":0,"g":0},"bcl2":{"l":["Bcl2, BclXL","(anti-apoptotic)"],"c":3,"r":1,"g":0},"bak":{"l":["Bak, Bax","(pro-apoptotic)"],"c":2,"r":1,"g":0},"cytc":{"l":["Cytochrome c"],"c":2,"r":2,"g":0},"apo":{"l":["Apoptosome: Apaf1","+ caspase 9"],"c":2,"r":3,"g":0},"exe":{"l":["Executioner","caspases"],"c":1,"r":3,"g":0},"cleave":{"l":["Cleavage of lamins,","cytoskeleton, adhesion"],"c":1,"r":4,"g":0},"death":{"l":["Apoptosis: shrinks,","apoptotic bodies"],"c":0,"r":4,"g":0}},"edges":[{"f":"fasl","t":"fas","k":"step","l":"binds","s":"x1","d":"Fas ligand, a homotrimer of the TNF family, binds the Fas death receptor, a homotrimer with a ligand-binding, a transmembrane and an intracellular death domain."},{"f":"fas","t":"disc","k":"step","l":"adaptors recruit\ncaspase 8","s":"x2","d":"Fas binds adaptor proteins, which bind initiator caspase 8, forming the death-inducing signaling complex (DISC). Caspase 8 dimerizes there and is activated."},{"f":"disc","t":"exe","k":"step","l":"caspase 8\ncleaves","s":"x3","d":"Active caspase 8 cleaves and activates executioner caspases."},{"f":"stress","t":"bh3","k":"step","l":"p53: more","s":"i1","d":"With DNA damage, p53 accumulates and activates transcription of genes for BH3-only proteins."},{"f":"bh3","t":"bcl2","k":"inh","l":"","s":"i2","d":"BH3-only proteins inhibit the anti-apoptotic Bcl2 and BclXL."},{"f":"bcl2","t":"bak","k":"inh","l":"","s":"i3","d":"Bcl2 and BclXL bind and inhibit pro-apoptotic Bak, blocking cytochrome c release."},{"f":"bak","t":"cytc","k":"stim","l":"release","s":"i4","d":"Bak and Bax promote apoptosis by enhancing release of cytochrome c."},{"f":"cytc","t":"apo","k":"step","l":"to cytosol;\nbinds Apaf1","s":"i5","d":"Cytochrome c, a water-soluble electron-transport chain component, is released into the cytosol and binds Apaf1, which forms a wheel-like heptamer: the apoptosome. Apaf1 recruits initiator caspase 9."},{"f":"apo","t":"exe","k":"step","l":"caspase 9","s":"i6","d":"Caspase 9 activates downstream executioner caspases."},{"f":"exe","t":"cleave","k":"step","l":"","s":"e1","d":"One initiator complex activates many executioners, amplifying the signal. Executioners cleave nuclear lamins, a protein holding a DNA-cutting endonuclease inactive, cytoskeleton and cell-cell adhesion proteins."},{"f":"cleave","t":"death","k":"step","l":"","s":"e2","d":"The cell shrinks, the cytoskeleton collapses, the nuclear envelope disassembles and chromatin condenses and fragments. Apoptotic bodies are engulfed by macrophages before contents leak."}],"lesions":[{"name":"Fas ligand (extrinsic)","kind":"state","site":["fasl"],"fast":["x1","x2","x3","e1","e2"],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":["death"],"off":[],"notes":{},"rows":[{"k":"Trigger","v":"an extracellular ligand binding a cell-surface death receptor"},{"k":"Initiator","v":"caspase 8, in the DISC"}],"rule":"Extrinsic pathway","ref":"Ch 21/24 p. 9"},{"name":"DNA damage (intrinsic)","kind":"state","site":["stress"],"fast":["i1","i2","i4","i5","i6","e1","e2"],"cut":[],"show":[],"up":["bh3"],"down":[],"same":[],"on":["death"],"off":[],"notes":{},"rows":[{"k":"Trigger","v":"stress from inside the cell, such as DNA damage or developmental signals"},{"k":"Initiator","v":"caspase 9, in the apoptosome"},{"k":"Control","v":"Bcl2 family proteins, mainly by controlling cytochrome c release"}],"rule":"Intrinsic (mitochondrial) pathway","ref":"Ch 21/24 p. 10–11"},{"name":"Bcl2 overexpressed","kind":"defect","site":["bcl2"],"fast":["i3"],"cut":["i4","i5"],"show":[],"up":["bcl2"],"down":[],"same":[],"on":[],"off":["death"],"notes":{},"rows":[{"k":"Effect","v":"more Bak is bound and inhibited, so cytochrome c is not released"},{"k":"Result","v":"stressed cells escape intrinsic apoptosis; escaping apoptosis is one property cancer cells acquire"}],"rule":"Blocks intrinsic apoptosis","ref":"Ch 21/24 p. 11, 24"},{"name":"p53 mutated","kind":"defect","site":["stress"],"fast":[],"cut":["i1"],"show":[],"up":[],"down":["bh3"],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Effect","v":"DNA damage no longer raises BH3-only proteins"},{"k":"Cancer","v":"p53 is mutated in about half of cancers; their survival depends on inactivating the p53 pathway"}],"rule":"Damaged cells survive","ref":"Ch 21/24 p. 11, 30"},{"name":"Extrinsic vs intrinsic","kind":"compare","site":[],"fast":[],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Extrinsic trigger","v":"Fas ligand (TNF family) on a death receptor"},{"k":"Extrinsic initiator","v":"caspase 8 in the DISC"},{"k":"Intrinsic trigger","v":"DNA damage, stress, developmental signals"},{"k":"Intrinsic initiator","v":"caspase 9 in the apoptosome (cytochrome c + Apaf1)"},{"k":"Both","v":"initiators dimerize in a complex, then cleave and activate executioner caspases"}],"rule":"Two routes to the same executioners","ref":"Ch 21/24 p. 7, 9–10"},{"name":"Apoptosis vs necrosis","kind":"compare","site":[],"fast":[],"cut":[],"show":[],"up":[],"down":[],"same":[],"on":[],"off":[],"notes":{},"rows":[{"k":"Apoptosis","v":"programmed; cell shrinks, chromatin condenses and fragments, apoptotic bodies engulfed by macrophages"},{"k":"Necrosis","v":"after acute insult (trauma, lack of blood flow); cell swells and bursts, spills contents, inflammation"},{"k":"Tumors","v":"cancer cells bypass apoptosis, but the tumor interior often dies on a massive scale by necrosis"}],"rule":"Shrink and engulf vs swell and burst","ref":"Ch 21/24 p. 4–5, 21"}],"ref":"Ch 21/24 p. 4–11","normal":[{"k":"Caspases","v":"cysteine at the active site; cleave at aspartic acids; made inactive"},{"k":"Initiators","v":"inactive monomers; dimerize in a complex (DISC or apoptosome)"},{"k":"Executioners","v":"inactive dimers; cleaved by initiators"},{"k":"Pro-apoptotic","v":"Bak, Bax, BH3-only proteins"},{"k":"Anti-apoptotic","v":"Bcl2, BclXL"}],"cols":null,"base":{},"zones":[{"k":"mito","l":"Mitochondrion","c0":2,"r0":2,"c1":2,"r1":2,"b":1}]}]};
+  var NS = "http://www.w3.org/2000/svg";
+  var SP = 262, W = 176, H = 54, DY = 112, X0 = 150;
+  var svg = document.getElementById("map");
+  var P = null, cur = -1, nodeEls = {}, edgeEls = [];
+  var KINDS = [["state", "Conditions"], ["reg", "Regulators"], ["defect", "Mutations and losses"], ["compare", "Compare"]];
+
+  function el(tag, attrs, parent){ var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  function pos(id){ var n = P.nodes[id]; return {x: X0 + n.c * SP, y: (P.cols ? 74 : 34) + n.r * DY}; }
+  function clip(a, b){ // point where the segment from a's center toward b leaves a's box
+    var dx = b.x - a.x, dy = b.y - a.y, tx = dx ? (W / 2 + 3) / Math.abs(dx) : Infinity, ty = dy ? (H / 2 + 3) / Math.abs(dy) : Infinity, t = Math.min(tx, ty);
+    return {x: a.x + dx * t, y: a.y + dy * t};
+  }
+
+  function tabs(){
+    document.getElementById("tabs").innerHTML = D.paths.map(function(p, i){
+      return '<button type="button" class="tab" role="tab" data-p="' + i + '" aria-selected="' + (D.paths[i] === P) + '">' + esc(p.tab) + '</button>';
+    }).join("");
+  }
+  document.getElementById("tabs").addEventListener("click", function(e){
+    var b = e.target.closest("[data-p]"); if (!b) return; open(+b.dataset.p, -1);
+  });
+
+  function chips(){
+    var h = '<div class="grp"><span class="glabel">Show</span><button type="button" class="chip normal" data-l="-1" aria-pressed="' + (cur === -1) + '">Pathway only</button></div>';
+    KINDS.forEach(function(k){
+      var items = [];
+      P.lesions.forEach(function(l, i){ if (l.kind === k[0]) items.push('<button type="button" class="chip ' + k[0] + '" data-l="' + i + '" aria-pressed="' + (cur === i) + '">' + esc(l.name) + '</button>'); });
+      if (items.length) h += '<div class="grp"><span class="glabel">' + k[1] + '</span>' + items.join("") + '</div>';
+    });
+    document.getElementById("chips").innerHTML = h;
+  }
+  document.getElementById("chips").addEventListener("click", function(e){
+    var b = e.target.closest("[data-l]"); if (!b) return; cur = +b.dataset.l; chips(); apply(); hash();
+  });
+
+  function marker(defs, id, cls, inh){
+    var m = el("marker", {id: id, "class": cls, viewBox: "0 0 10 10", refX: inh ? "5" : "9", refY: "5", markerUnits: "userSpaceOnUse", markerWidth: inh ? "12" : "9", markerHeight: inh ? "12" : "9", orient: "auto-start-reverse"}, defs);
+    el("path", inh ? {d: "M5,0 L5,10"} : {d: "M0,0 L10,5 L0,10 z"}, m);
+  }
+
+  /* A cofactor arrow beside a step, as in textbook diagrams: a curve that
+     touches the reaction arrow at its middle, with what goes in written at
+     its start and what comes off at its arrowhead. It sits on the side away
+     from the enzyme label: left of a vertical step, below any other. */
+  function sideArrow(g, a, b, p1, p2, io){
+    var dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.sqrt(dx * dx + dy * dy), ux = dx / len, uy = dy / len;
+    var nx, ny;
+    if (Math.abs(a.x - b.x) < 1){ nx = -1; ny = 0; } else { nx = -uy; ny = ux; if (ny < 0){ nx = -nx; ny = -ny; } }
+    var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2, half = Math.min(19, len / 2 - 7), D = Math.abs(ny) > 0.9 ? 30 : 20; // a horizontal step dips lower so its labels clear the boxes
+    var S = {x: mx - ux * half + nx * D, y: my - uy * half + ny * D}, E = {x: mx + ux * half + nx * D, y: my + uy * half + ny * D};
+    var C = {x: mx - nx * D * 0.75, y: my - ny * D * 0.75};
+    var Q = {x: (S.x + 2 * C.x + E.x) / 4, y: (S.y + 2 * C.y + E.y) / 4};
+    var c1 = {x: (S.x + C.x) / 2, y: (S.y + C.y) / 2}, c2 = {x: (C.x + E.x) / 2, y: (C.y + E.y) / 2};
+    var d = io.i.length && io.o.length ? "M" + S.x + "," + S.y + " Q" + C.x + "," + C.y + " " + E.x + "," + E.y
+          : io.i.length ? "M" + S.x + "," + S.y + " Q" + c1.x + "," + c1.y + " " + Q.x + "," + Q.y
+          : "M" + Q.x + "," + Q.y + " Q" + c2.x + "," + c2.y + " " + E.x + "," + E.y;
+    el("path", {"class": "arc", d: d, "marker-end": "url(#mA)"}, g);
+    function label(pt, list, out){
+      if (!list.length) return;
+      var anchor = nx < -0.3 ? "end" : nx > 0.3 ? "start" : "middle";
+      var x = pt.x + nx * 4, y = pt.y + 4 + ny * 3;
+      if (anchor === "middle"){ var fwd = out === ux > 0; anchor = fwd ? "start" : "end"; x = pt.x + (fwd ? -6 : 6); y = pt.y + 15; } // horizontal step: below the boxes, each label spreading away from the other
+      var t = el("text", {x: x, y: y, "text-anchor": anchor, "class": "io"}, g); t.textContent = list.join(" + ");
+    }
+    label(S, io.i, false); label(E, io.o, true);
+  }
+
+  function draw(){
+    while (svg.lastChild && svg.lastChild.nodeName !== "title") svg.removeChild(svg.lastChild);
+    nodeEls = {}; edgeEls = [];
+    var maxC = 0, maxR = 0;
+    for (var k in P.nodes){ maxC = Math.max(maxC, P.nodes[k].c); maxR = Math.max(maxR, P.nodes[k].r); }
+    var w = X0 * 2 + maxC * SP, h = (P.cols ? 74 : 34) + maxR * DY + H / 2 + 34;
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg.style.minWidth = Math.min(w, 900) + "px";
+    var defs = el("defs", {}, svg);
+    marker(defs, "mA", "mA", false); marker(defs, "mI", "mI", true); marker(defs, "mR", "mR", false); marker(defs, "mRI", "mRI", true); marker(defs, "mG", "mG", false);
+    (P.zones || []).forEach(function(z){ // where in the cell: a dashed cytosol box, a shaded matrix box inside it
+      var lines = z.l.split("\n"), mito = z.k === "mito";
+      var lh = 32 + (lines.length - 1) * 14, px = mito ? 22 : 46, pt = z.b ? 22 : (mito ? lh : 58 + (lines.length - 1) * 14), pb = (mito ? 24 : 46) + (z.b ? lh - 12 : 0);
+      var x = X0 + z.c0 * SP - W / 2 - px, top = (P.cols ? 74 : 34) + z.r0 * DY - H / 2 - pt;
+      var w = (z.c1 - z.c0) * SP + W + 2 * px, h = (z.r1 - z.r0) * DY + H + pt + pb;
+      var g = el("g", {"class": "zone " + z.k}, svg);
+      el("rect", {x: x, y: top, width: w, height: h, rx: mito ? 22 : 16}, g);
+      var ly = z.b ? top + h - 12 - (lines.length - 1) * 14 : top + 18; // label at the top-left, or the bottom-left where lines crowd the top
+      lines.forEach(function(s, i){ var t = el("text", {x: x + 12, y: ly + i * 14, "class": i ? "zs" : ""}, g); t.textContent = s; });
+    });
+    if (P.cols) P.cols.forEach(function(c, i){
+      var t = el("text", {x: X0 + i * SP, y: 22, "text-anchor": "middle", "class": "colt"}, svg); t.textContent = c.t;
+      var s = el("text", {x: X0 + i * SP, y: 38, "text-anchor": "middle", "class": "cols"}, svg); s.textContent = c.s;
+    });
+    var stack = {};
+    P.edges.forEach(function(e){
+      var a = pos(e.f), b = pos(e.t), fb = e.k === "fbL" || e.k === "fbR", inh = fb || e.k === "inh";
+      var g = el("g", {"class": "edge" + (fb ? " fb" : "") + (e.k === "inh" ? " inh" : "") + (e.d ? " tap" : "")}, svg), d, lx, ly, anchor = "middle", mx, my;
+      if (fb){
+        var side = e.k === "fbL" ? -1 : 1, key = e.f + e.k; stack[key] = (stack[key] || 0) + 1;
+        var off = 22 + (stack[key] - 1) * 22;
+        var xb = side < 0 ? Math.min(a.x, b.x) - W / 2 - off : Math.max(a.x, b.x) + W / 2 + off;
+        var xs = a.x + side * W / 2, xe = b.x + side * (W / 2 + 2);
+        d = "M" + xs + "," + a.y + " H" + xb + " V" + b.y + " H" + xe;
+        mx = xb; my = (a.y + b.y) / 2; lx = xb + (side < 0 ? -4 : 4); ly = my + 4; anchor = side < 0 ? "end" : "start";
+      } else {
+        var p1 = clip(a, b), p2 = clip(b, a);
+        if (e.side){ p2 = {x: b.x + (a.x > b.x ? 1 : -1) * (W / 2 + 3), y: b.y + H / 2 - 10}; p1 = clip(a, p2); } // keeps clear of the labels on the target's own step
+        d = "M" + p1.x + "," + p1.y + " L" + p2.x + "," + p2.y;
+        mx = (p1.x + p2.x) / 2; my = (p1.y + p2.y) / 2;
+        if (Math.abs(a.y - b.y) < 1){ lx = mx; ly = e.below ? my + 16 : my - 10; }
+        else if (Math.abs(a.x - b.x) < 1){ lx = mx + 10; ly = my + 4; anchor = "start"; }
+        else if ((b.x - a.x) * (b.y - a.y) < 0){ lx = mx - 8; ly = my - 6; anchor = "end"; }
+        else { lx = mx + 8; ly = my - 6; anchor = "start"; }
+      }
+      el("path", {"class": "hit", d: d}, g);
+      var ln = el("path", {"class": "ln", d: d, "marker-end": inh ? "url(#mI)" : "url(#mA)"}, g);
+      if (e.io && !fb) sideArrow(g, a, b, p1, p2, e.io);
+      if (e.l){ var ls = e.l.split("\n"); ls.forEach(function(s, i){ var t = el("text", {x: lx, y: ly - (Math.abs(a.y - b.y) < 1 && !fb ? (ls.length - 1 - i) * 13 : -i * 13), "text-anchor": anchor}, g); t.textContent = s; }); }
+      el("path", {"class": "x", d: "M" + (mx - 6) + "," + (my - 6) + " l12,12 M" + (mx + 6) + "," + (my - 6) + " l-12,12"}, g);
+      if (e.d){
+        g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", (e.l ? e.l.split("\n").join(" ") : "step") + ": details");
+        var show = function(){ document.getElementById("info").textContent = e.d; };
+        g.addEventListener("click", show);
+        g.addEventListener("keydown", function(ev){ if (ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); show(); } });
+      }
+      var pts = [], len = ln.getTotalLength();
+      for (var q = 0; q <= len; q += 4){ var pt = ln.getPointAtLength(q); pts.push([pt.x, pt.y]); }
+      edgeEls.push({e: e, g: g, ln: ln, inh: inh, pts: pts});
+    });
+    Object.keys(P.nodes).forEach(function(id){
+      var n = P.nodes[id], p = pos(id), g = el("g", {"class": "node"}, svg);
+      el("rect", {x: p.x - W / 2, y: p.y - H / 2, width: W, height: H, rx: 9}, g);
+      var y0 = p.y - (n.l.length - 1) * 8 + 4;
+      n.l.forEach(function(s, i){ var t = el("text", {x: p.x, y: y0 + i * 16, "text-anchor": "middle", "class": "lb" + (i ? " sub" : "")}, g); t.textContent = s; });
+      var mk = el("g", {"class": "pill"}, g), mkr = el("rect", {rx: 8, height: 17}, mk), mkt = el("text", {"text-anchor": "middle"}, mk);
+      var sp = el("g", {"class": "pill"}, g), spr = el("rect", {rx: 8, height: 17}, sp), spt = el("text", {"text-anchor": "middle"}, sp);
+      var note = el("text", {x: p.x, y: p.y + H / 2 + 14, "text-anchor": "middle", "class": "note"}, g);
+      nodeEls[id] = {g: g, mk: mk, mkr: mkr, mkt: mkt, sp: sp, spr: spr, spt: spt, note: note, ghost: !!n.g, p: p};
+    });
+  }
+
+  function fit(){ // size the drawing to hold every lesion's view
+    var keep = cur, x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, pad = 14;
+    for (cur = -1; cur < P.lesions.length; cur++){
+      apply();
+      var b = svg.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height);
+    }
+    cur = keep;
+    var w = x1 - x0 + 2 * pad;
+    svg.setAttribute("viewBox", (x0 - pad) + " " + (y0 - pad) + " " + w + " " + (y1 - y0 + 2 * pad));
+    svg.style.minWidth = Math.round(w * 0.8) + "px"; svg.style.maxWidth = Math.round(w) + "px";
+  }
+
+  function placeTags(shown){ // each tag goes to the first box corner clear of lines and other tags
+    var pts = [], placed = [];
+    edgeEls.forEach(function(x){ if (x.g.style.display !== "none") pts = pts.concat(x.pts); });
+    [].forEach.call(svg.querySelectorAll(".zone text, .edge text.io"), function(t){ var b = t.getBBox(); if (b.width && t.parentNode.style.display !== "none") placed.push({x: b.x, y: b.y, w: b.width}); });
+    function clear(b){
+      for (var i = 0; i < placed.length; i++){ var o = placed[i]; if (b.x < o.x + o.w + 3 && o.x < b.x + b.w + 3 && b.y < o.y + 17 + 2 && o.y < b.y + 17 + 2) return false; }
+      for (var j = 0; j < pts.length; j++){ var q = pts[j]; if (q[0] > b.x - 3 && q[0] < b.x + b.w + 3 && q[1] > b.y - 3 && q[1] < b.y + 20) return false; }
+      return true;
+    }
+    Object.keys(nodeEls).forEach(function(id){
+      if (!shown[id]) return;
+      var ne = nodeEls[id], p = ne.p, L0 = p.x - W / 2 + 6, R0 = p.x + W / 2 - 6, T = p.y - H / 2 - 9, B = p.y + H / 2 - 8;
+      [[ne.sp, ne.spr, ne.spt, "left"], [ne.mk, ne.mkr, ne.mkt, "right"]].forEach(function(t){
+        if (t[0].style.display === "none") return;
+        var w = +t[1].getAttribute("width");
+        var right = [[R0 - w, T], [R0 - w, B]], left = [[L0, T], [L0, B]];
+        var spots = t[3] === "right" ? right.concat(left) : left.concat(right), pick = spots[0];
+        for (var k = 0; k < spots.length; k++){ if (clear({x: spots[k][0], y: spots[k][1], w: w})){ pick = spots[k]; break; } }
+        t[1].setAttribute("x", pick[0]); t[1].setAttribute("y", pick[1]);
+        t[2].setAttribute("x", pick[0] + w / 2); t[2].setAttribute("y", pick[1] + 12.5);
+        placed.push({x: pick[0], y: pick[1], w: w});
+      });
+    });
+  }
+
+  function placeNotes(shown){ // put each note in the first spot clear of boxes, lines, labels and other notes
+    var boxes = [], pts = [];
+    [].forEach.call(svg.querySelectorAll(".pill"), function(g){ if (g.style.display !== "none" && g.parentNode.style.display !== "none") boxes.push(g.querySelector("rect").getBBox()); });
+    Object.keys(nodeEls).forEach(function(id){ if (shown[id]){ var p = nodeEls[id].p; boxes.push({x: p.x - W / 2, y: p.y - H / 2, width: W, height: H}); } });
+    edgeEls.forEach(function(x){ if (x.g.style.display !== "none"){ pts = pts.concat(x.pts); [].forEach.call(x.g.querySelectorAll("text"), function(t){ boxes.push(t.getBBox()); }); } });
+    [].forEach.call(svg.querySelectorAll(".zone text"), function(t){ boxes.push(t.getBBox()); });
+    function clear(b){
+      for (var i = 0; i < boxes.length; i++){ var o = boxes[i]; if (b.x < o.x + o.width + 2 && o.x < b.x + b.width + 2 && b.y < o.y + o.height + 1 && o.y < b.y + b.height + 1) return false; }
+      for (var j = 0; j < pts.length; j++){ var q = pts[j]; if (q[0] > b.x - 2 && q[0] < b.x + b.width + 2 && q[1] > b.y - 1 && q[1] < b.y + b.height + 1) return false; }
+      return true;
+    }
+    Object.keys(nodeEls).forEach(function(id){
+      var ne = nodeEls[id], t = ne.note, p = ne.p;
+      if (!shown[id] || !t.textContent) return;
+      var spots = [[p.x, p.y + H / 2 + 14, "middle"], [p.x - 8, p.y + H / 2 + 14, "end"], [p.x + 8, p.y + H / 2 + 14, "start"],
+                   [p.x + W / 2 + 8, p.y + 4, "start"], [p.x - W / 2 - 8, p.y + 4, "end"], [p.x, p.y - H / 2 - 8, "middle"],
+                   [p.x + W / 2 - 4, p.y + H / 2 + 14, "start"], [p.x - W / 2 + 4, p.y + H / 2 + 14, "end"]];
+      var pick = 0;
+      for (var k = 0; k < spots.length; k++){
+        t.setAttribute("x", spots[k][0]); t.setAttribute("y", spots[k][1]); t.setAttribute("text-anchor", spots[k][2]);
+        if (clear(t.getBBox())){ pick = k; break; }
+        if (k === spots.length - 1) pick = 0;
+      }
+      t.setAttribute("x", spots[pick][0]); t.setAttribute("y", spots[pick][1]); t.setAttribute("text-anchor", spots[pick][2]);
+      boxes.push(t.getBBox());
+    });
+  }
+
+  function apply(){
+    var L = cur >= 0 ? P.lesions[cur] : null, base = P.base || {};
+    var on = L ? L.on : (base.on || []), off = L ? L.off : (base.off || []);
+    if (L && !L.on.length && !L.off.length){ on = base.on || []; off = base.off || []; }
+    var shown = {}, changed = {}, act = {};
+    if (L) P.edges.forEach(function(e){ if (e.s && (L.fast.indexOf(e.s) >= 0 || L.cut.indexOf(e.s) >= 0)){ act[e.f] = 1; act[e.t] = 1; } });
+    function tag(g, r, t, cls, txt, x, side){
+      g.style.display = txt ? "" : "none"; if (!txt) return;
+      g.setAttribute("class", "pill " + cls); t.textContent = txt;
+      var w = t.getComputedTextLength() + 14, x0 = side === "end" ? x - w : x;
+      var top = g.parentNode.querySelector("rect").y.baseVal.value - 9;
+      r.setAttribute("x", x0); r.setAttribute("y", top); r.setAttribute("width", w);
+      t.setAttribute("x", x0 + w / 2); t.setAttribute("y", top + 12.5);
+    }
+    Object.keys(nodeEls).forEach(function(id){
+      var ne = nodeEls[id], vis = !ne.ghost || (L && L.show.indexOf(id) >= 0); shown[id] = vis;
+      ne.g.style.display = vis ? "" : "none";
+      var st = !L ? "" : L.up.indexOf(id) >= 0 ? "up" : L.down.indexOf(id) >= 0 ? "down" : L.same.indexOf(id) >= 0 ? "same" : "";
+      if (!st) st = on.indexOf(id) >= 0 ? "on" : off.indexOf(id) >= 0 ? "off" : "";
+      var site = L && L.site.indexOf(id) >= 0;
+      var dim = L && !st && !site && !act[id];
+      ne.g.setAttribute("class", "node" + (st ? " " + st : "") + (site ? " site" : "") + (ne.ghost ? " ghost" : "") + (dim ? " dim" : ""));
+      changed[id] = !dim;
+      tag(ne.mk, ne.mkr, ne.mkt, st, {up: "↑ HIGH", down: "↓ LOW", same: "NO CHANGE", on: "ACTIVE", off: "OFF"}[st] || "", ne.p.x + W / 2 - 6, "end");
+      tag(ne.sp, ne.spr, ne.spt, site ? L.kind : "", site ? {state: "STARTS HERE", reg: "ACTS HERE", defect: "MUTATED", compare: "HERE"}[L.kind] : "", ne.p.x - W / 2 + 6, "start");
+      ne.note.textContent = L && L.notes[id] ? L.notes[id] : "";
+    });
+    edgeEls.forEach(function(x){
+      var vis = shown[x.e.f] && shown[x.e.t], cut = L && x.e.s && L.cut.indexOf(x.e.s) >= 0, fast = L && !cut && x.e.s && L.fast.indexOf(x.e.s) >= 0;
+      x.g.style.display = vis ? "" : "none";
+      x.g.classList.toggle("cut", !!cut);
+      x.g.classList.toggle("fast", !!fast);
+      x.g.classList.toggle("dim", !!L && !cut && !fast && !(changed[x.e.f] && changed[x.e.t]));
+      x.ln.setAttribute("marker-end", "url(#" + (cut ? (x.inh ? "mRI" : "mR") : fast && !x.inh ? "mG" : (x.inh ? "mI" : "mA")) + ")");
+    });
+    placeTags(shown);
+    placeNotes(shown);
+    document.getElementById("info").textContent = "";
+    document.getElementById("legend").style.visibility = L ? "" : "hidden";
+    document.getElementById("head").innerHTML = L ? '<b>' + esc(L.name) + '</b><span class="rule ' + L.kind + '">' + esc(L.rule) + '</span>' +
+      (L.rows.length ? '<p>' + esc(L.rows[0].k) + ': ' + esc(L.rows[0].v) + '</p>' : '') : '<p>The pathway on its own. Pick a condition, regulator or mutation above to see what changes.</p>';
+    var s = document.getElementById("sum"), hh;
+    if (!L){
+      hh = '<span class="kind">' + esc(P.tab) + '</span><h2>The pathway</h2><p>' + esc(P.intro) + '</p>';
+      if (P.normal.length){ hh += '<table><tbody>' + P.normal.map(function(r){ return '<tr><th scope="row">' + esc(r.k) + '</th><td>' + esc(r.v) + '</td></tr>'; }).join("") + '</tbody></table>'; }
+      s.innerHTML = hh + '<p class="ref" style="margin-top:10px">' + esc(P.ref) + '</p>';
+      return;
+    }
+    var kl = {state: "Condition", reg: "Regulator", defect: "Mutation or loss", compare: "Compare"}[L.kind];
+    hh = '<span class="kind">' + kl + '</span><h2>' + esc(L.name) + '</h2><span class="rule ' + L.kind + '">' + esc(L.rule) + '</span><table><tbody>';
+    L.rows.forEach(function(r){ hh += '<tr><th scope="row">' + esc(r.k) + '</th><td>' + esc(r.v) + '</td></tr>'; });
+    s.innerHTML = hh + '</tbody></table><p class="ref" style="margin-top:10px">' + esc(L.ref) + '</p>';
+  }
+
+  function hash(){ var h = "#" + P.id + (cur >= 0 ? "/" + cur : ""); if (location.hash !== h) history.replaceState(null, "", h); }
+  function open(i, l){
+    P = D.paths[i]; cur = l; tabs(); chips(); draw(); fit(); apply(); hash();
+    document.getElementById("mapTitle").textContent = P.tab + " pathway";
+  }
+  function fromHash(){
+    var m = location.hash.slice(1).split("/"), i = 0;
+    D.paths.forEach(function(p, k){ if (p.id === m[0]) i = k; });
+    var l = m.length > 1 ? +m[1] : -1;
+    if (!(l >= -1 && l < D.paths[i].lesions.length)) l = -1;
+    open(i, l);
+  }
+  window.addEventListener("hashchange", function(){ fromHash(); });
+  fromHash();
+})();
+</script>
+</body>
+</html>
